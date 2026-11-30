@@ -9,6 +9,7 @@ interface IntroSplashScreenProps {
 
 export const IntroSplashScreen: React.FC<IntroSplashScreenProps> = ({ onComplete }) => {
   const [isVisible, setIsVisible] = useState(true);
+  const [fontReady, setFontReady] = useState(false);
   const [isSlidingOut, setIsSlidingOut] = useState(false);
   const [isSkipped, setIsSkipped] = useState(false);
 
@@ -23,11 +24,43 @@ export const IntroSplashScreen: React.FC<IntroSplashScreenProps> = ({ onComplete
     }
   };
 
+  // Wait for Anton font before revealing words so fallback font never flashes
+  useEffect(() => {
+    let active = true;
+    const safety = setTimeout(() => {
+      if (active) setFontReady(true);
+    }, 500);
+
+    if (document.fonts && typeof document.fonts.load === 'function') {
+      document.fonts
+        .load('400 64px "Anton"')
+        .then(() => {
+          if (active) setFontReady(true);
+        })
+        .catch(() => {
+          if (active) setFontReady(true);
+        });
+    } else {
+      setFontReady(true);
+    }
+
+    return () => {
+      active = false;
+      clearTimeout(safety);
+    };
+  }, []);
+
   useEffect(() => {
     if (!isVisible) return;
 
     window.scrollTo(0, 0);
     document.body.style.overflow = 'hidden';
+
+    if (!fontReady) {
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
 
     timer1Ref.current = setTimeout(() => {
       setIsSlidingOut(true);
@@ -44,7 +77,7 @@ export const IntroSplashScreen: React.FC<IntroSplashScreenProps> = ({ onComplete
       if (timer2Ref.current) clearTimeout(timer2Ref.current);
       document.body.style.overflow = '';
     };
-  }, [isVisible]);
+  }, [isVisible, fontReady]);
 
   const handleSkip = () => {
     if (isSkipped) return;
@@ -79,28 +112,30 @@ export const IntroSplashScreen: React.FC<IntroSplashScreenProps> = ({ onComplete
         style={{ willChange: 'transform, opacity' }}
         className="fixed inset-0 w-full h-[100dvh] z-[9999] bg-[#16130f] flex flex-col items-center justify-center pointer-events-auto select-none overflow-hidden cursor-pointer touch-none"
       >
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:gap-6 font-anton text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-[#eae1db] text-center px-6">
-          {WORDS.map((word, idx) => (
-            <motion.div
-              key={word}
-              initial={{ y: 24, opacity: 0, scale: 1 }}
-              animate={
-                isSlidingOut
-                  ? { y: -16, opacity: 0, scale: 0.95 }
-                  : { y: 0, opacity: 1, scale: 1 }
-              }
-              transition={
-                isSlidingOut
-                  ? { duration: isSkipped ? 0.2 : 0.45, delay: 0, ease: [0.16, 1, 0.3, 1] }
-                  : { duration: 0.8, delay: idx * 0.5 + 0.1, ease: [0.16, 1, 0.3, 1] }
-              }
-              className="flex items-center"
-            >
-              <span>{word.replace('.', '')}</span>
-              <span className="text-[#f2c08d]">.</span>
-            </motion.div>
-          ))}
-        </div>
+        {fontReady && (
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:gap-6 font-anton text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-[#eae1db] text-center px-6">
+            {WORDS.map((word, idx) => (
+              <motion.div
+                key={word}
+                initial={{ y: 24, opacity: 0, scale: 1 }}
+                animate={
+                  isSlidingOut
+                    ? { y: -16, opacity: 0, scale: 0.95 }
+                    : { y: 0, opacity: 1, scale: 1 }
+                }
+                transition={
+                  isSlidingOut
+                    ? { duration: isSkipped ? 0.2 : 0.45, delay: 0, ease: [0.16, 1, 0.3, 1] }
+                    : { duration: 0.8, delay: idx * 0.5 + 0.1, ease: [0.16, 1, 0.3, 1] }
+                }
+                className="flex items-center"
+              >
+                <span>{word.replace('.', '')}</span>
+                <span className="text-[#f2c08d]">.</span>
+              </motion.div>
+            ))}
+          </div>
+        )}
       </motion.div>
     </AnimatePresence>
   );
