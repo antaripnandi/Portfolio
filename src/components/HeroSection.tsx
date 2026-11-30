@@ -126,11 +126,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
           transform: `translate3d(0, ${heroTranslateY}px, 0) scale(${heroScale})`,
           willChange: 'opacity, transform',
         }}
-        className="relative z-10 max-w-screen-xl mx-auto px-6 md:px-12 w-full my-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-4"
+        className="relative z-10 w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 my-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-6"
       >
         {/* Left/Main Giant Stacked Display Type */}
         <h1
-          className={`font-anton text-[clamp(4.4rem,16vw,13.5rem)] leading-[0.92] text-[#6c5d7e] tracking-tight select-none uppercase transition-all duration-1000 ease-out ${
+          className={`font-anton text-[clamp(4.8rem,17.5vw,16.5rem)] leading-[0.90] text-[#8e7aa8] tracking-tight select-none uppercase transition-all duration-1000 ease-out ${
             nameLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
@@ -140,7 +140,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
 
         {/* Right: Transparent Avatar Cutout with Drop Shadow & Same Magnetic/Staggered Animation */}
         <div
-          className={`relative self-end lg:self-center lg:-ml-16 z-20 transition-all duration-1000 ease-out ${
+          className={`relative self-end lg:self-center shrink-0 z-20 transition-all duration-1000 ease-out ${
             avatarLoaded ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-90 translate-y-6'
           }`}
         >
@@ -155,7 +155,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
               transform: `translate3d(${magneticPos.x}px, ${magneticPos.y}px, 0) scale(${magneticPos.scale})`,
               willChange: 'transform',
             }}
-            className="relative group w-48 sm:w-64 md:w-72 lg:w-80 transition-transform duration-200 ease-out cursor-pointer"
+            className="relative group w-60 sm:w-72 md:w-80 lg:w-[23rem] xl:w-[27.5rem] 2xl:w-[31rem] transition-transform duration-200 ease-out cursor-pointer"
           >
             <img
               src={HERO_DATA.avatarUrl}
@@ -184,7 +184,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
 
       {/* Bottom Left Two-Column Editorial Meta (matching reference poster bottom-left) */}
       <div
-        className={`relative z-10 max-w-screen-xl mx-auto px-6 md:px-12 w-full pt-8 transition-all duration-1000 ease-out ${
+        className={`relative z-10 w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 transition-all duration-1000 ease-out ${
           uiLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
         }`}
       >
