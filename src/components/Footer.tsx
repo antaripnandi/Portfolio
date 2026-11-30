@@ -2,7 +2,17 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { FOOTER_DATA } from '../data/portfolioData';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenResume?: () => void;
+}
+
+const linkClass =
+  'block text-sm text-[#efecf4]/90 hover:text-[#b5a3cd] transition-colors duration-200 cursor-pointer text-left';
+
+const columnLabelClass =
+  'font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#a796bd]/75 mb-4 block';
+
+export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
   const [copiedDiscord, setCopiedDiscord] = useState(false);
 
   const handleDiscordClick = (e: React.MouseEvent, handle: string) => {
@@ -12,51 +22,135 @@ export const Footer: React.FC = () => {
     setTimeout(() => setCopiedDiscord(false), 2500);
   };
 
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (!element) return;
+    if ((window as any).lenis) {
+      (window as any).lenis.scrollTo(element, { offset: -20, duration: 1.2 });
+    } else {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const scrollToTop = () => {
+    if ((window as any).lenis) {
+      (window as any).lenis.scrollTo(0, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <footer className="pt-16 pb-20 relative">
+    <footer className="bg-[#151318] pt-20 pb-12 sm:pt-24 sm:pb-14 relative">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ amount: 0.2 }}
+        viewport={{ amount: 0.15 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-screen-xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left"
+        className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12"
       >
-        {/* Info / Social Links (Above reserved on mobile/tablet) */}
-        <div className="order-1 md:order-2 flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-3.5">
-          {FOOTER_DATA.socials.map((social, idx) => {
-            if (social.isDiscord) {
-              return (
-                <button
-                  key={idx}
-                  onClick={e => handleDiscordClick(e, social.discordHandle!)}
-                  className="font-mono-tech text-xs text-[#c4bed0] hover:text-[#b5a3cd] transition-colors flex items-center gap-1.5 cursor-pointer bg-[#26232c] hover:bg-[#312d39] px-3 py-1.5 rounded-lg"
-                  title="Click to copy Discord handle"
-                >
-                  <span>{social.name}</span>
-                  <span className="material-symbols-outlined text-sm text-[#a796bd]">content_copy</span>
-                </button>
-              );
-            }
+        {/* Upper Band: Giant Wordmark + 3 Directory Columns */}
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-14 lg:gap-16">
+          <div className="shrink-0">
+            <h2 className="font-anton text-[clamp(4.75rem,12vw,10.5rem)] leading-[0.84] tracking-tight text-[#efecf4] select-none uppercase">
+              {FOOTER_DATA.wordmark}
+            </h2>
+          </div>
 
-            return (
-              <a
-                key={idx}
-                href={social.url}
-                target="_blank"
-                rel="noreferrer"
-                className="font-mono-tech text-xs text-[#c4bed0] hover:text-[#b5a3cd] underline underline-offset-4 transition-all duration-300 py-1"
-              >
-                {social.name}
-              </a>
-            );
-          })}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-10 sm:gap-x-14 lg:gap-x-20 gap-y-10 shrink-0 lg:pt-2">
+            {/* Column 1: Site */}
+            <div>
+              <span className={columnLabelClass}>Site</span>
+              <ul className="space-y-2.5">
+                {FOOTER_DATA.siteLinks.map((item) => (
+                  <li key={item.targetId}>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection(item.targetId)}
+                      className={linkClass}
+                    >
+                      {item.name}
+                    </button>
+                  </li>
+                ))}
+                {onOpenResume && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={onOpenResume}
+                      className={linkClass}
+                    >
+                      CV
+                    </button>
+                  </li>
+                )}
+              </ul>
+            </div>
+
+            {/* Column 2: Elsewhere */}
+            <div>
+              <span className={columnLabelClass}>Elsewhere</span>
+              <ul className="space-y-2.5">
+                {FOOTER_DATA.elsewhere.map((social) => (
+                  <li key={social.name}>
+                    {social.isDiscord ? (
+                      <button
+                        type="button"
+                        onClick={(e) => handleDiscordClick(e, social.discordHandle!)}
+                        className={`${linkClass} inline-flex items-center gap-1.5`}
+                        title="Click to copy Discord handle"
+                      >
+                        <span>Discord</span>
+                        <span className="font-mono-tech text-[11px] text-[#a796bd]">
+                          ({social.discordHandle})
+                        </span>
+                      </button>
+                    ) : (
+                      <a
+                        href={social.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={linkClass}
+                      >
+                        {social.name}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 3: Say hello */}
+            <div>
+              <span className={columnLabelClass}>Say hello</span>
+              <ul className="space-y-2.5">
+                {FOOTER_DATA.sayHello.map((item) => (
+                  <li key={item.name}>
+                    <a
+                      href={item.url}
+                      target={item.url.startsWith('mailto:') ? undefined : '_blank'}
+                      rel={item.url.startsWith('mailto:') ? undefined : 'noreferrer'}
+                      className={linkClass}
+                    >
+                      {item.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
 
-        {/* Reserved / Copyright (At bottom on mobile/tablet) */}
-        <div className="order-2 md:order-1 pt-4 md:pt-0 w-full md:w-auto">
-          <p className="font-mono-tech text-xs text-[#c4bed0]/70 uppercase tracking-wider">
-            {FOOTER_DATA.copyright}
-          </p>
+        {/* Bottom Strip: Copyright + Back to top */}
+        <div className="mt-16 sm:mt-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-tech text-xs text-[#c4bed0]/60 tracking-wider">
+          <p className="uppercase">{FOOTER_DATA.copyright}</p>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="text-[#c4bed0]/75 hover:text-[#b5a3cd] transition-colors cursor-pointer"
+          >
+            Back to top ↑
+          </button>
         </div>
       </motion.div>
 

@@ -148,7 +148,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <Footer />
+      <Footer onOpenResume={() => setIsResumeOpen(true)} />
 
       {/* Project details modal */}
       <ProjectModal

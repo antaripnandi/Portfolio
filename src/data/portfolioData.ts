@@ -244,13 +244,23 @@ export const BEYOND_DATA: Interest[] = [
 ];
 
 export const FOOTER_DATA = {
-  copyright: '© 2026 ANTARIP NANDI. ALL RIGHTS RESERVED.',
-  socials: [
-    { name: 'Github', url: 'https://github.com/antaripnandi' },
-    { name: 'Instagram', url: 'https://www.instagram.com/antaripbozoo/' },
-    { name: 'Email', url: 'mailto:bantarip4@gmail.com' },
-    { name: 'YouTube', url: 'https://youtube.com/@TITANANTARIP' },
+  wordmark: 'ANTARIP',
+  copyright: '© 2026 ANTARIP NANDI',
+  siteLinks: [
+    { name: 'About', targetId: 'about' },
+    { name: 'Work', targetId: 'work' },
+    { name: 'Now', targetId: 'now' },
+    { name: 'Beyond', targetId: 'beyond' }
+  ],
+  elsewhere: [
+    { name: 'GitHub', url: 'https://github.com/antaripnandi' },
     { name: 'Modrinth', url: 'https://modrinth.com/user/antarip' },
+    { name: 'YouTube', url: 'https://youtube.com/@TITANANTARIP' },
+    { name: 'Instagram', url: 'https://www.instagram.com/antaripbozoo/' },
     { name: 'Discord: e5g._', isDiscord: true, discordHandle: 'e5g._' }
+  ],
+  sayHello: [
+    { name: 'Email me', url: 'mailto:bantarip4@gmail.com' },
+    { name: 'Buy me a chai', url: 'https://buymeachai.in/bantarip4' }
   ]
 };
