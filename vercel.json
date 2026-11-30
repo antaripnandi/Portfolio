@@ -4,27 +4,27 @@
   "outputDirectory": "dist",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "antarip.vercel.app" }],
-      "destination": "https://antarip.in/:path*",
+      "destination": "https://antarip.in/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "antaripportfolio.vercel.app" }],
-      "destination": "https://antarip.in/:path*",
+      "destination": "https://antarip.in/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "portfolio-antaripnandis-projects.vercel.app" }],
-      "destination": "https://antarip.in/:path*",
+      "destination": "https://antarip.in/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.antarip.in" }],
-      "destination": "https://antarip.in/:path*",
+      "destination": "https://antarip.in/$1",
       "permanent": true
     }
   ],
