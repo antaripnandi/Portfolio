@@ -117,13 +117,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-4xl bg-[#1a1714] rounded-2xl shadow-[0_28px_72px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col max-h-[90vh] my-auto"
+            className="relative w-full max-w-4xl bg-[#1f1c24] rounded-2xl shadow-[0_28px_72px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col max-h-[90vh] my-auto"
           >
             {/* Top Toolbar */}
-            <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-[#231f1b] no-print flex-shrink-0">
+            <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-[#27232d] no-print flex-shrink-0">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[#f2c08d] text-lg">description</span>
-                <span className="font-mono-tech text-xs uppercase font-bold text-[#eae1db] tracking-wider">
+                <span className="material-symbols-outlined text-[#b5a3cd] text-lg">description</span>
+                <span className="font-mono-tech text-xs uppercase font-bold text-[#efecf4] tracking-wider">
                   Curriculum Vitae / Resume
                 </span>
               </div>
@@ -131,7 +131,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <button
                   onClick={handlePrintPdf}
-                  className="px-3.5 py-1.5 bg-[#f2c08d] text-[#16130f] hover:bg-[#e0b07d] rounded-lg font-mono-tech text-xs font-bold uppercase transition flex items-center gap-1.5 cursor-pointer shadow active:scale-95"
+                  className="px-3.5 py-1.5 bg-[#6c5d7e] text-[#f5f2f9] hover:bg-[#7d6c91] rounded-lg font-mono-tech text-xs font-bold uppercase transition flex items-center gap-1.5 cursor-pointer shadow active:scale-95"
                   title="Print or Save CV as PDF"
                 >
                   <span className="material-symbols-outlined text-sm">print</span>
@@ -140,7 +140,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
                 <button
                   onClick={() => triggerDownload(buildCvHtml(true), 'text/html;charset=utf-8', 'Antarip_Nandi_CV.html')}
-                  className="px-2.5 sm:px-3 py-1.5 bg-[#2c2620] hover:bg-[#352e27] text-[#d4c4b7] hover:text-white rounded-lg font-mono-tech text-xs uppercase transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+                  className="px-2.5 sm:px-3 py-1.5 bg-[#312d39] hover:bg-[#3c3646] text-[#c4bed0] hover:text-[#f5f2f9] rounded-lg font-mono-tech text-xs uppercase transition flex items-center gap-1.5 cursor-pointer active:scale-95"
                   title="Download HTML CV file"
                 >
                   <span className="material-symbols-outlined text-sm">download</span>
@@ -149,7 +149,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
                 <button
                   onClick={() => triggerDownload(buildCvText(), 'text/plain;charset=utf-8', 'Antarip_Nandi_CV.txt')}
-                  className="px-2.5 sm:px-3 py-1.5 bg-[#2c2620] hover:bg-[#352e27] text-[#d4c4b7] hover:text-white rounded-lg font-mono-tech text-xs uppercase transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+                  className="px-2.5 sm:px-3 py-1.5 bg-[#312d39] hover:bg-[#3c3646] text-[#c4bed0] hover:text-[#f5f2f9] rounded-lg font-mono-tech text-xs uppercase transition flex items-center gap-1.5 cursor-pointer active:scale-95"
                   title="Download plain text CV"
                 >
                   <span className="material-symbols-outlined text-sm">text_snippet</span>
@@ -160,7 +160,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   href={CV_DATA.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-2.5 sm:px-3 py-1.5 bg-[#2c2620] hover:bg-[#352e27] text-[#d4c4b7] hover:text-white rounded-lg font-mono-tech text-xs uppercase transition flex items-center gap-1.5 cursor-pointer active:scale-95 no-underline"
+                  className="px-2.5 sm:px-3 py-1.5 bg-[#312d39] hover:bg-[#3c3646] text-[#c4bed0] hover:text-[#f5f2f9] rounded-lg font-mono-tech text-xs uppercase transition flex items-center gap-1.5 cursor-pointer active:scale-95 no-underline"
                   title="View GitHub Profile"
                 >
                   <span className="material-symbols-outlined text-sm">code</span>
@@ -169,7 +169,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
                 <button
                   onClick={onClose}
-                  className="p-1.5 bg-[#2c2620] hover:bg-[#352e27] text-[#d4c4b7] hover:text-white rounded-lg transition cursor-pointer ml-1"
+                  className="p-1.5 bg-[#312d39] hover:bg-[#3c3646] text-[#c4bed0] hover:text-[#f5f2f9] rounded-lg transition cursor-pointer ml-1"
                   title="Close Modal"
                 >
                   <span className="material-symbols-outlined text-base">close</span>
@@ -182,49 +182,49 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               data-lenis-prevent
               data-lenis-prevent-wheel
               data-lenis-prevent-touch
-              className="p-5 sm:p-8 md:p-10 overflow-y-auto overscroll-contain custom-scrollbar space-y-8 text-[#eae1db] font-sans-body"
+              className="p-5 sm:p-8 md:p-10 overflow-y-auto overscroll-contain custom-scrollbar space-y-8 text-[#efecf4] font-sans-body"
               id="printable-cv-area"
             >
               {/* CV Header */}
               <div className="pb-4 cv-header">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                   <div>
-                    <h1 className="font-anton text-3xl sm:text-5xl uppercase tracking-wide text-[#eae1db]">
+                    <h1 className="font-anton text-3xl sm:text-5xl uppercase tracking-wide text-[#efecf4]">
                       {CV_DATA.name}
                     </h1>
-                    <p className="font-mono-tech text-xs sm:text-sm text-[#f2c08d] uppercase tracking-wider mt-1 font-semibold cv-accent">
+                    <p className="font-mono-tech text-xs sm:text-sm text-[#b5a3cd] uppercase tracking-wider mt-1 font-semibold cv-accent">
                       {CV_DATA.role}
                     </p>
                   </div>
 
-                  <div className="font-mono-tech text-xs text-[#d4c4b7]/80 space-y-1 text-left md:text-right cv-text-muted">
+                  <div className="font-mono-tech text-xs text-[#c4bed0]/80 space-y-1 text-left md:text-right cv-text-muted">
                     <p className="flex items-center md:justify-end gap-1.5">
-                      <span className="material-symbols-outlined text-xs text-[#f2c08d]">location_on</span>
+                      <span className="material-symbols-outlined text-xs text-[#a796bd]">location_on</span>
                       <span>{CV_DATA.location}</span>
                     </p>
                     <p className="flex items-center md:justify-end gap-1.5">
-                      <span className="material-symbols-outlined text-xs text-[#f2c08d]">mail</span>
-                      <a href={`mailto:${CV_DATA.email}`} className="hover:text-[#f2c08d] transition">
+                      <span className="material-symbols-outlined text-xs text-[#a796bd]">mail</span>
+                      <a href={`mailto:${CV_DATA.email}`} className="hover:text-[#b5a3cd] transition">
                         {CV_DATA.email}
                       </a>
                     </p>
                     <p className="flex items-center md:justify-end gap-1.5">
-                      <span className="material-symbols-outlined text-xs text-[#f2c08d]">code</span>
-                      <a href={CV_DATA.githubUrl} target="_blank" rel="noreferrer" className="hover:text-[#f2c08d] transition">
+                      <span className="material-symbols-outlined text-xs text-[#a796bd]">code</span>
+                      <a href={CV_DATA.githubUrl} target="_blank" rel="noreferrer" className="hover:text-[#b5a3cd] transition">
                         {CV_DATA.githubDisplay}
                       </a>
                     </p>
                   </div>
                 </div>
 
-                <p className="text-xs sm:text-sm text-[#d4c4b7]/90 leading-relaxed mt-4 max-w-3xl cv-text-muted">
-                  <strong className="text-[#eae1db] font-medium">{CV_DATA.summaryLead}</strong> {CV_DATA.summaryBody}
+                <p className="text-xs sm:text-sm text-[#c4bed0]/90 leading-relaxed mt-4 max-w-3xl cv-text-muted">
+                  <strong className="text-[#efecf4] font-medium">{CV_DATA.summaryLead}</strong> {CV_DATA.summaryBody}
                 </p>
               </div>
 
               {/* Education */}
               <div className="space-y-4">
-                <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#f2c08d] font-bold pb-1 cv-accent">
+                <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#a796bd] font-bold pb-1 cv-accent">
                   01 // EDUCATION
                 </h2>
 
@@ -232,13 +232,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   {CV_DATA.education.map((edu) => (
                     <div
                       key={edu.school}
-                      className="flex flex-col sm:flex-row sm:items-start justify-between gap-1 bg-[#221d18] rounded-xl p-4"
+                      className="flex flex-col sm:flex-row sm:items-start justify-between gap-1 bg-[#27232d] rounded-xl p-4"
                     >
                       <div>
-                        <h3 className="font-bold text-sm sm:text-base text-[#eae1db]">{edu.school}</h3>
-                        <p className="text-xs text-[#d4c4b7]/80 font-mono-tech cv-text-muted">{edu.detail}</p>
+                        <h3 className="font-bold text-sm sm:text-base text-[#efecf4]">{edu.school}</h3>
+                        <p className="text-xs text-[#c4bed0]/80 font-mono-tech cv-text-muted">{edu.detail}</p>
                       </div>
-                      <span className="font-mono-tech text-xs text-[#f2c08d] font-semibold whitespace-nowrap cv-accent">
+                      <span className="font-mono-tech text-xs text-[#b5a3cd] font-semibold whitespace-nowrap cv-accent">
                         {edu.period}
                       </span>
                     </div>
@@ -248,25 +248,25 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
               {/* Technical Skills */}
               <div className="space-y-3">
-                <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#f2c08d] font-bold pb-1 cv-accent">
+                <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#a796bd] font-bold pb-1 cv-accent">
                   02 // TECHNICAL SKILLS
                 </h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono-tech text-xs">
-                  <div className="bg-[#221d18] p-4 rounded-xl space-y-1.5">
-                    <span className="text-[#f2c08d] uppercase font-bold block text-[11px] cv-accent">
+                  <div className="bg-[#27232d] p-4 rounded-xl space-y-1.5">
+                    <span className="text-[#b5a3cd] uppercase font-bold block text-[11px] cv-accent">
                       Core — Hands-On &amp; Shipped
                     </span>
-                    <p className="text-[#d4c4b7] leading-relaxed cv-text-muted">
+                    <p className="text-[#c4bed0] leading-relaxed cv-text-muted">
                       {CV_DATA.coreSkills.join(', ')}
                     </p>
                   </div>
 
-                  <div className="bg-[#221d18] p-4 rounded-xl space-y-1.5">
-                    <span className="text-[#f2c08d] uppercase font-bold block text-[11px] cv-accent">
+                  <div className="bg-[#27232d] p-4 rounded-xl space-y-1.5">
+                    <span className="text-[#b5a3cd] uppercase font-bold block text-[11px] cv-accent">
                       Exploring &amp; Active Coursework
                     </span>
-                    <p className="text-[#d4c4b7] leading-relaxed cv-text-muted">
+                    <p className="text-[#c4bed0] leading-relaxed cv-text-muted">
                       {CV_DATA.learningSkills.join(', ')}
                     </p>
                   </div>
@@ -275,7 +275,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
               {/* Key Projects */}
               <div className="space-y-4">
-                <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#f2c08d] font-bold pb-1 cv-accent">
+                <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#a796bd] font-bold pb-1 cv-accent">
                   03 // FEATURED PROJECTS
                 </h2>
 
@@ -283,13 +283,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   {CV_DATA.projects.map((proj) => (
                     <div key={proj.title} className="space-y-1">
                       <div className="flex items-center justify-between gap-3">
-                        <h3 className="font-bold text-sm sm:text-base text-[#eae1db]">{proj.title}</h3>
-                        <span className="font-mono-tech text-[11px] text-[#f2c08d] whitespace-nowrap cv-accent">
+                        <h3 className="font-bold text-sm sm:text-base text-[#efecf4]">{proj.title}</h3>
+                        <span className="font-mono-tech text-[11px] text-[#b5a3cd] whitespace-nowrap cv-accent">
                           {proj.date}
                         </span>
                       </div>
-                      <p className="text-xs text-[#d4c4b7]/90 leading-relaxed cv-text-muted">
-                        <strong className="text-[#eae1db] font-medium">{proj.lead}</strong> {proj.detail}
+                      <p className="text-xs text-[#c4bed0]/90 leading-relaxed cv-text-muted">
+                        <strong className="text-[#efecf4] font-medium">{proj.lead}</strong> {proj.detail}
                       </p>
                     </div>
                   ))}
@@ -298,17 +298,17 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
               {/* Languages & Interests */}
               <div className="space-y-3 pt-2">
-                <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#f2c08d] font-bold pb-1 cv-accent">
+                <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#a796bd] font-bold pb-1 cv-accent">
                   04 // LANGUAGES &amp; ADDITIONAL INTERESTS
                 </h2>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-[#d4c4b7]/90 font-mono-tech cv-text-muted">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-[#c4bed0]/90 font-mono-tech cv-text-muted">
                   <div>
-                    <span className="text-[#eae1db] font-bold block mb-1">Languages Spoken:</span>
+                    <span className="text-[#efecf4] font-bold block mb-1">Languages Spoken:</span>
                     <p>{CV_DATA.languagesSpoken}</p>
                   </div>
                   <div>
-                    <span className="text-[#eae1db] font-bold block mb-1">Outside Class:</span>
+                    <span className="text-[#efecf4] font-bold block mb-1">Outside Class:</span>
                     <p>{CV_DATA.interests}</p>
                   </div>
                 </div>

@@ -21,27 +21,27 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
       >
         {/* Section Label */}
         <div className="md:col-span-12 mb-2 md:mb-6">
-          <span className="font-mono-tech text-xs text-[#f2c08d] uppercase tracking-[0.2em] block">
+          <span className="font-mono-tech text-xs text-[#a796bd] uppercase tracking-[0.2em] block">
             {ABOUT_DATA.sectionLabel}
           </span>
-          <h2 className="font-anton text-4xl sm:text-5xl md:text-6xl text-[#eae1db] mt-2 tracking-wide">
+          <h2 className="font-anton text-4xl sm:text-5xl md:text-6xl text-[#efecf4] mt-2 tracking-wide">
             ABOUT ME
           </h2>
         </div>
 
         {/* Bio Narrative */}
         <div className="md:col-span-5 space-y-6">
-          <p className="text-lg md:text-xl text-[#eae1db] leading-relaxed font-normal">
+          <p className="text-lg md:text-xl text-[#efecf4] leading-relaxed font-normal">
             {ABOUT_DATA.bioPrimary}
           </p>
-          <p className="text-base text-[#d4c4b7] leading-relaxed">
+          <p className="text-base text-[#c4bed0] leading-relaxed">
             {ABOUT_DATA.bioSecondary}
           </p>
 
           <div className="pt-2">
             <button
               onClick={onOpenResume}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#221d18] hover:bg-[#2b251e] rounded-xl text-[#f2c08d] font-mono-tech text-xs font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.35)] active:scale-95"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#2a2630] hover:bg-[#342f3c] rounded-xl text-[#b5a3cd] font-mono-tech text-xs font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.35)] active:scale-95"
             >
               <span className="material-symbols-outlined text-base">description</span>
               <span>Inspect Full Resume / CV</span>
@@ -54,12 +54,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
           {ABOUT_DATA.skills.map((skill, index) => (
             <div
               key={index}
-              className="bg-[#1c1814] hover:bg-[#231e19] rounded-xl px-4 py-3.5 flex justify-between items-center group transition-colors duration-200"
+              className="bg-[#232028] hover:bg-[#2b2731] rounded-xl px-4 py-3.5 flex justify-between items-center group transition-colors duration-200"
             >
-              <span className="font-mono-tech text-xs uppercase text-[#eae1db] group-hover:text-[#f2c08d] transition-colors">
+              <span className="font-mono-tech text-xs uppercase text-[#efecf4] group-hover:text-[#b5a3cd] transition-colors">
                 {skill.title}
               </span>
-              <span className="font-mono-tech text-xs text-[#d4c4b7]/50 transition-colors">
+              <span className="font-mono-tech text-xs text-[#c4bed0]/60 transition-colors">
                 {skill.subtitle}
               </span>
             </div>

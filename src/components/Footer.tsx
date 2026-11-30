@@ -29,11 +29,11 @@ export const Footer: React.FC = () => {
                 <button
                   key={idx}
                   onClick={e => handleDiscordClick(e, social.discordHandle!)}
-                  className="font-mono-tech text-xs text-[#d4c4b7] hover:text-[#f2c08d] transition-colors flex items-center gap-1.5 cursor-pointer bg-[#211c17] hover:bg-[#29231d] px-3 py-1.5 rounded-lg"
+                  className="font-mono-tech text-xs text-[#c4bed0] hover:text-[#b5a3cd] transition-colors flex items-center gap-1.5 cursor-pointer bg-[#26232c] hover:bg-[#312d39] px-3 py-1.5 rounded-lg"
                   title="Click to copy Discord handle"
                 >
                   <span>{social.name}</span>
-                  <span className="material-symbols-outlined text-sm text-[#f2c08d]">content_copy</span>
+                  <span className="material-symbols-outlined text-sm text-[#a796bd]">content_copy</span>
                 </button>
               );
             }
@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
                 href={social.url}
                 target="_blank"
                 rel="noreferrer"
-                className="font-mono-tech text-xs text-[#d4c4b7] hover:text-[#f2c08d] underline underline-offset-4 transition-all duration-300 py-1"
+                className="font-mono-tech text-xs text-[#c4bed0] hover:text-[#b5a3cd] underline underline-offset-4 transition-all duration-300 py-1"
               >
                 {social.name}
               </a>
@@ -54,7 +54,7 @@ export const Footer: React.FC = () => {
 
         {/* Reserved / Copyright (At bottom on mobile/tablet) */}
         <div className="order-2 md:order-1 pt-4 md:pt-0 w-full md:w-auto">
-          <p className="font-mono-tech text-xs text-[#d4c4b7]/70 uppercase tracking-wider">
+          <p className="font-mono-tech text-xs text-[#c4bed0]/70 uppercase tracking-wider">
             {FOOTER_DATA.copyright}
           </p>
         </div>
@@ -62,7 +62,7 @@ export const Footer: React.FC = () => {
 
       {/* Copy Toast Banner */}
       {copiedDiscord && (
-        <div className="fixed bottom-6 right-6 z-[300] bg-[#f2c08d] text-[#16130f] font-mono-tech text-xs px-4 py-2.5 rounded-lg shadow-xl flex items-center gap-2 border border-black/20">
+        <div className="fixed bottom-6 right-6 z-[300] bg-[#6c5d7e] text-[#f5f2f9] font-mono-tech text-xs px-4 py-2.5 rounded-lg shadow-xl flex items-center gap-2">
           <span className="material-symbols-outlined text-base">check_circle</span>
           <span>Copied Discord handle to clipboard!</span>
         </div>

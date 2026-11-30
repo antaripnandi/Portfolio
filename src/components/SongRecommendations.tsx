@@ -83,7 +83,7 @@ const TiltedSongCard: React.FC<{
     >
       <div
         data-cursor-morph="true"
-        className={`w-[200px] sm:w-[240px] md:w-[270px] aspect-[16/11] rounded-xl sm:rounded-2xl overflow-hidden bg-[#1b1713] shadow-[0_14px_34px_rgba(0,0,0,0.5)] relative transition-shadow duration-300 ${
+        className={`w-[200px] sm:w-[240px] md:w-[270px] aspect-[16/11] rounded-xl sm:rounded-2xl overflow-hidden bg-[#232028] shadow-[0_14px_34px_rgba(0,0,0,0.5)] relative transition-shadow duration-300 ${
           isHovered
             ? 'shadow-[0_22px_48px_rgba(0,0,0,0.75)]'
             : ''
@@ -120,7 +120,7 @@ export const SongRecommendations: React.FC = () => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full py-12 md:py-16 relative overflow-hidden select-none bg-[#16130f]"
+      className="w-full py-12 md:py-16 relative overflow-hidden select-none bg-[#1b191f]"
     >
       {/* INFINITE MARQUEE STREAM - PAUSES ON HOVER */}
       <div className="relative w-full overflow-hidden pause-on-hover py-2">
@@ -138,13 +138,13 @@ export const SongRecommendations: React.FC = () => {
         </div>
 
         {/* Soft edge blur overlays */}
-        <div className="absolute top-0 bottom-0 left-0 w-12 md:w-28 bg-gradient-to-r from-[#16130f] to-transparent pointer-events-none z-10" />
-        <div className="absolute top-0 bottom-0 right-0 w-12 md:w-28 bg-gradient-to-l from-[#16130f] to-transparent pointer-events-none z-10" />
+        <div className="absolute top-0 bottom-0 left-0 w-12 md:w-28 bg-gradient-to-r from-[#1b191f] to-transparent pointer-events-none z-10" />
+        <div className="absolute top-0 bottom-0 right-0 w-12 md:w-28 bg-gradient-to-l from-[#1b191f] to-transparent pointer-events-none z-10" />
       </div>
 
       {/* TEXT AT BOTTOM ONLY */}
       <div className="mt-6 text-center px-6">
-        <p className="font-mono-tech text-xs sm:text-sm font-bold tracking-widest text-[#eae1db]/90 uppercase">
+        <p className="font-mono-tech text-xs sm:text-sm font-bold tracking-widest text-[#efecf4]/90 uppercase">
           A FEW SONGS I CAN RECOMMEND IF YOU'RE LOOKING FOR SOME FRESH TUNES :)
         </p>
       </div>

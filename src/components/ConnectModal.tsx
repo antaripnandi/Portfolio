@@ -50,14 +50,14 @@ const TiltCard: React.FC<TiltCardProps> = ({ children, onClick, href, className 
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: glowPos.opacity,
-          background: `radial-gradient(400px circle at ${glowPos.x}% ${glowPos.y}%, rgba(242, 192, 141, 0.12), transparent 70%)`
+          background: `radial-gradient(400px circle at ${glowPos.x}% ${glowPos.y}%, rgba(167, 150, 189, 0.14), transparent 70%)`
         }}
       />
       <div className="relative z-10">{children}</div>
     </>
   );
 
-  const cardClassName = `relative block w-full rounded-xl bg-[#221d18] hover:bg-[#29231d] p-5 sm:p-6 text-left transition-colors duration-200 group overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.3)] ${className}`;
+  const cardClassName = `relative block w-full rounded-xl bg-[#27232d] hover:bg-[#312d39] p-5 sm:p-6 text-left transition-colors duration-200 group overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.3)] ${className}`;
 
   if (href) {
     return (
@@ -193,12 +193,12 @@ export const ConnectModal: React.FC<ConnectModalProps> = ({ isOpen, onClose }) =
             data-lenis-prevent
             data-lenis-prevent-wheel
             data-lenis-prevent-touch
-            className="relative w-full max-w-xl max-h-[85vh] overflow-y-auto overscroll-contain custom-scrollbar bg-[#191511] rounded-2xl p-5 sm:p-8 md:p-9 shadow-[0_28px_72px_rgba(0,0,0,0.8)] z-10"
+            className="relative w-full max-w-xl max-h-[85vh] overflow-y-auto overscroll-contain custom-scrollbar bg-[#1f1c24] rounded-2xl p-5 sm:p-8 md:p-9 shadow-[0_28px_72px_rgba(0,0,0,0.8)] z-10"
           >
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#241f1a] hover:bg-[#2f2922] flex items-center justify-center text-[#d4c4b7]/70 hover:text-[#f2c08d] transition-colors cursor-pointer"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#2a2630] hover:bg-[#363140] flex items-center justify-center text-[#c4bed0]/75 hover:text-[#b5a3cd] transition-colors cursor-pointer"
               aria-label="Close dialog"
             >
               <span className="material-symbols-outlined text-base">close</span>
@@ -207,15 +207,15 @@ export const ConnectModal: React.FC<ConnectModalProps> = ({ isOpen, onClose }) =
             {/* Modal Header */}
             <div className="mb-6 sm:mb-8 text-left pr-8">
               <div className="flex items-center gap-2 mb-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#f2c08d]" />
-                <span className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-[#f2c08d]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#8e7aa8]" />
+                <span className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-[#a796bd]">
                   CONNECT
                 </span>
               </div>
-              <h2 className="font-anton text-2xl sm:text-3xl tracking-wide uppercase text-[#f0e8e0]">
+              <h2 className="font-anton text-2xl sm:text-3xl tracking-wide uppercase text-[#efecf4]">
                 Get in touch
               </h2>
-              <p className="font-sans text-xs sm:text-sm text-[#d4c4b7]/70 mt-1">
+              <p className="font-sans text-xs sm:text-sm text-[#c4bed0]/75 mt-1">
                 Select your preferred channel below.
               </p>
             </div>
@@ -234,16 +234,16 @@ export const ConnectModal: React.FC<ConnectModalProps> = ({ isOpen, onClose }) =
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                       {/* Left info block */}
                       <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                        <span className="font-mono-tech text-xs text-[#f2c08d]/60 group-hover:text-[#f2c08d] transition-colors shrink-0">
+                        <span className="font-mono-tech text-xs text-[#a796bd]/70 group-hover:text-[#b5a3cd] transition-colors shrink-0">
                           {opt.num}
                         </span>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <h3 className="text-sm sm:text-base font-semibold text-[#f0e8e0] group-hover:text-[#f2c08d] transition-colors">
+                            <h3 className="text-sm sm:text-base font-semibold text-[#efecf4] group-hover:text-[#b5a3cd] transition-colors">
                               {opt.title}
                             </h3>
                           </div>
-                          <p className="font-mono-tech text-xs text-[#d4c4b7]/90 mt-0.5 truncate">
+                          <p className="font-mono-tech text-xs text-[#c4bed0]/90 mt-0.5 truncate">
                             {opt.value}
                           </p>
                         </div>
@@ -251,13 +251,13 @@ export const ConnectModal: React.FC<ConnectModalProps> = ({ isOpen, onClose }) =
 
                       {/* Right button action */}
                       <div className="flex items-center justify-end gap-2 shrink-0 pt-1 sm:pt-0">
-                        <span className="hidden md:inline-block font-sans text-[11px] text-[#d4c4b7]/50 mr-2">
+                        <span className="hidden md:inline-block font-sans text-[11px] text-[#c4bed0]/55 mr-2">
                           {opt.note}
                         </span>
                         <span className={`font-mono-tech text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-md transition-colors duration-200 flex items-center justify-center gap-1.5 w-full sm:w-auto ${
                           isCopy && copiedDiscord
                             ? 'bg-emerald-500/20 text-emerald-300'
-                            : 'bg-[#2c2620] group-hover:bg-[#f2c08d] text-[#d4c4b7] group-hover:text-[#16130f] font-medium'
+                            : 'bg-[#312d39] group-hover:bg-[#6c5d7e] text-[#c4bed0] group-hover:text-[#f5f2f9] font-medium'
                         }`}>
                           {isCopy && copiedDiscord ? (
                             <>

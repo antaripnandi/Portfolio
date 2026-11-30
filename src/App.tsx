@@ -122,7 +122,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative bg-[#16130f] text-[#eae1db] font-sans-body min-h-screen selection:bg-[#f2c08d] selection:text-[#16130f]">
+    <div className="relative bg-[#1b191f] text-[#efecf4] font-sans-body min-h-screen selection:bg-[#9d8cb3] selection:text-[#1b191f]">
       {/* Intro Splash Screen */}
       <IntroSplashScreen onComplete={() => setSplashFinished(true)} />
 

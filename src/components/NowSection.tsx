@@ -15,10 +15,10 @@ export const NowSection: React.FC = () => {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="mb-12 sm:mb-16"
       >
-        <span className="font-mono-tech text-xs text-[#f2c08d] uppercase tracking-[0.2em] block">
+        <span className="font-mono-tech text-xs text-[#a796bd] uppercase tracking-[0.2em] block">
           03 — NOW
         </span>
-        <h2 className="font-anton text-4xl sm:text-5xl md:text-6xl text-[#eae1db] mt-2 tracking-wide">
+        <h2 className="font-anton text-4xl sm:text-5xl md:text-6xl text-[#efecf4] mt-2 tracking-wide">
           CURRENT FOCUS
         </h2>
       </motion.div>
@@ -34,24 +34,24 @@ export const NowSection: React.FC = () => {
         <div>
           <div className="space-y-12">
             <div>
-              <h4 className="font-mono-tech text-xs text-[#d4c4b7]/50 uppercase mb-6 tracking-widest">
+              <h4 className="font-mono-tech text-xs text-[#c4bed0]/55 uppercase mb-6 tracking-widest">
                 {NOW_DATA.learning.title}
               </h4>
               <ul className="space-y-5">
                 {NOW_DATA.learning.items.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-4 group">
                     <span
-                      className="material-symbols-outlined text-[#f2c08d] text-[20px] transition-transform group-hover:scale-110 mt-0.5"
+                      className="material-symbols-outlined text-[#a796bd] text-[20px] transition-transform group-hover:scale-110 mt-0.5"
                       style={{ fontVariationSettings: '"FILL" 1' }}
                     >
                       {item.icon}
                     </span>
                     <div>
-                      <span className="text-base text-[#eae1db] group-hover:text-[#f2c08d] transition-colors font-medium block">
+                      <span className="text-base text-[#efecf4] group-hover:text-[#b5a3cd] transition-colors font-medium block">
                         {item.text}
                       </span>
                       {item.detail && (
-                        <span className="text-xs text-[#d4c4b7]/60 font-mono-tech block mt-0.5">
+                        <span className="text-xs text-[#c4bed0]/65 font-mono-tech block mt-0.5">
                           {item.detail}
                         </span>
                       )}
@@ -67,24 +67,24 @@ export const NowSection: React.FC = () => {
         <div className="flex flex-col justify-end">
           <div className="space-y-12">
             <div>
-              <h4 className="font-mono-tech text-xs text-[#d4c4b7]/50 uppercase mb-6 tracking-widest">
+              <h4 className="font-mono-tech text-xs text-[#c4bed0]/55 uppercase mb-6 tracking-widest">
                 {NOW_DATA.building.title}
               </h4>
               <ul className="space-y-5">
                 {NOW_DATA.building.items.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-4 group">
                     <span
-                      className="material-symbols-outlined text-[#f2c08d] text-[20px] transition-transform group-hover:scale-110 mt-0.5"
+                      className="material-symbols-outlined text-[#a796bd] text-[20px] transition-transform group-hover:scale-110 mt-0.5"
                       style={{ fontVariationSettings: '"FILL" 1' }}
                     >
                       {item.icon}
                     </span>
                     <div>
-                      <span className="text-base text-[#eae1db] group-hover:text-[#f2c08d] transition-colors font-medium block">
+                      <span className="text-base text-[#efecf4] group-hover:text-[#b5a3cd] transition-colors font-medium block">
                         {item.text}
                       </span>
                       {item.detail && (
-                        <span className="text-xs text-[#d4c4b7]/60 font-mono-tech block mt-0.5">
+                        <span className="text-xs text-[#c4bed0]/65 font-mono-tech block mt-0.5">
                           {item.detail}
                         </span>
                       )}

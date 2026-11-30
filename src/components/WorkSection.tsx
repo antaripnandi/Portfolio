@@ -56,14 +56,14 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
         onMouseLeave={handleMouseLeave}
         onClick={() => onSelect(project)}
         style={{ transform, transition: 'transform 0.25s ease-out, border-color 0.3s ease, box-shadow 0.3s ease' }}
-        className="group relative bg-[#1c1814] hover:bg-[#221d18] p-7 sm:p-10 md:p-12 cursor-pointer overflow-hidden rounded-3xl shadow-[0_14px_38px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_54px_rgba(0,0,0,0.65)] transition-[background-color,box-shadow,transform] duration-300 flex flex-col gap-7"
+        className="group relative bg-[#232028] hover:bg-[#2a2630] p-7 sm:p-10 md:p-12 cursor-pointer overflow-hidden rounded-3xl shadow-[0_14px_38px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_54px_rgba(0,0,0,0.65)] transition-[background-color,box-shadow,transform] duration-300 flex flex-col gap-7"
       >
         {/* Cursor Spotlight Gradient Effect */}
         <div
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
             opacity: glowPos.opacity,
-            background: `radial-gradient(600px circle at ${glowPos.x}% ${glowPos.y}%, rgba(242, 192, 141, 0.09), transparent 70%)`
+            background: `radial-gradient(600px circle at ${glowPos.x}% ${glowPos.y}%, rgba(167, 150, 189, 0.12), transparent 70%)`
           }}
         />
 
@@ -76,7 +76,7 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
                 target="_blank"
                 rel="noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="w-10 h-10 rounded-full bg-white text-zinc-900 flex items-center justify-center hover:bg-[#f2c08d] transition-all duration-200 shadow-sm hover:scale-110"
+                className="w-10 h-10 rounded-full bg-[#efecf4] text-[#1b191f] flex items-center justify-center hover:bg-[#6c5d7e] hover:text-[#f5f2f9] transition-all duration-200 shadow-sm hover:scale-110"
                 title="View GitHub Repository"
               >
                 <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
@@ -90,7 +90,7 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
                 target="_blank"
                 rel="noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="w-10 h-10 rounded-full bg-white text-zinc-900 flex items-center justify-center hover:bg-[#f2c08d] transition-all duration-200 shadow-sm hover:scale-110"
+                className="w-10 h-10 rounded-full bg-[#efecf4] text-[#1b191f] flex items-center justify-center hover:bg-[#6c5d7e] hover:text-[#f5f2f9] transition-all duration-200 shadow-sm hover:scale-110"
                 title="Launch Live App"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
@@ -102,16 +102,16 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="font-mono-tech text-xs text-[#f2c08d] bg-[#f2c08d]/10 px-3 py-1 rounded-full uppercase tracking-wider font-semibold">
+            <span className="font-mono-tech text-xs text-[#b5a3cd] bg-[#6c5d7e]/20 px-3 py-1 rounded-full uppercase tracking-wider font-semibold">
               {project.year}
             </span>
-            <span className="font-mono-tech text-xs text-[#d4c4b7]/60 uppercase tracking-wider hidden sm:inline">
+            <span className="font-mono-tech text-xs text-[#c4bed0]/65 uppercase tracking-wider hidden sm:inline">
               {project.category}
             </span>
 
             {/* Circular Action Arrow Button (Top Right) */}
-            <div className="w-10 h-10 rounded-full bg-[#26211b] group-hover:bg-[#f2c08d] flex items-center justify-center transition-colors duration-300 ml-1 shrink-0">
-              <span className="material-symbols-outlined text-lg text-[#d4c4b7] group-hover:text-[#16130f] group-hover:rotate-45 group-hover:-translate-y-0.5 transition-all duration-300">
+            <div className="w-10 h-10 rounded-full bg-[#2f2b36] group-hover:bg-[#6c5d7e] flex items-center justify-center transition-colors duration-300 ml-1 shrink-0">
+              <span className="material-symbols-outlined text-lg text-[#c4bed0] group-hover:text-[#f5f2f9] group-hover:rotate-45 group-hover:-translate-y-0.5 transition-all duration-300">
                 north_east
               </span>
             </div>
@@ -122,11 +122,11 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
         <div className={`grid grid-cols-1 ${project.id === 'sakido' ? 'md:grid-cols-12' : 'grid-cols-1'} gap-8 items-center relative z-10 pt-2`}>
           {/* Left Narrative Column */}
           <div className={project.id === 'sakido' ? 'md:col-span-6 lg:col-span-7 space-y-4' : 'col-span-12 space-y-4'}>
-            <h3 className="font-anton text-4xl sm:text-5xl lg:text-6xl text-[#eae1db] group-hover:text-[#f2c08d] tracking-wide transition-all duration-300">
+            <h3 className="font-anton text-4xl sm:text-5xl lg:text-6xl text-[#efecf4] group-hover:text-[#b5a3cd] tracking-wide transition-all duration-300">
               {project.title}
             </h3>
 
-            <p className="text-base text-[#d4c4b7]/90 leading-relaxed font-sans group-hover:text-[#eae1db] transition-colors">
+            <p className="text-base text-[#c4bed0]/90 leading-relaxed font-sans group-hover:text-[#efecf4] transition-colors">
               {project.description}
             </p>
 
@@ -136,22 +136,22 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
                 {project.subProjects.map(sub => (
                   <div
                     key={sub.name}
-                    className="bg-[#16130f]/75 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4"
+                    className="bg-[#1b191f]/80 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4"
                   >
                     <div className="space-y-1.5 max-w-2xl">
                       <div className="flex items-center gap-3">
-                        <span className="font-mono-tech text-sm font-semibold text-[#f2c08d] tracking-wide">
+                        <span className="font-mono-tech text-sm font-semibold text-[#b5a3cd] tracking-wide">
                           {sub.name}
                         </span>
-                        <span className="font-mono-tech text-xs text-[#d4c4b7]/50">
+                        <span className="font-mono-tech text-xs text-[#c4bed0]/55">
                           {sub.year}
                         </span>
                       </div>
-                      <p className="text-sm text-[#d4c4b7]/85 leading-relaxed">
+                      <p className="text-sm text-[#c4bed0]/85 leading-relaxed">
                         {sub.summary}
                       </p>
                     </div>
-                    <span className="font-mono-tech text-xs text-[#d4c4b7]/55 sm:text-right shrink-0">
+                    <span className="font-mono-tech text-xs text-[#c4bed0]/60 sm:text-right shrink-0">
                       {sub.stack}
                     </span>
                   </div>
@@ -164,7 +164,7 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
               {project.tags.map(tag => (
                 <span
                   key={tag}
-                  className="px-3.5 py-1.5 bg-[#26211b] group-hover:bg-[#2d2720] font-mono-tech text-xs font-medium text-[#d4c4b7] uppercase rounded-lg transition-colors"
+                  className="px-3.5 py-1.5 bg-[#2f2b36] group-hover:bg-[#383341] font-mono-tech text-xs font-medium text-[#c4bed0] uppercase rounded-lg transition-colors"
                 >
                   {tag}
                 </span>
@@ -201,10 +201,10 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="mb-16"
       >
-        <span className="font-mono-tech text-xs text-[#f2c08d] uppercase tracking-[0.2em] block">
+        <span className="font-mono-tech text-xs text-[#a796bd] uppercase tracking-[0.2em] block">
           02 — WORK
         </span>
-        <h2 className="font-anton text-4xl sm:text-5xl md:text-6xl text-[#eae1db] mt-2 tracking-wide">
+        <h2 className="font-anton text-4xl sm:text-5xl md:text-6xl text-[#efecf4] mt-2 tracking-wide">
           PROJECTS
         </h2>
       </motion.div>

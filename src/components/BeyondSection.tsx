@@ -17,10 +17,10 @@ export const BeyondSection: React.FC = () => {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="mb-20"
       >
-        <span className="font-mono-tech text-xs text-[#f2c08d] uppercase tracking-[0.2em] block">
+        <span className="font-mono-tech text-xs text-[#a796bd] uppercase tracking-[0.2em] block">
           04 — BEYOND
         </span>
-        <h2 className="font-anton text-4xl sm:text-5xl md:text-6xl text-[#eae1db] mt-2 tracking-wide">
+        <h2 className="font-anton text-4xl sm:text-5xl md:text-6xl text-[#efecf4] mt-2 tracking-wide">
           INTERESTS
         </h2>
       </motion.div>
@@ -38,17 +38,17 @@ export const BeyondSection: React.FC = () => {
               onClick={() => setActiveInterest(isActive ? null : item.id)}
               className={`p-6 md:p-8 h-full flex flex-col space-y-3 rounded-2xl transition-colors duration-200 ease-out cursor-pointer relative group ${
                 isActive
-                  ? 'bg-[#26201a] shadow-[0_16px_36px_rgba(0,0,0,0.55)]'
-                  : 'bg-[#1c1814] hover:bg-[#231e19] shadow-[0_10px_24px_rgba(0,0,0,0.35)]'
+                  ? 'bg-[#2c2734] shadow-[0_16px_36px_rgba(0,0,0,0.55)]'
+                  : 'bg-[#232028] hover:bg-[#2a2630] shadow-[0_10px_24px_rgba(0,0,0,0.35)]'
               }`}
             >
               <div className="flex justify-between items-center">
-                <span className="font-mono-tech text-xs text-[#d4a574] block uppercase tracking-wider">
+                <span className="font-mono-tech text-xs text-[#a796bd] block uppercase tracking-wider">
                   {item.tag}
                 </span>
                 {item.highlight && (
-                  <span className={`font-mono-tech text-[10px] px-2 py-0.5 rounded transition-colors ${
-                    isActive ? 'bg-[#f2c08d]/20 text-[#f2c08d] font-bold' : 'text-[#d4c4b7]/40 bg-white/5'
+                  <span className={`font-mono-tech text-[10px] px-2.5 py-0.5 rounded transition-colors ${
+                    isActive ? 'bg-[#6c5d7e]/35 text-[#efecf4] font-bold' : 'text-[#c4bed0]/65 bg-[#2f2b36]'
                   }`}>
                     {item.highlight}
                   </span>
@@ -56,7 +56,7 @@ export const BeyondSection: React.FC = () => {
               </div>
 
               <p className={`text-base flex-grow leading-relaxed transition-colors ${
-                isActive ? 'text-[#eae1db] font-medium' : 'text-[#d4c4b7] group-hover:text-[#eae1db]'
+                isActive ? 'text-[#efecf4] font-medium' : 'text-[#c4bed0] group-hover:text-[#efecf4]'
               }`}>
                 {item.description}
               </p>

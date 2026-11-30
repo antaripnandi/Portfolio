@@ -110,10 +110,10 @@ export const IntroSplashScreen: React.FC<IntroSplashScreenProps> = ({ onComplete
           ease: isSkipped ? [0.4, 0, 1, 1] : [0.76, 0, 0.24, 1],
         }}
         style={{ willChange: 'transform, opacity' }}
-        className="fixed inset-0 w-full h-[100dvh] z-[9999] bg-[#16130f] flex flex-col items-center justify-center pointer-events-auto select-none overflow-hidden cursor-pointer touch-none"
+        className="fixed inset-0 w-full h-[100dvh] z-[9999] bg-[#1b191f] flex flex-col items-center justify-center pointer-events-auto select-none overflow-hidden cursor-pointer touch-none"
       >
         {fontReady && (
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:gap-6 font-anton text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-[#eae1db] text-center px-6">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:gap-6 font-anton text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-[#efecf4] text-center px-6">
             {WORDS.map((word, idx) => (
               <motion.div
                 key={word}
@@ -131,7 +131,7 @@ export const IntroSplashScreen: React.FC<IntroSplashScreenProps> = ({ onComplete
                 className="flex items-center"
               >
                 <span>{word.replace('.', '')}</span>
-                <span className="text-[#f2c08d]">.</span>
+                <span className="text-[#8e7aa8]">.</span>
               </motion.div>
             ))}
           </div>

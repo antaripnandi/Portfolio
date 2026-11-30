@@ -13,7 +13,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
   const [isHovered, setIsHovered] = useState(false);
   const [isConnectOpen, setIsConnectOpen] = useState(false);
 
-  // Load animation sequence states
+  // Load animation sequence states (same staggered timing: UI -> Name -> Avatar)
   const [uiLoaded, setUiLoaded] = useState(false);
   const [nameLoaded, setNameLoaded] = useState(false);
   const [avatarLoaded, setAvatarLoaded] = useState(false);
@@ -21,17 +21,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
   // Parallax and fluid scroll fade calculation
   const [scrollY, setScrollY] = useState(0);
   const heroOpacity = Math.max(0, Math.min(1, 1 - scrollY / 550));
-  const heroScale = Math.max(0.92, 1 - scrollY / 2500);
-  const heroTranslateY = scrollY * 0.15;
+  const heroScale = Math.max(0.94, 1 - scrollY / 2800);
+  const heroTranslateY = scrollY * 0.14;
 
   useEffect(() => {
     if (!isSplashFinished) return;
 
-    // Stage 1: Load UI elements (pills, background frame) smoothly
     const t0 = setTimeout(() => setUiLoaded(true), 100);
-    // Stage 2: Load Name smoothly after UI
     const t1 = setTimeout(() => setNameLoaded(true), 550);
-    // Stage 3: Load Avatar smoothly after Name
     const t2 = setTimeout(() => setAvatarLoaded(true), 1100);
 
     let ticking = false;
@@ -54,7 +51,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
     };
   }, [isSplashFinished]);
 
-  // Handle ESC key press for Avatar preview modal
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && previewAvatar) {
@@ -67,17 +63,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
 
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
 
-  // Magnetic hover effect & cursor tracking
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!avatarRef.current) return;
     const rect = avatarRef.current.getBoundingClientRect();
     const relativeX = e.clientX - rect.left;
     const relativeY = e.clientY - rect.top;
 
-    const magX = (relativeX - rect.width / 2) * 0.35;
-    const magY = (relativeY - rect.height / 2) * 0.35;
+    const magX = (relativeX - rect.width / 2) * 0.32;
+    const magY = (relativeY - rect.height / 2) * 0.32;
 
-    setMagneticPos({ x: magX, y: magY, scale: 1.1 });
+    setMagneticPos({ x: magX, y: magY, scale: 1.06 });
     setCursorPos({ x: relativeX, y: relativeY });
     setIsHovered(true);
   };
@@ -88,133 +83,119 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
   };
 
   return (
-    <section id="hero" className="min-h-screen flex flex-col items-center justify-center py-20 text-center relative w-full overflow-hidden">
-      {/* Top Left Connect Button anchored to fixed top bar */}
+    <section id="hero" className="min-h-screen flex flex-col justify-between pt-24 pb-10 sm:pb-12 relative w-full overflow-hidden bg-[#211e25]">
+      {/* Top Left Contact Me Pill Button */}
       <button
         onClick={() => setIsConnectOpen(true)}
-        style={{ backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
-        className={`fixed top-4 left-4 sm:top-6 sm:left-6 md:left-8 z-[100] flex items-center justify-center h-10 px-5 sm:h-11 sm:px-6 bg-[#221d18]/90 hover:bg-[#2b251e] rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.45)] font-mono-tech text-xs uppercase tracking-widest text-[#d4c4b7] hover:text-[#f2c08d] active:scale-95 transition-[opacity,transform,background-color,color] duration-700 ease-out cursor-pointer pointer-events-auto ${
+        className={`fixed top-4 left-4 sm:top-6 sm:left-6 md:left-8 z-[100] flex items-center justify-center h-10 px-5 sm:h-11 sm:px-6 bg-[#6c5d7e] hover:bg-[#7d6c91] rounded-full shadow-[0_12px_30px_rgba(0,0,0,0.45)] font-sans-body text-xs font-semibold tracking-wide text-[#f3eff8] active:scale-95 transition-[opacity,transform,background-color] duration-700 ease-out cursor-pointer pointer-events-auto ${
           uiLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
         }`}
       >
-        CONNECT
+        Contact Me
       </button>
 
-      {/* Background image & smooth continuous gradient fade */}
+      {/* Architectural Diagonal Charcoal Facet Background + Smooth Bottom Fade */}
       <div
-        className={`absolute inset-0 z-0 overflow-hidden pointer-events-none transition-all duration-1000 ease-out ${
-          uiLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
+        className={`absolute inset-0 z-0 overflow-hidden pointer-events-none transition-opacity duration-1000 ease-out ${
+          uiLoaded ? 'opacity-100' : 'opacity-0'
         }`}
       >
+        {/* Right diagonal lighter charcoal plane inspired by Dusty Purple & Charcoal poster */}
         <div
-          className="absolute inset-0 bg-cover bg-center blur-[1.5px] scale-105 opacity-50 transition-opacity duration-300"
-          style={{ backgroundImage: `url('${HERO_DATA.bgHeroUrl}')` }}
+          className="absolute inset-0 bg-[#2c2930]"
+          style={{
+            clipPath: 'polygon(64% 0%, 100% 0%, 100% 100%, 42% 100%)',
+          }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(22, 19, 15, 0.24) 0%, rgba(22, 19, 15, 0.58) 55%, #16130f 100%)',
+              'linear-gradient(180deg, rgba(27, 25, 31, 0) 60%, rgba(27, 25, 31, 0.72) 86%, #1b191f 100%)',
           }}
         />
       </div>
 
-      {/* Glow blobs */}
-      <div
-        className={`absolute top-1/4 left-1/4 w-96 h-96 bg-[#f2c08d] rounded-full glow-blob pointer-events-none transition-opacity duration-1000 ${
-          uiLoaded ? 'opacity-100' : 'opacity-0'
-        }`}
-      />
-      <div
-        className={`absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-[#d4a574] rounded-full glow-blob pointer-events-none transition-opacity duration-1000 ${
-          uiLoaded ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{ animationDelay: '-5s' }}
-      />
+      {/* Spacer for top fixed header */}
+      <div className="h-4 sm:h-6 shrink-0" />
 
-      {/* Content Layer */}
+      {/* Main Poster Layer: Giant Dusty Purple ANTARIP NANDI + Transparent Cutout Avatar */}
       <div
         style={{
           opacity: heroOpacity,
           transform: `translate3d(0, ${heroTranslateY}px, 0) scale(${heroScale})`,
-          willChange: 'opacity, transform'
+          willChange: 'opacity, transform',
         }}
-        className="relative z-10 flex flex-col items-center justify-center pointer-events-none max-w-7xl px-4 w-full transition-opacity duration-150 ease-out gpu-accelerated"
+        className="relative z-10 max-w-screen-xl mx-auto px-6 md:px-12 w-full my-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-4"
       >
-        <div className="relative flex flex-col items-center pointer-events-auto">
-          {/* Name Container with Smooth Transition */}
+        {/* Left/Main Giant Stacked Display Type */}
+        <h1
+          className={`font-anton text-[clamp(4.4rem,16vw,13.5rem)] leading-[0.92] text-[#6c5d7e] tracking-tight select-none uppercase transition-all duration-1000 ease-out ${
+            nameLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
+          <span className="block">{HERO_DATA.nameFirst}</span>
+          <span className="block">{HERO_DATA.nameLast}</span>
+        </h1>
+
+        {/* Right: Transparent Avatar Cutout with Drop Shadow & Same Magnetic/Staggered Animation */}
+        <div
+          className={`relative self-end lg:self-center lg:-ml-16 z-20 transition-all duration-1000 ease-out ${
+            avatarLoaded ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-90 translate-y-6'
+          }`}
+        >
           <div
-            className={`font-anton text-[clamp(3.8rem,15.5vw,11rem)] leading-[0.88] text-[#eae1db] flex flex-col items-center tracking-tight select-none transition-all duration-1000 ease-out ${
-              nameLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-            }`}
+            ref={avatarRef}
+            data-avatar="true"
+            onMouseMove={handleMouseMove}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={handleMouseLeave}
+            onClick={() => setPreviewAvatar(true)}
+            style={{
+              transform: `translate3d(${magneticPos.x}px, ${magneticPos.y}px, 0) scale(${magneticPos.scale})`,
+              willChange: 'transform',
+            }}
+            className="relative group w-48 sm:w-64 md:w-72 lg:w-80 transition-transform duration-200 ease-out cursor-pointer"
           >
-            <span className="block mb-2 sm:mb-3">{HERO_DATA.nameFirst}</span>
+            <img
+              src={HERO_DATA.avatarUrl}
+              alt="Antarip Nandi Avatar"
+              className="w-full h-auto object-contain pointer-events-none drop-shadow-[0_26px_42px_rgba(0,0,0,0.72)]"
+            />
 
-            {/* NANDI positioned with clear gap below ANTARIP */}
-            <div className="relative flex flex-col items-center justify-center w-full mt-1 sm:mt-2 md:mt-3">
-              <span className="block text-[#d4a574] relative z-10">{HERO_DATA.nameLast}</span>
-
-              {/* Avatar placed over the lower section of NANDI */}
-              <div
-                className={`absolute top-[44%] sm:top-[48%] md:top-[54%] z-30 transition-all duration-1000 ease-out ${
-                  avatarLoaded ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-90 translate-y-6'
-                }`}
-                style={{ transform: `translate3d(0, ${scrollY * 0.04}px, 0)`, willChange: 'transform' }}
-              >
-                <div
-                  ref={avatarRef}
-                  data-avatar="true"
-                  onMouseMove={handleMouseMove}
-                  onMouseEnter={() => setIsHovered(true)}
-                  onMouseLeave={handleMouseLeave}
-                  onClick={() => setPreviewAvatar(true)}
-                  style={{
-                    transform: `translate3d(${magneticPos.x}px, ${magneticPos.y}px, 0) scale(${magneticPos.scale})`,
-                    willChange: 'transform'
-                  }}
-                  className="relative group w-24 h-24 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-[22px] sm:rounded-[32px] md:rounded-[36px] overflow-visible transition-transform duration-200 ease-out cursor-pointer bg-[#16130f] shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
-                >
-                  <img
-                    src={HERO_DATA.avatarUrl}
-                    alt="Antarip Nandi Avatar"
-                    className="w-full h-full object-cover rounded-[22px] sm:rounded-[32px] md:rounded-[36px] pointer-events-none"
-                  />
-
-                  {/* Cursor / Touch Badge */}
-                  <div
-                    className={`absolute z-50 pointer-events-none transition-opacity duration-150 ease-out whitespace-nowrap hidden sm:block ${
-                      isHovered ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-                    }`}
-                    style={{
-                      left: `${cursorPos.x + 12}px`,
-                      top: `${cursorPos.y + 8}px`,
-                    }}
-                  >
-                    <div className="bg-[#eae1db] text-[#16130f] font-mono-tech text-[11px] sm:text-xs font-bold tracking-wide uppercase px-4 py-2 rounded-lg shadow-[0_15px_30px_rgba(0,0,0,0.6)] flex items-center gap-2.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-600 flex-shrink-0" />
-                      <span className="whitespace-nowrap">I'm open to work — DM or Email me</span>
-                    </div>
-                  </div>
-                </div>
+            {/* Hover Status Badge */}
+            <div
+              className={`absolute z-50 pointer-events-none transition-opacity duration-150 ease-out whitespace-nowrap hidden sm:block ${
+                isHovered ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+              }`}
+              style={{
+                left: `${cursorPos.x + 12}px`,
+                top: `${cursorPos.y + 8}px`,
+              }}
+            >
+              <div className="bg-[#efecf4] text-[#1b191f] font-mono-tech text-[11px] sm:text-xs font-bold tracking-wide uppercase px-4 py-2 rounded-lg shadow-[0_15px_30px_rgba(0,0,0,0.6)] flex items-center gap-2.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-600 flex-shrink-0" />
+                <span className="whitespace-nowrap">I'm open to work — DM or Email me</span>
               </div>
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* Location & Specialty Pills (Loaded smoothly with UI) */}
-          <div
-            className={`mt-16 sm:mt-24 md:mt-28 flex flex-wrap justify-center gap-2 sm:gap-3 pointer-events-auto transition-all duration-1000 ease-out px-2 ${
-              uiLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-            }`}
-          >
-            <span className="px-3.5 py-1.5 bg-[#211c17] rounded-lg font-mono-tech text-xs text-[#d4c4b7]/80 uppercase tracking-wider">
-              {HERO_DATA.location}
-            </span>
-            <span className="px-3.5 py-1.5 bg-[#211c17] rounded-lg font-mono-tech text-xs text-[#d4c4b7]/80 uppercase tracking-wider">
-              {HERO_DATA.age}
-            </span>
-            <span className="px-3.5 py-1.5 bg-[#211c17] rounded-lg font-mono-tech text-xs text-[#d4c4b7]/80 uppercase tracking-wider">
-              {HERO_DATA.specialization}
-            </span>
+      {/* Bottom Left Two-Column Editorial Meta (matching reference poster bottom-left) */}
+      <div
+        className={`relative z-10 max-w-screen-xl mx-auto px-6 md:px-12 w-full pt-8 transition-all duration-1000 ease-out ${
+          uiLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}
+      >
+        <div className="flex flex-wrap gap-x-10 gap-y-3 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#c4bed0]/80 leading-relaxed">
+          <div>
+            <span className="block text-[#efecf4]">{HERO_DATA.location}</span>
+            <span className="block text-[#c4bed0]/65">{HERO_DATA.age}</span>
+          </div>
+          <div>
+            <span className="block text-[#efecf4]">{HERO_DATA.specialization}</span>
+            <span className="block text-[#a796bd]">Open to work</span>
           </div>
         </div>
       </div>
@@ -225,20 +206,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
           onClick={() => setPreviewAvatar(false)}
           className="fixed inset-0 z-[250] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer"
         >
-          <div className="relative max-w-sm w-full bg-[#1e1a15] p-4 rounded-3xl shadow-2xl text-center">
+          <div className="relative max-w-sm w-full bg-[#242129] p-6 rounded-3xl shadow-2xl text-center">
             <img
               src={HERO_DATA.avatarUrl}
               alt="Antarip Nandi Avatar Large"
-              className="w-full h-auto rounded-2xl mx-auto"
+              className="w-64 h-auto mx-auto drop-shadow-[0_20px_36px_rgba(0,0,0,0.75)]"
             />
-            <p className="mt-3 font-mono-tech text-xs text-[#f2c08d]">Antarip Nandi (Developer Avatar)</p>
-            <p className="text-[11px] text-[#d4c4b7]/60 font-mono-tech mt-1">Click anywhere to close</p>
+            <p className="mt-4 font-mono-tech text-xs text-[#b5a3cd]">Antarip Nandi</p>
+            <p className="text-[11px] text-[#c4bed0]/60 font-mono-tech mt-1">Click anywhere to close</p>
           </div>
         </div>
       )}
+
       {/* Connect Modal */}
       <ConnectModal isOpen={isConnectOpen} onClose={() => setIsConnectOpen(false)} />
     </section>
   );
 };
-
