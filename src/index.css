@@ -14,7 +14,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
   }
@@ -95,17 +94,11 @@
 }
 
 .glow-blob {
-  filter: blur(80px);
-  -webkit-filter: blur(80px);
-  opacity: 0.08;
+  filter: blur(110px);
+  -webkit-filter: blur(110px);
+  opacity: 0.055;
   animation: float 20s infinite ease-in-out;
   will-change: transform;
-}
-
-.grain-overlay {
-  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDYOrw63weKeQyMZEMHVIU4mcqrxy4SefFzYVBojXid_HYHpSPvMHgtyDNRviv2LQ2H12qWWhUI-NEFUbq6Cf3VSbbcnR0wqn4eXd6_I1tpH6-HhkcFZ8otfOZodrisqoAxhWCOBt8QNVNircRIj44eLAX_Zi9Sk16wQc3KrRJRBvCq050TAAcGYlsC0QL9jgMkPPbJDBQ9qWgvFTE1LywskqpndRQ0VUOmX8Z8wCptSN-b2Am0vDj-lvaX0w7Jk4nS7bD8l1M86un4');
-  opacity: 0.035;
-  pointer-events: none;
 }
 
 /* Infinite Marquee Animations for Music Showcase */
@@ -137,17 +130,6 @@
 .pause-on-hover:hover .animate-marquee-left,
 .pause-on-hover:hover .animate-marquee-right {
   animation-play-state: paused !important;
-}
-
-/* Card hover glow with hardware acceleration */
-.card-amber-hover {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-  will-change: transform;
-}
-.card-amber-hover:hover {
-  border-color: rgba(242, 192, 141, 0.4);
-  box-shadow: 0 15px 30px -10px rgba(212, 165, 116, 0.25);
-  transform: translate3d(0, -4px, 0) scale(1.01);
 }
 
 /* Custom thin dark scrollbar */

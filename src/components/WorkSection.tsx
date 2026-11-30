@@ -67,9 +67,6 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
           }}
         />
 
-        {/* Ambient Top Shimmer Line */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#f2c08d] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
         {/* Top Row: Quick Circular Action Buttons (GitHub & Live Link) + Category Badge + Action Arrow */}
         <div className="flex items-center justify-between relative z-20">
           <div className="flex items-center gap-3">
@@ -121,7 +118,7 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
           </div>
         </div>
 
-        {/* Main Grid: Left Narrative + Right Laptop Device Preview (for Sakido app only) */}
+        {/* Main Grid: Left Narrative + Right Computer Monitor Preview (for Sakido app only) */}
         <div className={`grid grid-cols-1 ${project.id === 'sakido' ? 'md:grid-cols-12' : 'grid-cols-1'} gap-8 items-center relative z-10 pt-2`}>
           {/* Left Narrative Column */}
           <div className={project.id === 'sakido' ? 'md:col-span-6 lg:col-span-7 space-y-4' : 'col-span-12 space-y-4'}>
@@ -132,6 +129,33 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
             <p className="text-base text-[#d4c4b7]/90 leading-relaxed font-sans group-hover:text-[#eae1db] transition-colors">
               {project.description}
             </p>
+
+            {/* Sub-project summary strip for Other Small Projects */}
+            {project.subProjects && project.subProjects.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                {project.subProjects.map(sub => (
+                  <div
+                    key={sub.name}
+                    className="bg-[#1e1a15] border border-white/10 rounded-xl p-4 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono-tech text-xs font-bold text-[#f2c08d] uppercase tracking-wider">
+                        {sub.name}
+                      </span>
+                      <span className="font-mono-tech text-[10px] text-[#d4c4b7]/60">
+                        {sub.year}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#d4c4b7]/80 leading-relaxed">
+                      {sub.summary}
+                    </p>
+                    <span className="font-mono-tech text-[10px] text-[#d4c4b7]/50 block pt-0.5">
+                      {sub.stack}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {/* Tag Chips */}
             <div className="flex flex-wrap gap-2.5 pt-3">
@@ -146,31 +170,27 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
             </div>
           </div>
 
-          {/* Right Laptop Device Mockup Preview Frame (Only for Sakido app) */}
+          {/* Right Computer Monitor Frame Preview (Only for Sakido app) */}
           {project.id === 'sakido' && (
-            <div className="md:col-span-6 lg:col-span-5 w-full">
-              <div className="relative w-full aspect-video md:aspect-[4/3] rounded-2xl overflow-hidden bg-[#0d0b09] border border-white/15 shadow-2xl group-hover:border-[#f2c08d]/40 transition-all flex flex-col">
-                {/* Device Header Bar */}
-                <div className="h-7 bg-[#181410] border-b border-white/10 px-3 flex items-center justify-between shrink-0 z-10">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
-                  </div>
-                  <span className="font-mono text-[10px] text-[#d4c4b7]/50 truncate max-w-[160px]">
-                    https://sakidoapp.vercel.app
-                  </span>
-                </div>
-
-                {/* Sakido Hero Image */}
-                <div className="relative flex-1 overflow-hidden bg-black">
+            <div className="md:col-span-6 lg:col-span-5 w-full flex flex-col items-center">
+              {/* Monitor Chassis */}
+              <div className="w-full rounded-2xl bg-[#181410] p-2.5 pb-2 border border-white/15 group-hover:border-[#f2c08d]/40 shadow-2xl transition-colors">
+                {/* Screen Panel */}
+                <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden bg-black border border-white/10">
                   <img
                     src="/sakido-hero.png"
-                    alt="Sakido Academic Portal"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    alt="Sakido Student Workspace"
+                    className="w-full h-full object-cover"
                   />
                 </div>
+                {/* Monitor Bottom Chin */}
+                <div className="h-4 flex items-center justify-center gap-2 pt-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#f2c08d]/60" />
+                </div>
               </div>
+              {/* Monitor Neck & Base Stand */}
+              <div className="w-10 h-5 bg-gradient-to-b from-[#231f1b] to-[#1a1612] border-x border-white/10" />
+              <div className="w-32 h-2 rounded-full bg-[#231f1b] border border-white/15 shadow-lg" />
             </div>
           )}
         </div>

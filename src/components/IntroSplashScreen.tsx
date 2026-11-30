@@ -116,16 +116,6 @@ export const IntroSplashScreen: React.FC<IntroSplashScreenProps> = ({ onComplete
             </motion.div>
           ))}
         </div>
-
-        {/* Minimal accent line at bottom */}
-        <div className="absolute bottom-0 left-0 w-full h-[2px] bg-white/5">
-          <motion.div
-            initial={{ width: '0%' }}
-            animate={{ width: isSlidingOut ? '100%' : '90%' }}
-            transition={{ duration: isSkipped ? 0.35 : 2.2, ease: 'linear' }}
-            className="h-full bg-gradient-to-r from-transparent via-[#f2c08d] to-transparent"
-          />
-        </div>
       </motion.div>
     </AnimatePresence>
   );

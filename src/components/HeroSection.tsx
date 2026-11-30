@@ -100,18 +100,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
         CONNECT
       </button>
 
-      {/* Background image & gradient layer (Loads with UI) */}
+      {/* Background image & smooth continuous gradient fade */}
       <div
         className={`absolute inset-0 z-0 overflow-hidden pointer-events-none transition-all duration-1000 ease-out ${
           uiLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
         }`}
       >
         <div
-          className="absolute inset-0 bg-cover bg-center blur-[2px] opacity-40 transition-opacity duration-300 mix-blend-normal"
+          className="absolute inset-0 bg-cover bg-center blur-[12px] scale-105 opacity-30 transition-opacity duration-300"
           style={{ backgroundImage: `url('${HERO_DATA.bgHeroUrl}')` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-[#16130f]/60 via-[#16130f]/90 to-[#16130f]" />
-        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#16130f] to-transparent z-10" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(22, 19, 15, 0.35) 0%, rgba(22, 19, 15, 0.72) 55%, #16130f 100%)',
+          }}
+        />
       </div>
 
       {/* Glow blobs */}

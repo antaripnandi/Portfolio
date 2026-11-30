@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Project } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
-import { SudokuGame } from './SudokuGame';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -129,50 +128,93 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
           )}
 
-          {(project.demoType === 'interactive-sudoku' || project.id === 'sudoku') && (
-            <div className="my-6 border-t border-white/10 pt-6">
-              <SudokuGame />
-            </div>
-          )}
-
-          {project.demoType === 'openclaw-agent' && (
-            <div className="my-6 border-t border-white/10 pt-6 bg-[#16130f] p-5 rounded-xl border border-white/10 space-y-3 font-mono-tech text-xs">
+          {project.demoType === 'poppy-preview' && (
+            <div className="my-6 bg-[#16130f] p-5 rounded-xl border border-white/10 space-y-2 font-mono-tech text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#f2c08d] font-bold">OpenClaw Agent Orchestrator Console</span>
-                <span className="text-[#d4c4b7]/40 text-[10px]">100+ AGENTS ACTIVE</span>
+                <span className="text-[#f2c08d] font-bold">Release Status</span>
+                <span className="text-[#d4c4b7]/70 text-[10px] uppercase">In Active Development · Not Yet Shipped</span>
               </div>
-              <div className="space-y-1.5 text-[#d4c4b7]/80 bg-[#110e0a] p-3 rounded border border-white/5">
-                <p><span className="text-emerald-400">[SYSTEM]</span> Agent swarm initialized across 12 worker nodes.</p>
-                <p><span className="text-amber-400">[ROUTER]</span> Dispatched query: "Autonomous multi-step code compilation".</p>
-                <p><span className="text-blue-400">[AGENT-42]</span> Task parsed into 4 sub-agents. Executing in parallel...</p>
-                <p><span className="text-emerald-400">[SUCCESS]</span> Verification complete with 100% test coverage.</p>
-              </div>
+              <p className="text-[#d4c4b7]/80 leading-relaxed font-sans-body">
+                Poppy is currently being finalized ahead of its first Windows installer release (geometry tuning, per-app audio mixer, and layout polish). Source link and installer will be added here on release.
+              </p>
             </div>
           )}
 
           {project.demoType === 'minecraft-mod' && (
-            <div className="my-6 border-t border-white/10 pt-6 bg-[#16130f] p-5 rounded-xl border border-white/10 space-y-3 font-mono-tech text-xs">
-              <div className="flex items-center justify-between">
-                <span className="text-[#f2c08d] font-bold">Minecraft Modding API Suite</span>
-                <span className="text-[#d4c4b7]/40 text-[10px]">JAVA 21 / FABRIC & FORGE</span>
+            <div className="my-6 bg-[#16130f] p-5 rounded-xl border border-white/10 space-y-3 font-mono-tech text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[#f2c08d] font-bold">Published Modrinth Suite (20K+ Downloads)</span>
+                <span className="text-[#d4c4b7]/50 text-[10px]">JAVA 17/21 · FABRIC & NEOFORGE</span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-1">
-                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 hover:border-[#f2c08d]/50 transition-all text-center group">
-                  <span className="text-[#f2c08d] font-bold block mb-1 group-hover:scale-105 transition-transform">F3 Advance</span>
-                  <span className="text-[10px] text-[#d4c4b7]/70 block">Customizable debug HUD & telemetry</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
+                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#f2c08d] font-bold">Bigger Ender Chest</span>
+                    <span className="text-[10px] text-[#d4c4b7]/60">14.8K+</span>
+                  </div>
+                  <span className="text-[11px] text-[#d4c4b7]/75 block">54-slot expanded Ender Chest storage (Fabric)</span>
                 </div>
-                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 hover:border-[#f2c08d]/50 transition-all text-center group">
-                  <span className="text-[#f2c08d] font-bold block mb-1 group-hover:scale-105 transition-transform">VeinMiner</span>
-                  <span className="text-[10px] text-[#d4c4b7]/70 block">Connected block mining algorithm</span>
+                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#f2c08d] font-bold">Veinminer Crouch</span>
+                    <span className="text-[10px] text-[#d4c4b7]/60">2.4K+</span>
+                  </div>
+                  <span className="text-[11px] text-[#d4c4b7]/75 block">BFS connected ore mining with server config (Fabric & NeoForge)</span>
                 </div>
-                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 hover:border-[#f2c08d]/50 transition-all text-center group">
-                  <span className="text-[#f2c08d] font-bold block mb-1 group-hover:scale-105 transition-transform">Ender Extender</span>
-                  <span className="text-[10px] text-[#d4c4b7]/70 block">Multi-tab dimensional storage</span>
+                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#f2c08d] font-bold">F3 Advance</span>
+                    <span className="text-[10px] text-[#d4c4b7]/60">1.7K+</span>
+                  </div>
+                  <span className="text-[11px] text-[#d4c4b7]/75 block">Color-coded F3 debug HUD with per-line toggles (Fabric)</span>
                 </div>
-                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 hover:border-[#f2c08d]/50 transition-all text-center group">
-                  <span className="text-[#f2c08d] font-bold block mb-1 group-hover:scale-105 transition-transform">Barrel Extender</span>
-                  <span className="text-[10px] text-[#d4c4b7]/70 block">Custom NBT tile entities</span>
+                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#f2c08d] font-bold">Barrel Extender</span>
+                    <span className="text-[10px] text-[#d4c4b7]/60">1.0K+</span>
+                  </div>
+                  <span className="text-[11px] text-[#d4c4b7]/75 block">54-slot expanded vanilla barrels (Fabric)</span>
                 </div>
+                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 space-y-1 sm:col-span-2 lg:col-span-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#f2c08d] font-bold">Bigger Shulker Boxes</span>
+                    <span className="text-[10px] text-[#d4c4b7]/60">520+</span>
+                  </div>
+                  <span className="text-[11px] text-[#d4c4b7]/75 block">Double-chest capacity (54 slots) for Shulker Boxes in singleplayer & server (Fabric)</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {project.subProjects && project.subProjects.length > 0 && (
+            <div className="my-6 space-y-3 border-t border-white/10 pt-6">
+              <h3 className="font-mono-tech text-xs text-[#f2c08d] uppercase tracking-wider">
+                Included Projects
+              </h3>
+              <div className="grid grid-cols-1 gap-3">
+                {project.subProjects.map(sub => (
+                  <div key={sub.name} className="bg-[#16130f] p-4 rounded-xl border border-white/10 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono-tech text-sm font-bold text-[#eae1db]">{sub.name}</span>
+                      <span className="font-mono-tech text-[11px] text-[#f2c08d]">{sub.year}</span>
+                    </div>
+                    <p className="text-sm text-[#d4c4b7] leading-relaxed">{sub.summary}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <span className="font-mono-tech text-[11px] text-[#d4c4b7]/60">{sub.stack}</span>
+                      {sub.githubUrl && (
+                        <a
+                          href={sub.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono-tech text-xs text-[#f2c08d] hover:underline inline-flex items-center gap-1"
+                        >
+                          <span>GitHub</span>
+                          <span className="material-symbols-outlined text-sm">north_east</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           )}

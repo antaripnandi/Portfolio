@@ -53,8 +53,6 @@ const TiltCard: React.FC<TiltCardProps> = ({ children, onClick, href, className 
           background: `radial-gradient(400px circle at ${glowPos.x}% ${glowPos.y}%, rgba(242, 192, 141, 0.12), transparent 70%)`
         }}
       />
-      {/* Ambient hover border highlight line */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#f2c08d]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       <div className="relative z-10">{children}</div>
     </>
   );

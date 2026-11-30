@@ -11,6 +11,14 @@ export interface SongTrack {
   year: string;
 }
 
+export interface SubProject {
+  name: string;
+  year: string;
+  stack: string;
+  summary: string;
+  githubUrl?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -24,7 +32,8 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   modrinthUrl?: string;
-  demoType?: 'interactive-sudoku' | 'openclaw-agent' | 'minecraft-mod' | 'sakido-portal';
+  subProjects?: SubProject[];
+  demoType?: 'sakido' | 'poppy-preview' | 'minecraft-mod' | 'small-projects';
 }
 
 export interface Interest {

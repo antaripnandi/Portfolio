@@ -17,7 +17,7 @@ import { CustomCursor } from './components/CustomCursor';
 import { IntroSplashScreen } from './components/IntroSplashScreen';
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState<string>('about');
+  const [activeSection, setActiveSection] = useState<string>('');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [splashFinished, setSplashFinished] = useState<boolean>(false);
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
@@ -83,7 +83,7 @@ export default function App() {
     const handleScroll = () => {
       const sectionIds = ['about', 'work', 'now', 'beyond'];
       const viewportMid = window.innerHeight * 0.35; // 35% from top of viewport
-      let currentSection = 'about';
+      let currentSection = '';
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -128,9 +128,6 @@ export default function App() {
 
       {/* Custom Fluid Cursor */}
       <CustomCursor />
-
-      {/* Film grain overlay */}
-      <div className="fixed inset-0 grain-overlay z-50 pointer-events-none" />
 
       {/* Floating navigation */}
       <Navbar

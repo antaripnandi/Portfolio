@@ -74,19 +74,20 @@ export const HERO_DATA = {
   nameLast: 'NANDI',
   location: 'Chennai / Siliguri, India',
   age: '18 Years Old',
-  specialization: 'AI · Sakido Portal · Full-Stack Web Systems',
+  specialization: 'AI · Sakido · Full-Stack Web Systems',
   avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB6Ph1aUBLx03spHIW-mTilL10YVHgWq6NfWqePnyZ3QR5CkCfwiPKHszy7hCFhchLiGfSe-guin6XZVhhlUPBQvjXnIRv-AurxBdWB2AC8OBMc-Eh4lk6Q4_Nsd03sXs8ZvUBoqqeV6xTwQzz5GaQo8qcCUfxgKyYd6zfoXq7C4dl9ysb-I5dEcIKqkyAy5zT2BxpEj-OFfWRYlqlqLplaXF47rBBlvKOiLl6i-1eWGlNexyCcqsJrXjJFokMEmAI7KQZsdULmugW3',
   bgHeroUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCscLaIaKHKFYYnohawIk1fvObNG74L7Ff9hzq-goJgIB1ozz3l_JFaeX1TvuL5R5Wqf2XIOf8zzfAGFo9ggymxb2MVI-EJ9SrXx5QVMm8sIq0NMq_U1wHzpS0pv-qT3o-rfXOWvtfjhnqRxlrtIcwMNXr0cM3TIridX11Np9Ha7CUO1D6pn0_5THVOcsh37YjUIwxVwQ2BiPiZbAzoTk3g-EyiDFq4TkSkejeAqnBgIcwAz__Dx5-id8mia8c1ajfEKDuefpCg1nig'
 };
 
 export const ABOUT_DATA = {
   sectionLabel: '01 — ABOUT',
-  bioPrimary: `I am Antarip Nandi, a developer deeply focused on AI Systems & Agents, Sakido Student Workspace, Minecraft modding, and creative digital engineering. Currently a first-year CSE student studying in Chennai, originally from Siliguri, West Bengal, and specializing in AI/ML.`,
-  bioSecondary: `I build software that balances high technical performance with clean, responsive design — from multi-agent AI tools to custom gameplay mods and unified productivity portals.`,
+  bioPrimary: `I am Antarip Nandi, a developer focused on AI Systems & Agents, desktop utilities like Poppy, Sakido Student Workspace, and Minecraft modding. Currently a first-year CSE student studying in Chennai, originally from Siliguri, West Bengal, and specializing in AI/ML.`,
+  bioSecondary: `I build software that balances high technical performance with clean, responsive design — from Windows desktop tools and multi-agent AI workflows to custom gameplay mods and student workspaces.`,
   skills: [
     { title: 'AI Systems & Agents', subtitle: 'Python / LLMs', tag: 'AI/ML' },
-    { title: 'Sakido Academic Portal', subtitle: 'Unified Student Workspace & Live Sync', tag: 'React / TS' },
-    { title: 'Minecraft Modding', subtitle: 'Java / Modding API', tag: 'Java' },
+    { title: 'Sakido', subtitle: 'Student Workspace & Live Sync', tag: 'React / TS' },
+    { title: 'Poppy', subtitle: 'Windows Dynamic Notch (In Dev)', tag: 'PySide6' },
+    { title: 'Minecraft Modding', subtitle: '20K+ Downloads · 5 Mods', tag: 'Java' },
     { title: 'Video Editing', subtitle: 'DaVinci Resolve', tag: 'Creative' }
   ] as SkillCategory[]
 };
@@ -96,49 +97,84 @@ export const PROJECTS_DATA: Project[] = [
     id: 'sakido',
     title: 'SAKIDO',
     year: '2026',
-    category: 'STUDENT PRODUCTIVITY PORTAL',
-    description: 'A unified workspace designed to help students organize academic life without feeling overwhelmed — bringing class timetables, assignment deadlines, watch-later study videos, course notes, and live 2-way Google Calendar sync into one distractor-free focus app.',
+    category: 'STUDENT WORKSPACE',
+    description: 'A unified workspace designed to help students organize academic life without feeling overwhelmed — bringing class timetables, assignment deadlines, watch-later study videos, course notes, and live 2-way Google Calendar sync into one distraction-free focus app.',
     tags: ['REACT', 'TYPESCRIPT', 'SUPABASE', 'GOOGLE CALENDAR API', 'TAILWIND CSS'],
-    longDescription: 'Sakido empowers students to eliminate distraction and master their academic schedules by replacing 5 scattered productivity tools with a single unified portal. Built with live 2-way Google Calendar sync, Apple-style hourly timetables, and in-app video playback.',
+    longDescription: 'Sakido helps students eliminate distraction and manage their academic schedules by replacing five scattered tools with one unified workspace. Built with live 2-way Google Calendar sync, hourly timetables, and an in-app study video player.',
     features: [
-      'Eliminates academic chaos by consolidating notes, tasks, and schedules into 1 portal',
+      'Consolidates notes, tasks, courses, and schedules into one workspace',
       'Live 2-Way Google Calendar API synchronization for real-time schedule updates',
-      'Apple-style hourly timetable view with live red current-time indicator line',
-      'In-App video player modal for YouTube & Vimeo study videos without external tab distractions',
-      'Course grade average tracking, day inspector modal, and personalized theme workspace'
+      'Hourly timetable view with live current-time indicator',
+      'In-App video player modal for YouTube & Vimeo study videos without tab clutter',
+      'Course grade average tracking, day inspector modal, and workspace themes'
     ],
     architecture: 'React 19 · TypeScript · Supabase Auth · Google Calendar v3 API · Vite',
     githubUrl: 'https://github.com/antaripnandi/Sakido',
     liveUrl: 'https://sakidoapp.vercel.app',
-    demoType: 'sakido-portal'
+    demoType: 'sakido'
+  },
+  {
+    id: 'poppy',
+    title: 'POPPY',
+    year: 'IN PROGRESS',
+    category: 'WINDOWS DESKTOP UTILITY',
+    description: 'A top-bezel Dynamic Notch and productivity island for Windows 10/11 built with Python and PySide6 — putting compact media controls, synced lyrics, per-app audio mixing, file staging, clipboard history, screen time, and a voice assistant at the top of your screen. Not yet shipped.',
+    tags: ['PYTHON', 'PYSIDE6', 'WIN32 API', 'IN DEVELOPMENT'],
+    longDescription: 'Poppy is an upcoming Windows desktop utility (currently in active development, not yet shipped). Hovering the compact top-edge pill opens media controls and system volume, while clicking expands a multi-tab workspace with nine customizable layouts, live LRCLIB lyrics, file Shelf staging, and desktop utilities.',
+    features: [
+      '4-state Dynamic Notch window (Collapsed pill, Hover peek, Notification island, Expanded dashboard)',
+      'Compact media player with live synced LRCLIB lyrics and per-app Windows Core Audio mixer',
+      'Drag-and-drop file Shelf staging, download folder alerts, and clipboard history',
+      'Screen time tracking, Pomodoro focus timer, floating notes, and voice typing / live assistant',
+      '9 layout themes with Dark, Light, and Follow Windows appearance modes'
+    ],
+    architecture: 'Python 3.11 · PySide6 (Qt 6) · ctypes Win32 API · LRCLIB · Inno Setup',
+    demoType: 'poppy-preview'
   },
   {
     id: 'minecraft-mods',
     title: 'MINECRAFT MODS',
     year: '2026',
-    category: 'GAME DEV',
-    description: 'Gameplay and HUD enhancement mods including F3 Advance, VeinMiner, Ender Chest Extender, and Barrel Extender.',
-    tags: ['Java', 'Minecraft Fabric / Forge', 'HUD & UI', 'Modding'],
-    longDescription: 'A collection of gameplay and HUD mods created for Minecraft using Java and modern modding APIs (Fabric/Forge). Designed for minimal memory overhead, clean UI customization, and seamless vanilla gameplay integration.',
+    category: 'GAME DEV · 20K+ DOWNLOADS',
+    description: 'Over 20,000 combined downloads across five published Java mods on Modrinth — Bigger Ender Chest, Veinminer Crouch, F3 Advance, Barrel Extender, and Bigger Shulker Boxes.',
+    tags: ['Java', 'Fabric / NeoForge', '20K+ Downloads', 'Modding'],
+    longDescription: 'A suite of five gameplay, storage, and HUD mods written in Java for Minecraft Fabric and NeoForge. Built for clean vanilla balance, minimal tick overhead, and over 20,000 downloads on Modrinth.',
     features: [
-      'F3 Advance: Customizable debug HUD with real-time FPS graphs and chunk information',
-      'VeinMiner: Mine connected ore veins in a single break with tool durability balance',
-      'Ender Chest Extender: Multi-tab inventory storage linked across dimensions',
-      'Barrel Extender: Expanded storage barrels with fast inventory saving',
-      'Lightweight hooks to keep server and client tick rates fast and smooth'
+      'Bigger Ender Chest (14.8K+ downloads): Expands vanilla Ender Chest storage from 27 to 54 slots',
+      'Veinminer Crouch (2.4K+ downloads): Crouch + correct-tool BFS ore vein mining with safe block cap and server config (Fabric & NeoForge)',
+      'F3 Advance (1.7K+ downloads): Color-coded, organized F3 debug HUD with per-line toggles and performance metrics',
+      'Barrel Extender (1K+ downloads): Expands vanilla barrels from 27 to 54 slots',
+      'Bigger Shulker Boxes (520+ downloads): Expands Shulker Box container storage to 54-slot double-chest capacity'
     ],
-    architecture: 'Java 17/21 · Fabric API / Minecraft Forge · OpenGL HUD Rendering',
+    architecture: 'Java 17/21 · Fabric API · NeoForge · Mixins & OpenGL HUD Rendering',
     modrinthUrl: 'https://modrinth.com/user/antarip',
     demoType: 'minecraft-mod'
   },
   {
-    id: 'coming-soon',
-    title: 'COMING SOON',
-    year: 'NEXT',
-    category: 'FUTURE PROJECTS',
-    description: 'New high-performance AI tools, gameplay engines, and unified student applications currently under active development. Stay tuned for upcoming releases.',
-    tags: ['IN DEVELOPMENT', 'AI & AGENTS', 'FULL STACK'],
-    longDescription: 'Additional projects are actively being designed and built. New web tools, open-source utilities, and AI experimental frameworks will be published here upon public release.'
+    id: 'other-small-projects',
+    title: 'OTHER SMALL PROJECTS',
+    year: '2025–2026',
+    category: 'UTILITIES & LEARNING TOOLS',
+    description: 'Focused side builds including Netzwerk Trainer (a beginner German A1.1 study web app with audio & quizzes) and a multi-provider RAG Textbook Assistant.',
+    tags: ['PYTHON', 'GRADIO', 'GEMINI / GROQ', 'VANILLA JS'],
+    longDescription: 'Smaller standalone web and AI tools built for language study and coursework — designed to stay fast, lightweight, and free of unnecessary framework bloat.',
+    subProjects: [
+      {
+        name: 'Netzwerk Trainer',
+        year: '2026',
+        stack: 'HTML5 · CSS3 · Vanilla JS · Python Audio Script',
+        summary: 'Beginner German A1.1 study trainer covering basics and Chapters 1–2 of Netzwerk neu A1.1, with English explanations, normal/slow German pronunciation audio, XP tracking, and lesson quizzes.',
+        githubUrl: 'https://github.com/antaripnandi/netzwerk-trainer'
+      },
+      {
+        name: 'RAG Textbook Assistant',
+        year: '2026',
+        stack: 'Python · Gradio · Gemini & Groq APIs',
+        summary: 'Interactive study assistant with streaming textbook Chat Q&A, structured Chapter Summaries, and auto-graded MCQ Quizzes backed by automatic multi-key Gemini and Groq LLM rotation.'
+      }
+    ],
+    architecture: 'Vanilla JS / Static Web · Python · Gradio · Gemini & Groq Multi-Key Rotation',
+    demoType: 'small-projects'
   }
 ];
 
@@ -147,17 +183,17 @@ export const NOW_DATA = {
   learning: {
     title: 'Learning',
     items: [
-      { icon: 'bolt', text: 'Advanced Agent Design', detail: 'Exploring multi-agent swarms and function orchestration.' },
-      { icon: 'school', text: 'Student Productivity Systems', detail: 'Mastering academic workspace architecture, live OAuth calendar sync, and focus UX.' },
+      { icon: 'bolt', text: 'Advanced Agent Design', detail: 'Exploring multi-agent workflows and tool orchestration.' },
+      { icon: 'desktop_windows', text: 'Desktop Systems & Qt', detail: 'Refining Win32 window masking, Core Audio routing, and layout themes in Poppy.' },
       { icon: 'palette', text: 'Blender & Video Editing', detail: '3D motion graphics and DaVinci Resolve color grading.' }
     ]
   },
   building: {
     title: 'Building',
     items: [
-      { icon: 'school', text: 'Sakido Academic Portal', detail: 'Consolidating timetables, tasks, course notes, and live 2-way Google Calendar sync for students.' },
-      { icon: 'hub', text: 'Expanding AI Agents', detail: 'Enhancing OpenClaw agent tool-call reliability.' },
-      { icon: 'layers', text: 'More Minecraft Mods', detail: 'New inventory mechanics and custom dimension utilities.' }
+      { icon: 'dock_to_top', text: 'Poppy', detail: 'Polishing the Windows Dynamic Notch layouts, audio mixer, and installer before release.' },
+      { icon: 'school', text: 'Sakido', detail: 'Consolidating timetables, tasks, course notes, and live 2-way Google Calendar sync for students.' },
+      { icon: 'layers', text: 'Minecraft Mods', detail: 'Maintaining five published Fabric & NeoForge mods past 20K+ downloads.' }
     ]
   }
 };
