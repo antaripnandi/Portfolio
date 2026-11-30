@@ -83,9 +83,9 @@ const TiltedSongCard: React.FC<{
     >
       <div
         data-cursor-morph="true"
-        className={`w-[200px] sm:w-[240px] md:w-[270px] aspect-[16/11] rounded-xl sm:rounded-2xl overflow-hidden bg-[#16130f] border border-white/10 shadow-xl relative transition-all duration-300 ${
+        className={`w-[200px] sm:w-[240px] md:w-[270px] aspect-[16/11] rounded-xl sm:rounded-2xl overflow-hidden bg-[#1b1713] shadow-[0_14px_34px_rgba(0,0,0,0.5)] relative transition-shadow duration-300 ${
           isHovered
-            ? 'border-[#f2c08d] ring-2 ring-[#f2c08d]/50 shadow-[0_25px_50px_rgba(242,192,141,0.3)]'
+            ? 'shadow-[0_22px_48px_rgba(0,0,0,0.75)]'
             : ''
         }`}
       >

@@ -59,12 +59,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           data-lenis-prevent
           data-lenis-prevent-wheel
           data-lenis-prevent-touch
-          className="relative z-10 w-full max-w-3xl max-h-[85vh] overflow-y-auto overscroll-contain custom-scrollbar bg-[#1f1b17] border border-white/10 rounded-2xl p-6 md:p-10 shadow-2xl text-[#eae1db]"
+          className="relative z-10 w-full max-w-3xl max-h-[85vh] overflow-y-auto overscroll-contain custom-scrollbar bg-[#1b1713] rounded-2xl p-6 md:p-10 shadow-[0_28px_72px_rgba(0,0,0,0.8)] text-[#eae1db]"
         >
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center transition text-[#d4c4b7]"
+            className="absolute top-6 right-6 w-10 h-10 rounded-full bg-[#241f1a] hover:bg-[#2f2922] flex items-center justify-center transition text-[#d4c4b7]"
             aria-label="Close modal"
           >
             <span className="material-symbols-outlined text-xl">close</span>
@@ -73,10 +73,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           {/* Header info */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <span className="font-mono-tech text-xs text-[#f2c08d] border border-[#d4a574]/30 px-2 py-0.5 rounded uppercase">
+              <span className="font-mono-tech text-xs text-[#f2c08d] bg-[#f2c08d]/10 px-2.5 py-0.5 rounded uppercase">
                 {project.year}
               </span>
-              <span className="font-mono-tech text-xs text-[#d4c4b7]/50 uppercase tracking-wider">
+              <span className="font-mono-tech text-xs text-[#d4c4b7]/55 uppercase tracking-wider">
                 {project.category}
               </span>
             </div>
@@ -93,7 +93,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           {/* Tags */}
           <div className="flex flex-wrap gap-2 my-6">
             {project.tags.map(t => (
-              <span key={t} className="px-2.5 py-1 bg-white/5 font-mono-tech text-xs text-[#d4c4b7]/80 rounded border border-white/5">
+              <span key={t} className="px-2.5 py-1 bg-[#241f1a] font-mono-tech text-xs text-[#d4c4b7]/85 rounded">
                 {t}
               </span>
             ))}
@@ -101,7 +101,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
           {/* Features list */}
           {project.features && project.features.length > 0 && (
-            <div className="space-y-3 my-6 border-t border-white/10 pt-6">
+            <div className="space-y-3 my-6 pt-4">
               <h3 className="font-mono-tech text-xs text-[#f2c08d] uppercase tracking-wider">
                 Key Capabilities & Features
               </h3>
@@ -118,7 +118,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
           {/* Architecture note */}
           {project.architecture && (
-            <div className="my-6 bg-[#16130f] p-4 rounded-xl border border-white/10 space-y-1">
+            <div className="my-6 bg-[#15120e] p-4 rounded-xl space-y-1">
               <span className="font-mono-tech text-[11px] text-[#d4c4b7]/50 uppercase tracking-widest block">
                 Technical Architecture
               </span>
@@ -129,7 +129,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           )}
 
           {project.demoType === 'poppy-preview' && (
-            <div className="my-6 bg-[#16130f] p-5 rounded-xl border border-white/10 space-y-2 font-mono-tech text-xs">
+            <div className="my-6 bg-[#15120e] p-5 rounded-xl space-y-2 font-mono-tech text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-[#f2c08d] font-bold">Release Status</span>
                 <span className="text-[#d4c4b7]/70 text-[10px] uppercase">In Active Development · Not Yet Shipped</span>
@@ -141,41 +141,41 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           )}
 
           {project.demoType === 'minecraft-mod' && (
-            <div className="my-6 bg-[#16130f] p-5 rounded-xl border border-white/10 space-y-3 font-mono-tech text-xs">
+            <div className="my-6 bg-[#15120e] p-5 rounded-xl space-y-3 font-mono-tech text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[#f2c08d] font-bold">Published Modrinth Suite (20K+ Downloads)</span>
                 <span className="text-[#d4c4b7]/50 text-[10px]">JAVA 17/21 · FABRIC & NEOFORGE</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
-                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 space-y-1">
+                <div className="bg-[#231f1b] p-3.5 rounded-lg space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[#f2c08d] font-bold">Bigger Ender Chest</span>
                     <span className="text-[10px] text-[#d4c4b7]/60">14.8K+</span>
                   </div>
                   <span className="text-[11px] text-[#d4c4b7]/75 block">54-slot expanded Ender Chest storage (Fabric)</span>
                 </div>
-                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 space-y-1">
+                <div className="bg-[#231f1b] p-3.5 rounded-lg space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[#f2c08d] font-bold">Veinminer Crouch</span>
                     <span className="text-[10px] text-[#d4c4b7]/60">2.4K+</span>
                   </div>
                   <span className="text-[11px] text-[#d4c4b7]/75 block">BFS connected ore mining with server config (Fabric & NeoForge)</span>
                 </div>
-                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 space-y-1">
+                <div className="bg-[#231f1b] p-3.5 rounded-lg space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[#f2c08d] font-bold">F3 Advance</span>
                     <span className="text-[10px] text-[#d4c4b7]/60">1.7K+</span>
                   </div>
                   <span className="text-[11px] text-[#d4c4b7]/75 block">Color-coded F3 debug HUD with per-line toggles (Fabric)</span>
                 </div>
-                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 space-y-1">
+                <div className="bg-[#231f1b] p-3.5 rounded-lg space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[#f2c08d] font-bold">Barrel Extender</span>
                     <span className="text-[10px] text-[#d4c4b7]/60">1.0K+</span>
                   </div>
                   <span className="text-[11px] text-[#d4c4b7]/75 block">54-slot expanded vanilla barrels (Fabric)</span>
                 </div>
-                <div className="bg-[#231f1b] p-3 rounded-lg border border-white/10 space-y-1 sm:col-span-2 lg:col-span-2">
+                <div className="bg-[#231f1b] p-3.5 rounded-lg space-y-1 sm:col-span-2 lg:col-span-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[#f2c08d] font-bold">Bigger Shulker Boxes</span>
                     <span className="text-[10px] text-[#d4c4b7]/60">520+</span>
@@ -187,13 +187,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           )}
 
           {project.subProjects && project.subProjects.length > 0 && (
-            <div className="my-6 space-y-3 border-t border-white/10 pt-6">
+            <div className="my-6 space-y-3 pt-4">
               <h3 className="font-mono-tech text-xs text-[#f2c08d] uppercase tracking-wider">
                 Included Projects
               </h3>
               <div className="grid grid-cols-1 gap-3">
                 {project.subProjects.map(sub => (
-                  <div key={sub.name} className="bg-[#16130f] p-4 rounded-xl border border-white/10 space-y-2">
+                  <div key={sub.name} className="bg-[#15120e] p-5 rounded-xl space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-mono-tech text-sm font-bold text-[#eae1db]">{sub.name}</span>
                       <span className="font-mono-tech text-[11px] text-[#f2c08d]">{sub.year}</span>
@@ -220,13 +220,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           )}
 
           {/* Action Links */}
-          <div className="flex flex-wrap gap-4 pt-4 border-t border-white/10">
+          <div className="flex flex-wrap gap-4 pt-4">
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2.5 bg-[#f2c08d] hover:bg-[#d4a574] text-[#16130f] font-mono-tech text-xs uppercase font-bold rounded-lg transition flex items-center gap-2 shadow-xs"
+                className="px-4 py-2.5 bg-[#f2c08d] hover:bg-[#d4a574] text-[#16130f] font-mono-tech text-xs uppercase font-bold rounded-lg transition flex items-center gap-2"
               >
                 <span>Launch Live Website</span>
                 <span className="material-symbols-outlined text-sm">north_east</span>
@@ -237,7 +237,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-[#eae1db] font-mono-tech text-xs uppercase font-bold rounded-lg transition flex items-center gap-2 border border-white/10"
+                className="px-4 py-2.5 bg-[#241f1a] hover:bg-[#2f2922] text-[#eae1db] font-mono-tech text-xs uppercase font-bold rounded-lg transition flex items-center gap-2"
               >
                 <span>View on Github</span>
                 <span className="material-symbols-outlined text-sm">north_east</span>
@@ -248,7 +248,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 href={project.modrinthUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-[#eae1db] font-mono-tech text-xs uppercase font-bold rounded-lg transition flex items-center gap-2 border border-white/10"
+                className="px-4 py-2.5 bg-[#241f1a] hover:bg-[#2f2922] text-[#eae1db] font-mono-tech text-xs uppercase font-bold rounded-lg transition flex items-center gap-2"
               >
                 <span>Modrinth Page</span>
                 <span className="material-symbols-outlined text-sm">north_east</span>

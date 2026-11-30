@@ -64,7 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, isSplashFinished 
       {/* Desktop Navigation (Full horizontal bar on md+ screens) */}
       <nav
         style={{ backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
-        className="hidden md:flex items-center gap-6 h-11 px-8 bg-[#231f1b]/85 border border-white/10 rounded-full shadow-2xl"
+        className="hidden md:flex items-center gap-6 h-11 px-8 bg-[#221d18]/90 rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
       >
         {navItems.map(item => {
           const isActive = activeSection === item.id;
@@ -89,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, isSplashFinished 
         <button
           onClick={() => setIsOpen(!isOpen)}
           style={{ backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
-          className="flex items-center justify-center gap-1.5 h-10 px-4 sm:h-11 sm:px-6 bg-[#231f1b]/85 border border-white/10 hover:border-[#f2c08d]/50 rounded-full shadow-2xl font-mono-tech text-xs uppercase tracking-widest text-[#f2c08d] active:scale-95 transition-all cursor-pointer"
+          className="flex items-center justify-center gap-1.5 h-10 px-4 sm:h-11 sm:px-6 bg-[#221d18]/90 hover:bg-[#2b251e] rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.45)] font-mono-tech text-xs uppercase tracking-widest text-[#f2c08d] active:scale-95 transition-[background-color,transform] duration-200 cursor-pointer"
         >
           <span>{currentLabel}</span>
           <span className="material-symbols-outlined text-sm leading-none transition-transform duration-200" style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}>
@@ -99,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, isSplashFinished 
 
         {/* Dropdown menu when clicked */}
         {isOpen && (
-          <div className="absolute top-full right-0 mt-2 w-44 bg-[#231f1b] border border-white/10 rounded-2xl p-3 shadow-2xl flex flex-col gap-1.5 animate-in fade-in slide-in-from-top-2 duration-200 z-[110]">
+          <div className="absolute top-full right-0 mt-2 w-44 bg-[#221d18] rounded-2xl p-3 shadow-[0_18px_40px_rgba(0,0,0,0.65)] flex flex-col gap-1.5 z-[110]">
             {navItems.map(item => {
               const isActive = activeSection === item.id;
               return (

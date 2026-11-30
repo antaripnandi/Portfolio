@@ -56,7 +56,7 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
         onMouseLeave={handleMouseLeave}
         onClick={() => onSelect(project)}
         style={{ transform, transition: 'transform 0.25s ease-out, border-color 0.3s ease, box-shadow 0.3s ease' }}
-        className="group relative bg-[#16130f] hover:bg-[#1c1814] p-6 sm:p-8 md:p-10 cursor-pointer overflow-hidden rounded-3xl border border-white/10 hover:border-[#f2c08d]/50 shadow-lg hover:shadow-2xl hover:shadow-[#f2c08d]/5 transition-all duration-300 flex flex-col gap-6"
+        className="group relative bg-[#1c1814] hover:bg-[#221d18] p-7 sm:p-10 md:p-12 cursor-pointer overflow-hidden rounded-3xl shadow-[0_14px_38px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_54px_rgba(0,0,0,0.65)] transition-[background-color,box-shadow,transform] duration-300 flex flex-col gap-7"
       >
         {/* Cursor Spotlight Gradient Effect */}
         <div
@@ -102,7 +102,7 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="font-mono-tech text-xs text-[#f2c08d] bg-[#f2c08d]/10 border border-[#f2c08d]/30 px-3 py-1 rounded-full uppercase tracking-wider font-bold">
+            <span className="font-mono-tech text-xs text-[#f2c08d] bg-[#f2c08d]/10 px-3 py-1 rounded-full uppercase tracking-wider font-semibold">
               {project.year}
             </span>
             <span className="font-mono-tech text-xs text-[#d4c4b7]/60 uppercase tracking-wider hidden sm:inline">
@@ -110,7 +110,7 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
             </span>
 
             {/* Circular Action Arrow Button (Top Right) */}
-            <div className="w-10 h-10 rounded-full bg-white/5 group-hover:bg-[#f2c08d] border border-white/10 group-hover:border-[#f2c08d] flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-md ml-1 shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#26211b] group-hover:bg-[#f2c08d] flex items-center justify-center transition-colors duration-300 ml-1 shrink-0">
               <span className="material-symbols-outlined text-lg text-[#d4c4b7] group-hover:text-[#16130f] group-hover:rotate-45 group-hover:-translate-y-0.5 transition-all duration-300">
                 north_east
               </span>
@@ -130,26 +130,28 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
               {project.description}
             </p>
 
-            {/* Sub-project summary strip for Other Small Projects */}
+            {/* Spacious Editorial Rows for Other Small Projects */}
             {project.subProjects && project.subProjects.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div className="space-y-3 pt-2">
                 {project.subProjects.map(sub => (
                   <div
                     key={sub.name}
-                    className="bg-[#1e1a15] border border-white/10 rounded-xl p-4 space-y-1.5"
+                    className="bg-[#16130f]/75 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-tech text-xs font-bold text-[#f2c08d] uppercase tracking-wider">
-                        {sub.name}
-                      </span>
-                      <span className="font-mono-tech text-[10px] text-[#d4c4b7]/60">
-                        {sub.year}
-                      </span>
+                    <div className="space-y-1.5 max-w-2xl">
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono-tech text-sm font-semibold text-[#f2c08d] tracking-wide">
+                          {sub.name}
+                        </span>
+                        <span className="font-mono-tech text-xs text-[#d4c4b7]/50">
+                          {sub.year}
+                        </span>
+                      </div>
+                      <p className="text-sm text-[#d4c4b7]/85 leading-relaxed">
+                        {sub.summary}
+                      </p>
                     </div>
-                    <p className="text-xs text-[#d4c4b7]/80 leading-relaxed">
-                      {sub.summary}
-                    </p>
-                    <span className="font-mono-tech text-[10px] text-[#d4c4b7]/50 block pt-0.5">
+                    <span className="font-mono-tech text-xs text-[#d4c4b7]/55 sm:text-right shrink-0">
                       {sub.stack}
                     </span>
                   </div>
@@ -157,12 +159,12 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
               </div>
             )}
 
-            {/* Tag Chips */}
-            <div className="flex flex-wrap gap-2.5 pt-3">
+            {/* Quiet Tonal Tag Chips */}
+            <div className="flex flex-wrap gap-2.5 pt-2">
               {project.tags.map(tag => (
                 <span
                   key={tag}
-                  className="px-3.5 py-1.5 bg-white/5 group-hover:bg-white/10 font-mono-tech text-xs font-bold text-[#d4c4b7] uppercase rounded-lg border border-white/10 hover:border-[#f2c08d]/50 hover:text-[#f2c08d] transition-all"
+                  className="px-3.5 py-1.5 bg-[#26211b] group-hover:bg-[#2d2720] font-mono-tech text-xs font-medium text-[#d4c4b7] uppercase rounded-lg transition-colors"
                 >
                   {tag}
                 </span>
@@ -170,27 +172,16 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
             </div>
           </div>
 
-          {/* Right Computer Monitor Frame Preview (Only for Sakido app) */}
+          {/* Right Studio Monitor Photograph Preview (Only for Sakido app) */}
           {project.id === 'sakido' && (
-            <div className="md:col-span-6 lg:col-span-5 w-full flex flex-col items-center">
-              {/* Monitor Chassis */}
-              <div className="w-full rounded-2xl bg-[#181410] p-2.5 pb-2 border border-white/15 group-hover:border-[#f2c08d]/40 shadow-2xl transition-colors">
-                {/* Screen Panel */}
-                <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden bg-black border border-white/10">
-                  <img
-                    src="/sakido-hero.png"
-                    alt="Sakido Student Workspace"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                {/* Monitor Bottom Chin */}
-                <div className="h-4 flex items-center justify-center gap-2 pt-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#f2c08d]/60" />
-                </div>
+            <div className="md:col-span-6 lg:col-span-5 w-full">
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#16130f] shadow-[0_18px_42px_rgba(0,0,0,0.6)]">
+                <img
+                  src="/sakido-monitor.jpg"
+                  alt="Sakido Student Workspace displayed on desktop monitor"
+                  className="w-full h-full object-cover"
+                />
               </div>
-              {/* Monitor Neck & Base Stand */}
-              <div className="w-10 h-5 bg-gradient-to-b from-[#231f1b] to-[#1a1612] border-x border-white/10" />
-              <div className="w-32 h-2 rounded-full bg-[#231f1b] border border-white/15 shadow-lg" />
             </div>
           )}
         </div>

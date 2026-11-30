@@ -93,7 +93,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
       <button
         onClick={() => setIsConnectOpen(true)}
         style={{ backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
-        className={`fixed top-4 left-4 sm:top-6 sm:left-6 md:left-8 z-[100] flex items-center justify-center h-10 px-4 sm:h-11 sm:px-6 bg-[#231f1b]/85 border border-white/10 hover:border-[#f2c08d]/50 rounded-full shadow-2xl font-mono-tech text-xs uppercase tracking-widest text-[#d4c4b7] hover:text-[#f2c08d] active:scale-95 transition-all duration-1000 ease-out cursor-pointer pointer-events-auto ${
+        className={`fixed top-4 left-4 sm:top-6 sm:left-6 md:left-8 z-[100] flex items-center justify-center h-10 px-5 sm:h-11 sm:px-6 bg-[#221d18]/90 hover:bg-[#2b251e] rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.45)] font-mono-tech text-xs uppercase tracking-widest text-[#d4c4b7] hover:text-[#f2c08d] active:scale-95 transition-[opacity,transform,background-color,color] duration-700 ease-out cursor-pointer pointer-events-auto ${
           uiLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
         }`}
       >
@@ -172,7 +172,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
                     transform: `translate3d(${magneticPos.x}px, ${magneticPos.y}px, 0) scale(${magneticPos.scale})`,
                     willChange: 'transform'
                   }}
-                  className="relative group w-24 h-24 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-[22px] sm:rounded-[32px] md:rounded-[36px] overflow-visible transition-transform duration-200 ease-out cursor-pointer bg-[#16130f] ring-2 ring-[#f2c08d]/40 hover:ring-[#f2c08d] shadow-[0_25px_60px_rgba(242,192,141,0.2)]"
+                  className="relative group w-24 h-24 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-[22px] sm:rounded-[32px] md:rounded-[36px] overflow-visible transition-transform duration-200 ease-out cursor-pointer bg-[#16130f] shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
                 >
                   <img
                     src={HERO_DATA.avatarUrl}
@@ -190,8 +190,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
                       top: `${cursorPos.y + 8}px`,
                     }}
                   >
-                    <div className="bg-[#eae1db] text-[#16130f] font-mono-tech text-[11px] sm:text-xs font-bold tracking-wide uppercase px-4 py-2 rounded-lg shadow-[0_15px_30px_rgba(0,0,0,0.6)] border border-[#16130f]/15 flex items-center gap-2.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse flex-shrink-0" />
+                    <div className="bg-[#eae1db] text-[#16130f] font-mono-tech text-[11px] sm:text-xs font-bold tracking-wide uppercase px-4 py-2 rounded-lg shadow-[0_15px_30px_rgba(0,0,0,0.6)] flex items-center gap-2.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-600 flex-shrink-0" />
                       <span className="whitespace-nowrap">I'm open to work — DM or Email me</span>
                     </div>
                   </div>
@@ -206,13 +206,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
               uiLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
-            <span className="px-3.5 py-1.5 bg-white/5 border border-white/10 rounded-lg font-mono-tech text-xs text-[#d4c4b7]/70 uppercase tracking-wider hover:border-[#f2c08d]/40 transition">
+            <span className="px-3.5 py-1.5 bg-[#211c17] rounded-lg font-mono-tech text-xs text-[#d4c4b7]/80 uppercase tracking-wider">
               {HERO_DATA.location}
             </span>
-            <span className="px-3.5 py-1.5 bg-white/5 border border-white/10 rounded-lg font-mono-tech text-xs text-[#d4c4b7]/70 uppercase tracking-wider hover:border-[#f2c08d]/40 transition">
+            <span className="px-3.5 py-1.5 bg-[#211c17] rounded-lg font-mono-tech text-xs text-[#d4c4b7]/80 uppercase tracking-wider">
               {HERO_DATA.age}
             </span>
-            <span className="px-3.5 py-1.5 bg-white/5 border border-white/10 rounded-lg font-mono-tech text-xs text-[#d4c4b7]/70 uppercase tracking-wider hover:border-[#f2c08d]/40 transition">
+            <span className="px-3.5 py-1.5 bg-[#211c17] rounded-lg font-mono-tech text-xs text-[#d4c4b7]/80 uppercase tracking-wider">
               {HERO_DATA.specialization}
             </span>
           </div>
@@ -225,7 +225,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
           onClick={() => setPreviewAvatar(false)}
           className="fixed inset-0 z-[250] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer"
         >
-          <div className="relative max-w-sm w-full bg-[#1f1b17] p-4 rounded-3xl border border-white/10 text-center">
+          <div className="relative max-w-sm w-full bg-[#1e1a15] p-4 rounded-3xl shadow-2xl text-center">
             <img
               src={HERO_DATA.avatarUrl}
               alt="Antarip Nandi Avatar Large"

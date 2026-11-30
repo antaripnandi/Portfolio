@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
                 <button
                   key={idx}
                   onClick={e => handleDiscordClick(e, social.discordHandle!)}
-                  className="font-mono-tech text-xs text-[#d4c4b7] hover:text-[#f2c08d] transition-colors flex items-center gap-1.5 cursor-pointer bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-md border border-white/5"
+                  className="font-mono-tech text-xs text-[#d4c4b7] hover:text-[#f2c08d] transition-colors flex items-center gap-1.5 cursor-pointer bg-[#211c17] hover:bg-[#29231d] px-3 py-1.5 rounded-lg"
                   title="Click to copy Discord handle"
                 >
                   <span>{social.name}</span>
@@ -53,7 +53,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Reserved / Copyright (At bottom on mobile/tablet) */}
-        <div className="order-2 md:order-1 pt-4 md:pt-0 border-t border-white/5 md:border-none w-full md:w-auto">
+        <div className="order-2 md:order-1 pt-4 md:pt-0 w-full md:w-auto">
           <p className="font-mono-tech text-xs text-[#d4c4b7]/70 uppercase tracking-wider">
             {FOOTER_DATA.copyright}
           </p>

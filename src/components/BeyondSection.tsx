@@ -36,10 +36,10 @@ export const BeyondSection: React.FC = () => {
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
               onClick={() => setActiveInterest(isActive ? null : item.id)}
-              className={`p-6 md:p-8 h-full flex flex-col space-y-3 border rounded-xl bg-[#110e0a]/40 transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] cursor-pointer relative group ${
+              className={`p-6 md:p-8 h-full flex flex-col space-y-3 rounded-2xl transition-colors duration-200 ease-out cursor-pointer relative group ${
                 isActive
-                  ? 'border-[#f2c08d] ring-2 ring-[#f2c08d]/30 shadow-[0_15px_30px_-10px_rgba(242,192,141,0.3)]'
-                  : 'border-white/10 hover:border-[#d4a574]/40 hover:shadow-[0_15px_30px_-10px_rgba(212,165,116,0.3)]'
+                  ? 'bg-[#26201a] shadow-[0_16px_36px_rgba(0,0,0,0.55)]'
+                  : 'bg-[#1c1814] hover:bg-[#231e19] shadow-[0_10px_24px_rgba(0,0,0,0.35)]'
               }`}
             >
               <div className="flex justify-between items-center">

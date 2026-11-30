@@ -57,7 +57,7 @@ const TiltCard: React.FC<TiltCardProps> = ({ children, onClick, href, className 
     </>
   );
 
-  const cardClassName = `relative block w-full rounded-xl border border-white/10 hover:border-[#f2c08d]/60 bg-[#1e1a16] p-5 sm:p-6 text-left transition-colors duration-300 group overflow-hidden ${className}`;
+  const cardClassName = `relative block w-full rounded-xl bg-[#221d18] hover:bg-[#29231d] p-5 sm:p-6 text-left transition-colors duration-200 group overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.3)] ${className}`;
 
   if (href) {
     return (
@@ -193,15 +193,12 @@ export const ConnectModal: React.FC<ConnectModalProps> = ({ isOpen, onClose }) =
             data-lenis-prevent
             data-lenis-prevent-wheel
             data-lenis-prevent-touch
-            className="relative w-full max-w-xl max-h-[85vh] overflow-y-auto overscroll-contain custom-scrollbar bg-[#14110e] border border-white/10 rounded-2xl p-5 sm:p-8 md:p-9 shadow-2xl z-10"
+            className="relative w-full max-w-xl max-h-[85vh] overflow-y-auto overscroll-contain custom-scrollbar bg-[#191511] rounded-2xl p-5 sm:p-8 md:p-9 shadow-[0_28px_72px_rgba(0,0,0,0.8)] z-10"
           >
-            {/* Soft subtle warm top radial glow */}
-            <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-36 bg-[#f2c08d]/10 blur-3xl pointer-events-none rounded-full" />
-
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-[#d4c4b7]/70 hover:text-[#f2c08d] transition-colors cursor-pointer"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#241f1a] hover:bg-[#2f2922] flex items-center justify-center text-[#d4c4b7]/70 hover:text-[#f2c08d] transition-colors cursor-pointer"
               aria-label="Close dialog"
             >
               <span className="material-symbols-outlined text-base">close</span>
@@ -257,10 +254,10 @@ export const ConnectModal: React.FC<ConnectModalProps> = ({ isOpen, onClose }) =
                         <span className="hidden md:inline-block font-sans text-[11px] text-[#d4c4b7]/50 mr-2">
                           {opt.note}
                         </span>
-                        <span className={`font-mono-tech text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-md border transition-all duration-300 flex items-center justify-center gap-1.5 w-full sm:w-auto ${
+                        <span className={`font-mono-tech text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-md transition-colors duration-200 flex items-center justify-center gap-1.5 w-full sm:w-auto ${
                           isCopy && copiedDiscord
-                            ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
-                            : 'bg-white/5 group-hover:bg-[#f2c08d] border-white/10 group-hover:border-[#f2c08d] text-[#d4c4b7] group-hover:text-[#16130f] font-medium'
+                            ? 'bg-emerald-500/20 text-emerald-300'
+                            : 'bg-[#2c2620] group-hover:bg-[#f2c08d] text-[#d4c4b7] group-hover:text-[#16130f] font-medium'
                         }`}>
                           {isCopy && copiedDiscord ? (
                             <>
@@ -290,7 +287,7 @@ export const ConnectModal: React.FC<ConnectModalProps> = ({ isOpen, onClose }) =
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
-                  className="mt-4 p-2.5 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-center font-mono-tech text-xs text-emerald-300 flex items-center justify-center gap-2"
+                  className="mt-4 p-2.5 bg-emerald-500/10 rounded-lg text-center font-mono-tech text-xs text-emerald-300 flex items-center justify-center gap-2"
                 >
                   <span className="material-symbols-outlined text-sm">content_copy</span>
                   <span>Discord username "e5g._" copied to clipboard!</span>

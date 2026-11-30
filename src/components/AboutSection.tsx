@@ -41,7 +41,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
           <div className="pt-2">
             <button
               onClick={onOpenResume}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#231f1b] hover:bg-[#2c2722] border border-white/10 hover:border-[#f2c08d]/60 rounded-xl text-[#f2c08d] font-mono-tech text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow hover:-translate-y-0.5 active:scale-95"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#221d18] hover:bg-[#2b251e] rounded-xl text-[#f2c08d] font-mono-tech text-xs font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.35)] active:scale-95"
             >
               <span className="material-symbols-outlined text-base">description</span>
               <span>Inspect Full Resume / CV</span>
@@ -49,12 +49,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
           </div>
         </div>
 
-        {/* Skills list with borders & hover states */}
-        <div className="md:col-span-5 grid grid-cols-1 gap-4">
+        {/* Skills list using clean surface stepping */}
+        <div className="md:col-span-5 grid grid-cols-1 gap-2.5">
           {ABOUT_DATA.skills.map((skill, index) => (
             <div
               key={index}
-              className="border-t border-white/10 pt-4 flex justify-between items-center group transition-colors duration-300 hover:border-[#f2c08d]/50"
+              className="bg-[#1c1814] hover:bg-[#231e19] rounded-xl px-4 py-3.5 flex justify-between items-center group transition-colors duration-200"
             >
               <span className="font-mono-tech text-xs uppercase text-[#eae1db] group-hover:text-[#f2c08d] transition-colors">
                 {skill.title}
