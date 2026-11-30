@@ -191,7 +191,7 @@ export const NOW_DATA = {
   building: {
     title: 'Building',
     items: [
-      { icon: 'dock_to_top', text: 'Poppy', detail: 'Polishing the Windows Dynamic Notch layouts, audio mixer, and installer before release.' },
+      { icon: 'widgets', text: 'Poppy', detail: 'Polishing the Windows Dynamic Notch layouts, audio mixer, and installer before release.' },
       { icon: 'school', text: 'Sakido', detail: 'Consolidating timetables, tasks, course notes, and live 2-way Google Calendar sync for students.' },
       { icon: 'layers', text: 'Minecraft Mods', detail: 'Maintaining five published Fabric & NeoForge mods past 20K+ downloads.' }
     ]

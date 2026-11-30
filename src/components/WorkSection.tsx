@@ -172,16 +172,14 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
             </div>
           </div>
 
-          {/* Right Studio Monitor Photograph Preview (Only for Sakido app) */}
+          {/* Right Transparent Monitor Cutout Preview (Only for Sakido app) */}
           {project.id === 'sakido' && (
-            <div className="md:col-span-6 lg:col-span-5 w-full">
-              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#16130f] shadow-[0_18px_42px_rgba(0,0,0,0.6)]">
-                <img
-                  src="/sakido-monitor.jpg"
-                  alt="Sakido Student Workspace displayed on desktop monitor"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <div className="md:col-span-6 lg:col-span-5 w-full flex items-center justify-center">
+              <img
+                src="/sakido-monitor.png"
+                alt="Sakido Student Workspace displayed on desktop monitor"
+                className="w-full h-auto object-contain drop-shadow-[0_22px_38px_rgba(0,0,0,0.65)]"
+              />
             </div>
           )}
         </div>

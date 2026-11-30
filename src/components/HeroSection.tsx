@@ -107,14 +107,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
         }`}
       >
         <div
-          className="absolute inset-0 bg-cover bg-center blur-[12px] scale-105 opacity-30 transition-opacity duration-300"
+          className="absolute inset-0 bg-cover bg-center blur-[1.5px] scale-105 opacity-50 transition-opacity duration-300"
           style={{ backgroundImage: `url('${HERO_DATA.bgHeroUrl}')` }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(22, 19, 15, 0.35) 0%, rgba(22, 19, 15, 0.72) 55%, #16130f 100%)',
+              'linear-gradient(180deg, rgba(22, 19, 15, 0.24) 0%, rgba(22, 19, 15, 0.58) 55%, #16130f 100%)',
           }}
         />
       </div>
