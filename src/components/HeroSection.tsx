@@ -130,7 +130,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
       >
         {/* Left/Main Giant Stacked Display Type */}
         <h1
-          className={`font-anton text-[clamp(4.8rem,17.5vw,16.5rem)] leading-[0.90] text-[#8e7aa8] tracking-tight select-none uppercase transition-all duration-1000 ease-out ${
+          className={`font-anton text-[clamp(4.8rem,17.5vw,16.5rem)] leading-[0.90] text-[#b8a3d4] tracking-tight select-none uppercase transition-all duration-1000 ease-out ${
             nameLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
