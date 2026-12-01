@@ -111,16 +111,18 @@ export const PROJECTS_DATA: Project[] = [
     architecture: 'React 19 · TypeScript · Supabase Auth · Google Calendar v3 API · Vite',
     githubUrl: 'https://github.com/antaripnandi/Sakido',
     liveUrl: 'https://sakidoapp.vercel.app',
+    previewImage: '/sakido-monitor.png',
+    previewAlt: 'Sakido Student Workspace displayed on desktop monitor',
     demoType: 'sakido'
   },
   {
     id: 'poppy',
     title: 'POPPY',
-    year: 'IN PROGRESS',
+    year: '2026',
     category: 'WINDOWS DESKTOP UTILITY',
-    description: 'A top-bezel Dynamic Notch and productivity island for Windows 10/11 built with Python and PySide6 — putting compact media controls, synced lyrics, per-app audio mixing, file staging, clipboard history, screen time, and a voice assistant at the top of your screen. Not yet shipped.',
-    tags: ['PYTHON', 'PYSIDE6', 'WIN32 API', 'IN DEVELOPMENT'],
-    longDescription: 'Poppy is an upcoming Windows desktop utility (currently in active development, not yet shipped). Hovering the compact top-edge pill opens media controls and system volume, while clicking expands a multi-tab workspace with nine customizable layouts, live LRCLIB lyrics, file Shelf staging, and desktop utilities.',
+    description: 'A top-bezel Dynamic Notch and productivity island for Windows 10/11 built with Python and PySide6 — putting compact media controls, synced lyrics, per-app audio mixing, file staging, clipboard history, screen time, and a voice assistant at the top of your screen.',
+    tags: ['PYTHON', 'PYSIDE6', 'WIN32 API', 'OPEN SOURCE'],
+    longDescription: 'Poppy is an open-source Windows desktop notch utility bringing music controls, synced lyrics, voice typing, notes, and everyday productivity tools to the top edge of your screen. Currently finalizing the Windows installer release while source and web walkthrough are live.',
     features: [
       '4-state Dynamic Notch window (Collapsed pill, Hover peek, Notification island, Expanded dashboard)',
       'Compact media player with live synced LRCLIB lyrics and per-app Windows Core Audio mixer',
@@ -129,6 +131,10 @@ export const PROJECTS_DATA: Project[] = [
       '9 layout themes with Dark, Light, and Follow Windows appearance modes'
     ],
     architecture: 'Python 3.11 · PySide6 (Qt 6) · ctypes Win32 API · LRCLIB · Inno Setup',
+    githubUrl: 'https://github.com/antaripnandi/poppy',
+    liveUrl: 'https://poppy-omega.vercel.app',
+    previewImage: '/poppy-monitor.png',
+    previewAlt: 'Poppy Dynamic Notch expanded dashboard displayed on desktop monitor',
     demoType: 'poppy-preview'
   },
   {

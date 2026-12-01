@@ -118,10 +118,10 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
           </div>
         </div>
 
-        {/* Main Grid: Left Narrative + Right Computer Monitor Preview (for Sakido app only) */}
-        <div className={`grid grid-cols-1 ${project.id === 'sakido' ? 'md:grid-cols-12' : 'grid-cols-1'} gap-8 items-center relative z-10 pt-2`}>
+        {/* Main Grid: Left Narrative + Right Computer Monitor Preview */}
+        <div className={`grid grid-cols-1 ${project.previewImage ? 'md:grid-cols-12' : 'grid-cols-1'} gap-8 items-center relative z-10 pt-2`}>
           {/* Left Narrative Column */}
-          <div className={project.id === 'sakido' ? 'md:col-span-6 lg:col-span-7 space-y-4' : 'col-span-12 space-y-4'}>
+          <div className={project.previewImage ? 'md:col-span-6 lg:col-span-7 space-y-4' : 'col-span-12 space-y-4'}>
             <h3 className="font-anton text-4xl sm:text-5xl lg:text-6xl text-[#efecf4] group-hover:text-[#b5a3cd] tracking-wide transition-all duration-300">
               {project.title}
             </h3>
@@ -172,12 +172,12 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, inde
             </div>
           </div>
 
-          {/* Right Transparent Monitor Cutout Preview (Only for Sakido app) */}
-          {project.id === 'sakido' && (
+          {/* Right Transparent Monitor Cutout Preview */}
+          {project.previewImage && (
             <div className="md:col-span-6 lg:col-span-5 w-full flex items-center justify-center">
               <img
-                src="/sakido-monitor.png"
-                alt="Sakido Student Workspace displayed on desktop monitor"
+                src={project.previewImage}
+                alt={project.previewAlt || `${project.title} displayed on desktop monitor`}
                 className="w-full h-auto object-contain drop-shadow-[0_22px_38px_rgba(0,0,0,0.65)]"
               />
             </div>

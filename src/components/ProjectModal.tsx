@@ -132,10 +132,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             <div className="my-6 bg-[#17151b] p-5 rounded-xl space-y-2 font-mono-tech text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-[#b5a3cd] font-bold">Release Status</span>
-                <span className="text-[#c4bed0]/70 text-[10px] uppercase">In Active Development · Not Yet Shipped</span>
+                <span className="text-[#c4bed0]/70 text-[10px] uppercase">Website &amp; Source Live · Installer Finalizing</span>
               </div>
               <p className="text-[#c4bed0]/80 leading-relaxed font-sans-body">
-                Poppy is currently being finalized ahead of its first Windows installer release (geometry tuning, per-app audio mixer, and layout polish). Source link and installer will be added here on release.
+                Poppy&apos;s source code and interactive web walkthrough are live; the signed Windows installer release is currently being finalized ahead of packaging.
               </p>
             </div>
           )}

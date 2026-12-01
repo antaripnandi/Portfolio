@@ -32,6 +32,8 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   modrinthUrl?: string;
+  previewImage?: string;
+  previewAlt?: string;
   subProjects?: SubProject[];
   demoType?: 'sakido' | 'poppy-preview' | 'minecraft-mod' | 'small-projects';
 }
