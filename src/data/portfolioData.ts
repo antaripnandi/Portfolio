@@ -110,7 +110,7 @@ export const PROJECTS_DATA: Project[] = [
     ],
     architecture: 'React 19 · TypeScript · Supabase Auth · Google Calendar v3 API · Vite',
     githubUrl: 'https://github.com/antaripnandi/Sakido',
-    liveUrl: 'https://sakidoapp.vercel.app',
+    liveUrl: 'https://sakido.antarip.in',
     previewImage: '/sakido-monitor.png',
     previewAlt: 'Sakido Student Workspace displayed on desktop monitor',
     demoType: 'sakido'
@@ -132,7 +132,7 @@ export const PROJECTS_DATA: Project[] = [
     ],
     architecture: 'Python 3.11 · PySide6 (Qt 6) · ctypes Win32 API · LRCLIB · Inno Setup',
     githubUrl: 'https://github.com/antaripnandi/poppy',
-    liveUrl: 'https://poppy-omega.vercel.app',
+    liveUrl: 'https://poppy.antarip.in',
     previewImage: '/poppy-monitor.png',
     previewAlt: 'Poppy Dynamic Notch expanded dashboard displayed on desktop monitor',
     demoType: 'poppy-preview'
