@@ -1,142 +1,136 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
-const WORDS = ['Dream.', 'Create.', 'Inspire.'];
+// Horizontal cuts between glyphs in the exported wordmark, in source pixels.
+const letterCuts = [116, 219, 317, 418, 520, 626, 676, 755];
+const artworkWidth = 864;
+const artworkHeight = 408;
+const bloomTileSize = 84;
+// Each stem runs from its root to the origin of the matching flower.
+const garden = [
+  { flower: [101, 220, 25], stem: 'M208 223 C185 239 173 235 163 231 C155 227 146 232 143 241', leaf: [178, 236, 126] },
+  { flower: [111, 109, 75], stem: 'M133 232 C123 220 135 209 143 197 C149 188 147 177 153 172', leaf: [140, 202, 214] },
+  { flower: [200, 83, 75], stem: 'M242 260 C266 251 264 229 254 210 C242 188 237 175 242 146', leaf: [255, 213, -35] },
+  { flower: [233, 225, 25], stem: 'M330 228 C314 239 308 255 291 250 C284 248 280 244 275 246', leaf: [309, 247, 145] },
+  { flower: [303, 94, 75], stem: 'M417 226 C423 205 407 179 388 169 C373 161 355 162 345 157', leaf: [394, 172, -75] },
+  { flower: [316, 258, 25], stem: 'M390 221 C377 233 388 252 373 265 C366 270 362 271 358 279', leaf: [378, 259, 23] },
+  { flower: [364, 208, 25], stem: 'M471 215 C454 212 447 220 435 228 C425 235 415 235 406 229', leaf: [440, 226, -122] },
+  { flower: [424, 39, 75], stem: 'M443 253 C445 225 474 210 480 182 C486 150 471 133 466 102', leaf: [480, 176, -30] },
+  { flower: [461, 71, 75], stem: 'M470 133 C478 116 493 116 503 134', leaf: [486, 121, -116] },
+  { flower: [496, 71, 75], stem: 'M503 134 C512 142 529 141 538 134', leaf: [519, 140, 101] },
+  { flower: [518, 121, 75], stem: 'M541 254 C556 247 572 231 577 210 C579 198 569 188 560 184', leaf: [576, 216, -20] },
+  { flower: [614, 129, 75], stem: 'M685 268 C696 247 686 224 671 215 C663 209 655 202 656 192', leaf: [679, 224, -139] },
+  { flower: [634, 98, 75], stem: 'M671 215 C661 197 646 188 653 174 C657 165 666 162 676 161', leaf: [652, 181, -151] },
+  { flower: [669, 87, 75], stem: 'M676 161 C685 150 698 152 711 150', leaf: [691, 153, -69] },
+];
+
+const bloomDelay = (index: number) => 340 + index * 90;
 
 interface IntroSplashScreenProps {
-  onComplete?: () => void;
+  onComplete: () => void;
 }
 
-export const IntroSplashScreen: React.FC<IntroSplashScreenProps> = ({ onComplete }) => {
-  const [isVisible, setIsVisible] = useState(true);
-  const [fontReady, setFontReady] = useState(false);
-  const [isSlidingOut, setIsSlidingOut] = useState(false);
-  const [isSkipped, setIsSkipped] = useState(false);
+export function IntroSplashScreen({ onComplete }: IntroSplashScreenProps) {
+  const [visible, setVisible] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const finishing = useRef(false);
+  const exitTimer = useRef<number | undefined>(undefined);
 
-  const timer1Ref = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const timer2Ref = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const hasCalledComplete = useRef(false);
+  const finish = useCallback(() => {
+    const overlay = dialog.current;
+    if (!overlay || finishing.current) return;
+    finishing.current = true;
+    onComplete();
+    overlay.classList.add('garden-intro--closing');
+    exitTimer.current = window.setTimeout(() => setVisible(false), 360);
+  }, [onComplete]);
 
-  const triggerComplete = () => {
-    if (!hasCalledComplete.current) {
-      hasCalledComplete.current = true;
-      onComplete?.();
-    }
-  };
-
-  // Wait for Anton font before revealing words so fallback font never flashes
-  useEffect(() => {
-    let active = true;
-    const safety = setTimeout(() => {
-      if (active) setFontReady(true);
-    }, 500);
-
-    if (document.fonts && typeof document.fonts.load === 'function') {
-      document.fonts
-        .load('400 64px "Anton"')
-        .then(() => {
-          if (active) setFontReady(true);
-        })
-        .catch(() => {
-          if (active) setFontReady(true);
-        });
-    } else {
-      setFontReady(true);
+  useLayoutEffect(() => {
+    if (!visible) {
+      onComplete();
+      return;
     }
 
-    return () => {
-      active = false;
-      clearTimeout(safety);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!isVisible) return;
-
-    window.scrollTo(0, 0);
+    const overlay = dialog.current;
+    if (!overlay) return;
+    const previousOverflow = document.body.style.overflow;
+    overlay.showModal();
+    overlay.focus({ preventScroll: true });
     document.body.style.overflow = 'hidden';
-
-    if (!fontReady) {
-      return () => {
-        document.body.style.overflow = '';
-      };
-    }
-
-    timer1Ref.current = setTimeout(() => {
-      setIsSlidingOut(true);
-      triggerComplete();
-    }, 2200);
-
-    timer2Ref.current = setTimeout(() => {
-      setIsVisible(false);
-      document.body.style.overflow = '';
-    }, 3000);
+    const revealTimer = window.setTimeout(finish, 2180);
 
     return () => {
-      if (timer1Ref.current) clearTimeout(timer1Ref.current);
-      if (timer2Ref.current) clearTimeout(timer2Ref.current);
-      document.body.style.overflow = '';
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(exitTimer.current);
+      document.body.style.overflow = previousOverflow;
+      if (overlay.open) overlay.close();
     };
-  }, [isVisible, fontReady]);
+  }, [finish, onComplete, visible]);
 
-  const handleSkip = () => {
-    if (isSkipped) return;
-
-    if (timer1Ref.current) clearTimeout(timer1Ref.current);
-    if (timer2Ref.current) clearTimeout(timer2Ref.current);
-
-    setIsSkipped(true);
-    setIsSlidingOut(true);
-    triggerComplete();
-
-    setTimeout(() => {
-      setIsVisible(false);
-      document.body.style.overflow = '';
-    }, 350);
-  };
-
-  if (!isVisible) return null;
+  if (!visible) return null;
 
   return (
-    <AnimatePresence>
-      <motion.div
-        key="splash-overlay"
-        onClick={handleSkip}
-        initial={{ y: '0%', opacity: 1 }}
-        animate={isSlidingOut ? { y: '100%', opacity: 0 } : { y: '0%', opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{
-          duration: isSkipped ? 0.35 : 0.75,
-          ease: isSkipped ? [0.4, 0, 1, 1] : [0.76, 0, 0.24, 1],
-        }}
-        style={{ willChange: 'transform, opacity' }}
-        className="fixed inset-0 w-full h-[100dvh] z-[9999] bg-[#1b191f] flex flex-col items-center justify-center pointer-events-auto select-none overflow-hidden cursor-pointer touch-none"
-      >
-        {fontReady && (
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:gap-6 font-anton text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-[#efecf4] text-center px-6">
-            {WORDS.map((word, idx) => (
-              <motion.div
-                key={word}
-                initial={{ y: 24, opacity: 0, scale: 1 }}
-                animate={
-                  isSlidingOut
-                    ? { y: -16, opacity: 0, scale: 0.95 }
-                    : { y: 0, opacity: 1, scale: 1 }
-                }
-                transition={
-                  isSlidingOut
-                    ? { duration: isSkipped ? 0.2 : 0.45, delay: 0, ease: [0.16, 1, 0.3, 1] }
-                    : { duration: 0.8, delay: idx * 0.5 + 0.1, ease: [0.16, 1, 0.3, 1] }
-                }
-                className="flex items-center"
-              >
-                <span>{word.replace('.', '')}</span>
-                <span className="text-[#8e7aa8]">.</span>
-              </motion.div>
-            ))}
-          </div>
-        )}
-      </motion.div>
-    </AnimatePresence>
+    <dialog ref={dialog} className="garden-intro" aria-label="Portfolio intro"
+      onCancel={event => { event.preventDefault(); finish(); }}
+      onTransitionEnd={event => {
+        if (event.target === event.currentTarget && event.propertyName === 'transform' && finishing.current) {
+          setVisible(false);
+        }
+      }}>
+      <div className="garden-intro__mark" aria-hidden="true">
+        {letterCuts.slice(0, -1).map((left, index) => (
+          <img
+            key={left}
+            className="garden-intro__letter"
+            src="/intro-garden-letters.webp"
+            alt=""
+            width={artworkWidth}
+            height={artworkHeight}
+            style={{
+              '--letter-delay': 271.3 + index * 129.7 + 'ms',
+              clipPath: 'inset(0 ' + (1 - letterCuts[index + 1] / artworkWidth) * 100 + '% 0 ' + left / artworkWidth * 100 + '%)',
+            } as CSSProperties}
+          />
+        ))}
+        <svg className="garden-intro__vines" viewBox="0 0 864 408" fill="none">
+          {garden.map(({ stem, leaf: [x, y, angle] }, index) => {
+            const stemStarts = Math.max(115, bloomDelay(index) - 280);
+            const stemDuration = bloomDelay(index) - stemStarts;
+            return (
+              <g key={stem}>
+                <path
+                  className="garden-intro__stem"
+                  d={stem}
+                  pathLength="1"
+                  style={{ animationDelay: stemStarts + 'ms', animationDuration: stemDuration + 'ms' }}
+                />
+                <g transform={'translate(' + x + ' ' + y + ') rotate(' + angle + ')'}>
+                  <g className="garden-intro__leaf" style={{ animationDelay: stemStarts + stemDuration * .63 + 'ms' }}>
+                    <path d="M0 0 C5 -11 18 -15 31 -11 C26 -1 13 6 0 0Z" />
+                    <path className="garden-intro__vein" d="M1 0 Q12 -5 26 -9" />
+                  </g>
+                </g>
+              </g>
+            );
+          })}
+          <path className="garden-intro__stem" d="M141 222 C116 222 106 198 86 199 C67 200 52 191 54 183 C57 173 68 178 65 185" pathLength="1" style={{ animationDelay: '245ms' }} />
+          <path className="garden-intro__stem" d="M691 235 C710 217 690 199 724 184 C753 171 781 179 793 160 C802 145 815 140 817 148 C820 156 807 158 808 152" pathLength="1" style={{ animationDelay: '1150ms' }} />
+        </svg>
+        {garden.map(({ flower: [left, top, origin] }, index) => (
+          <span
+            key={left}
+            className="garden-intro__flower"
+            style={{
+              left: left / artworkWidth * 100 + '%',
+              top: top / artworkHeight * 100 + '%',
+              width: bloomTileSize / artworkWidth * 100 + '%',
+              backgroundPosition: (index % 4) / 3 * 100 + '% ' + Math.floor(index / 4) / 3 * 100 + '%',
+              transformOrigin: '50% ' + origin + '%',
+              '--flower-delay': bloomDelay(index) + 'ms',
+            } as CSSProperties}
+          />
+        ))}
+        <span className="garden-intro__caret" />
+      </div>
+    </dialog>
   );
-};
+}

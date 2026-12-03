@@ -207,3 +207,118 @@
   }
 }
 
+.garden-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  overflow: hidden;
+  background: var(--bg-surface);
+  color: var(--color-on-surface);
+  transform: translateY(0);
+  transition: transform 320ms cubic-bezier(.65,.05,.3,1);
+}
+
+.garden-intro[open] { display: grid; place-items: center; }
+.garden-intro:focus { outline: none; }
+.garden-intro, .garden-intro * { cursor: auto !important; }
+.garden-intro::backdrop { background: transparent; }
+.garden-intro--closing { transform: translateY(-100%); }
+
+.garden-intro__mark {
+  position: relative;
+  width: min(100%, 864px);
+  aspect-ratio: 864 / 408;
+}
+
+.garden-intro__vines, .garden-intro__letter {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.garden-intro__letter { animation: garden-letter-in 130ms ease-out var(--letter-delay) both; }
+
+.garden-intro__flower {
+  filter: grayscale(1) sepia(.38) hue-rotate(218deg) saturate(1.65) brightness(1.15);
+}
+
+.garden-intro__stem {
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  animation: garden-stem-grow 470ms cubic-bezier(.33,.13,.45,1) both;
+}
+
+.garden-intro__leaf {
+  fill: var(--color-primary);
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: garden-leaf-open 300ms cubic-bezier(.24,.65,.3,1) both;
+}
+
+.garden-intro__vein {
+  fill: none;
+  stroke: var(--bg-surface);
+  stroke-width: .9;
+  opacity: .65;
+}
+
+.garden-intro__flower {
+  position: absolute;
+  aspect-ratio: 1;
+  background-image: url('/intro-garden-blooms.webp');
+  background-size: 400% 400%;
+  animation: garden-flower-grow 500ms cubic-bezier(.25, .65, .3, 1) var(--flower-delay) both;
+}
+
+.garden-intro__caret {
+  position: absolute;
+  top: 37%;
+  height: 27%;
+  width: clamp(1px, .35vw, 3px);
+  border-radius: 1px;
+  background: var(--color-primary);
+  animation: garden-caret 1900ms steps(1, end) both;
+}
+
+@keyframes garden-letter-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes garden-stem-grow {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes garden-leaf-open {
+  from { opacity: 0; transform: rotate(-28deg) scale(.05, .13); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes garden-flower-grow {
+  from { opacity: 0; transform: scale(.08) rotate(-13deg); }
+  58% { opacity: 1; }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes garden-caret {
+  0% { left: 13.4%; opacity: 1; }
+  14.28% { left: 25.35%; }
+  21.11% { left: 36.69%; }
+  27.94% { left: 48.38%; }
+  34.76% { left: 60.19%; }
+  41.59% { left: 72.45%; }
+  48.41% { left: 78.24%; }
+  55.24% { left: 87.38%; }
+  76%, 100% { left: 87.38%; opacity: 0; }
+}

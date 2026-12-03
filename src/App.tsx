@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
@@ -20,6 +20,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [splashFinished, setSplashFinished] = useState<boolean>(false);
+  const finishSplash = useCallback(() => setSplashFinished(true), []);
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
 
   // Initialize Lenis smooth inertia scrolling across desktop, mobile, tablet, laptop, etc.
@@ -124,7 +125,7 @@ export default function App() {
   return (
     <div className="relative bg-[#1b191f] text-[#efecf4] font-sans-body min-h-screen selection:bg-[#9d8cb3] selection:text-[#1b191f]">
       {/* Intro Splash Screen */}
-      <IntroSplashScreen onComplete={() => setSplashFinished(true)} />
+      <IntroSplashScreen onComplete={finishSplash} />
 
       {/* Custom Fluid Cursor */}
       <CustomCursor />
