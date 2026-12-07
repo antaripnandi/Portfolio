@@ -188,14 +188,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
           uiLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
         }`}
       >
-        <div className="flex flex-wrap gap-x-10 gap-y-3 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#c4bed0]/80 leading-relaxed">
+        <div
+          style={{
+            opacity: heroOpacity,
+            transform: `translate3d(0, ${heroTranslateY}px, 0)`,
+            willChange: 'opacity, transform',
+          }}
+          className="flex flex-wrap gap-x-10 gap-y-3 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#c4bed0]/80 leading-relaxed"
+        >
           <div>
             <span className="block text-[#efecf4]">{HERO_DATA.location}</span>
             <span className="block text-[#c4bed0]/65">{HERO_DATA.age}</span>
           </div>
           <div>
             <span className="block text-[#efecf4]">{HERO_DATA.specialization}</span>
-            <span className="block text-[#a796bd]">Open to work</span>
           </div>
         </div>
       </div>

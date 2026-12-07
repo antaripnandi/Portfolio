@@ -24,6 +24,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
   }
 
   body {
@@ -33,7 +34,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Disable smooth scroll for users who prefer reduced motion */
@@ -322,3 +323,4 @@
   55.24% { left: 87.38%; }
   76%, 100% { left: 87.38%; opacity: 0; }
 }
+

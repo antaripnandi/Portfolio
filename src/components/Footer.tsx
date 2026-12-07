@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import React, { useState, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { FOOTER_DATA } from '../data/portfolioData';
+import { Magnetic } from './Magnetic';
 
 interface FooterProps {
   onOpenResume?: () => void;
@@ -14,6 +15,12 @@ const columnLabelClass =
 
 export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
   const [copiedDiscord, setCopiedDiscord] = useState(false);
+  const footerRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ['start end', 'end end'],
+  });
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [36, 0]);
 
   const handleDiscordClick = (e: React.MouseEvent, handle: string) => {
     e.preventDefault();
@@ -41,7 +48,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
   };
 
   return (
-    <footer className="bg-[#151318] pt-20 pb-12 sm:pt-24 sm:pb-14 relative">
+    <footer ref={footerRef} className="bg-[#151318] pt-20 pb-12 sm:pt-24 sm:pb-14 relative overflow-hidden">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -51,10 +58,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
       >
         {/* Upper Band: Giant Wordmark + 3 Directory Columns */}
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-14 lg:gap-16">
-          <div className="shrink-0">
-            <h2 className="font-anton text-[clamp(4.75rem,12vw,10.5rem)] leading-[0.84] tracking-tight text-[#efecf4] select-none uppercase">
+          <div className="shrink-0 overflow-hidden">
+            <motion.h2
+              style={{ y: wordmarkY }}
+              className="font-anton text-[clamp(4.75rem,12vw,10.5rem)] leading-[0.84] tracking-tight text-[#efecf4] select-none uppercase will-change-transform"
+            >
               {FOOTER_DATA.wordmark}
-            </h2>
+            </motion.h2>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-10 sm:gap-x-14 lg:gap-x-20 gap-y-10 shrink-0 lg:pt-2">
@@ -144,13 +154,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
         {/* Bottom Strip: Copyright + Back to top */}
         <div className="mt-16 sm:mt-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-tech text-xs text-[#c4bed0]/60 tracking-wider">
           <p className="uppercase">{FOOTER_DATA.copyright}</p>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="text-[#c4bed0]/75 hover:text-[#b5a3cd] transition-colors cursor-pointer"
-          >
-            Back to top ↑
-          </button>
+          <Magnetic>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="text-[#c4bed0]/75 hover:text-[#b5a3cd] transition-colors cursor-pointer"
+            >
+              Back to top ↑
+            </button>
+          </Magnetic>
         </div>
       </motion.div>
 

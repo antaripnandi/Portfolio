@@ -52,16 +52,40 @@ export function IntroSplashScreen({ onComplete }: IntroSplashScreenProps) {
 
     const overlay = dialog.current;
     if (!overlay) return;
-    const previousOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+
+    window.scrollTo(0, 0);
     overlay.showModal();
     overlay.focus({ preventScroll: true });
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
+
+    const blockScroll = (e: Event) => {
+      e.preventDefault();
+    };
+    const scrollKeys = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ']);
+    const blockScrollKeys = (e: KeyboardEvent) => {
+      if (scrollKeys.has(e.key)) {
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener('wheel', blockScroll, { passive: false });
+    window.addEventListener('touchmove', blockScroll, { passive: false });
+    window.addEventListener('keydown', blockScrollKeys);
+
     const revealTimer = window.setTimeout(finish, 2180);
 
     return () => {
       window.clearTimeout(revealTimer);
       window.clearTimeout(exitTimer.current);
-      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('wheel', blockScroll);
+      window.removeEventListener('touchmove', blockScroll);
+      window.removeEventListener('keydown', blockScrollKeys);
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      window.scrollTo(0, 0);
       if (overlay.open) overlay.close();
     };
   }, [finish, onComplete, visible]);
@@ -70,7 +94,7 @@ export function IntroSplashScreen({ onComplete }: IntroSplashScreenProps) {
 
   return (
     <dialog ref={dialog} className="garden-intro" aria-label="Portfolio intro"
-      onCancel={event => { event.preventDefault(); finish(); }}
+      onCancel={event => { event.preventDefault(); }}
       onTransitionEnd={event => {
         if (event.target === event.currentTarget && event.propertyName === 'transform' && finishing.current) {
           setVisible(false);

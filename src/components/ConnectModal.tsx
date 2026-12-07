@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { ContactForm } from './ContactForm';
 
 interface ConnectModalProps {
   isOpen: boolean;
@@ -94,25 +95,23 @@ const TiltCard: React.FC<TiltCardProps> = ({ children, onClick, href, className 
 
 export const ConnectModal: React.FC<ConnectModalProps> = ({ isOpen, onClose }) => {
   const [copiedDiscord, setCopiedDiscord] = useState(false);
+  const [activeTab, setActiveTab] = useState<'message' | 'channels'>('message');
 
-  // Prevent background scrolling & stop Lenis when Connect modal is open
+  // Prevent background scrolling & stop Lenis only while Connect modal is actually open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      document.documentElement.style.overflow = 'hidden';
-      if ((window as any).lenis) {
-        (window as any).lenis.stop();
-      }
-    } else {
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
-      if ((window as any).lenis) {
-        (window as any).lenis.start();
-      }
+    if (!isOpen) return;
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    if ((window as any).lenis) {
+      (window as any).lenis.stop();
     }
+
     return () => {
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       if ((window as any).lenis) {
         (window as any).lenis.start();
       }
@@ -205,7 +204,7 @@ export const ConnectModal: React.FC<ConnectModalProps> = ({ isOpen, onClose }) =
             </button>
 
             {/* Modal Header */}
-            <div className="mb-6 sm:mb-8 text-left pr-8">
+            <div className="mb-6 text-left pr-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8e7aa8]" />
                 <span className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-[#a796bd]">
@@ -216,84 +215,118 @@ export const ConnectModal: React.FC<ConnectModalProps> = ({ isOpen, onClose }) =
                 Get in touch
               </h2>
               <p className="font-sans text-xs sm:text-sm text-[#c4bed0]/75 mt-1">
-                Select your preferred channel below.
+                {activeTab === 'message'
+                  ? 'Drop your details below and I will get back to you.'
+                  : 'Select your preferred direct channel below.'}
               </p>
-            </div>
 
-            {/* 3 Interactive Tilt Cards */}
-            <div className="space-y-3.5">
-              {options.map((opt) => {
-                const isCopy = opt.type === 'copy';
-
-                return (
-                  <TiltCard
-                    key={opt.id}
-                    href={opt.type === 'link' ? opt.url : undefined}
-                    onClick={isCopy ? handleDiscordCopy : undefined}
-                  >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-                      {/* Left info block */}
-                      <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                        <span className="font-mono-tech text-xs text-[#a796bd]/70 group-hover:text-[#b5a3cd] transition-colors shrink-0">
-                          {opt.num}
-                        </span>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <h3 className="text-sm sm:text-base font-semibold text-[#efecf4] group-hover:text-[#b5a3cd] transition-colors">
-                              {opt.title}
-                            </h3>
-                          </div>
-                          <p className="font-mono-tech text-xs text-[#c4bed0]/90 mt-0.5 truncate">
-                            {opt.value}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Right button action */}
-                      <div className="flex items-center justify-end gap-2 shrink-0 pt-1 sm:pt-0">
-                        <span className="hidden md:inline-block font-sans text-[11px] text-[#c4bed0]/55 mr-2">
-                          {opt.note}
-                        </span>
-                        <span className={`font-mono-tech text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-md transition-colors duration-200 flex items-center justify-center gap-1.5 w-full sm:w-auto ${
-                          isCopy && copiedDiscord
-                            ? 'bg-emerald-500/20 text-emerald-300'
-                            : 'bg-[#312d39] group-hover:bg-[#6c5d7e] text-[#c4bed0] group-hover:text-[#f5f2f9] font-medium'
-                        }`}>
-                          {isCopy && copiedDiscord ? (
-                            <>
-                              <span className="material-symbols-outlined text-xs">check</span>
-                              Copied
-                            </>
-                          ) : (
-                            <>
-                              {opt.actionLabel}
-                              <span className="material-symbols-outlined text-xs transition-transform group-hover:translate-x-0.5">
-                                {isCopy ? 'content_copy' : 'north_east'}
-                              </span>
-                            </>
-                          )}
-                        </span>
-                      </div>
-                    </div>
-                  </TiltCard>
-                );
-              })}
-            </div>
-
-            {/* Notification Banner when copied */}
-            <AnimatePresence>
-              {copiedDiscord && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 8 }}
-                  className="mt-4 p-2.5 bg-emerald-500/10 rounded-lg text-center font-mono-tech text-xs text-emerald-300 flex items-center justify-center gap-2"
+              {/* Tab Switcher */}
+              <div className="mt-4 inline-flex items-center p-1 rounded-xl bg-[#1b191f] border border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('message')}
+                  className={`px-3.5 py-1.5 rounded-lg font-mono-tech text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
+                    activeTab === 'message'
+                      ? 'bg-[#6c5d7e] text-[#f5f2f9] font-medium'
+                      : 'text-[#c4bed0]/75 hover:text-[#efecf4]'
+                  }`}
                 >
-                  <span className="material-symbols-outlined text-sm">content_copy</span>
-                  <span>Discord username "e5g._" copied to clipboard!</span>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  Send a message
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('channels')}
+                  className={`px-3.5 py-1.5 rounded-lg font-mono-tech text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
+                    activeTab === 'channels'
+                      ? 'bg-[#6c5d7e] text-[#f5f2f9] font-medium'
+                      : 'text-[#c4bed0]/75 hover:text-[#efecf4]'
+                  }`}
+                >
+                  Direct links
+                </button>
+              </div>
+            </div>
+
+            {activeTab === 'message' ? (
+              <ContactForm variant="modal" />
+            ) : (
+              <>
+                {/* 3 Interactive Tilt Cards */}
+                <div className="space-y-3.5">
+                  {options.map((opt) => {
+                    const isCopy = opt.type === 'copy';
+
+                    return (
+                      <TiltCard
+                        key={opt.id}
+                        href={opt.type === 'link' ? opt.url : undefined}
+                        onClick={isCopy ? handleDiscordCopy : undefined}
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                          {/* Left info block */}
+                          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span className="font-mono-tech text-xs text-[#a796bd]/70 group-hover:text-[#b5a3cd] transition-colors shrink-0">
+                              {opt.num}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2">
+                                <h3 className="text-sm sm:text-base font-semibold text-[#efecf4] group-hover:text-[#b5a3cd] transition-colors">
+                                  {opt.title}
+                                </h3>
+                              </div>
+                              <p className="font-mono-tech text-xs text-[#c4bed0]/90 mt-0.5 truncate">
+                                {opt.value}
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Right button action */}
+                          <div className="flex items-center justify-end gap-2 shrink-0 pt-1 sm:pt-0">
+                            <span className="hidden md:inline-block font-sans text-[11px] text-[#c4bed0]/55 mr-2">
+                              {opt.note}
+                            </span>
+                            <span className={`font-mono-tech text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-md transition-colors duration-200 flex items-center justify-center gap-1.5 w-full sm:w-auto ${
+                              isCopy && copiedDiscord
+                                ? 'bg-emerald-500/20 text-emerald-300'
+                                : 'bg-[#312d39] group-hover:bg-[#6c5d7e] text-[#c4bed0] group-hover:text-[#f5f2f9] font-medium'
+                            }`}>
+                              {isCopy && copiedDiscord ? (
+                                <>
+                                  <span className="material-symbols-outlined text-xs">check</span>
+                                  Copied
+                                </>
+                              ) : (
+                                <>
+                                  {opt.actionLabel}
+                                  <span className="material-symbols-outlined text-xs transition-transform group-hover:translate-x-0.5">
+                                    {isCopy ? 'content_copy' : 'north_east'}
+                                  </span>
+                                </>
+                              )}
+                            </span>
+                          </div>
+                        </div>
+                      </TiltCard>
+                    );
+                  })}
+                </div>
+
+                {/* Notification Banner when copied */}
+                <AnimatePresence>
+                  {copiedDiscord && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      className="mt-4 p-2.5 bg-emerald-500/10 rounded-lg text-center font-mono-tech text-xs text-emerald-300 flex items-center justify-center gap-2"
+                    >
+                      <span className="material-symbols-outlined text-sm">content_copy</span>
+                      <span>Discord username "e5g._" copied to clipboard!</span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </>
+            )}
           </motion.div>
         </div>
       )}

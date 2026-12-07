@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { Project } from './types';
+import { PROJECTS_DATA } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SongRecommendations } from './components/SongRecommendations';
@@ -10,18 +11,88 @@ import { AboutSection } from './components/AboutSection';
 import { WorkSection } from './components/WorkSection';
 import { NowSection } from './components/NowSection';
 import { BeyondSection } from './components/BeyondSection';
+import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { ProjectModal } from './components/ProjectModal';
+import { ProjectCaseStudy } from './components/ProjectCaseStudy';
 import { ResumeModal } from './components/ResumeModal';
 import { CustomCursor } from './components/CustomCursor';
+import { PointerSpotlight } from './components/PointerSpotlight';
 import { IntroSplashScreen } from './components/IntroSplashScreen';
+
+const getProjectFromHash = (): Project | null => {
+  const match = window.location.hash.match(/^#\/work\/([^/]+)\/?$/);
+  if (!match) return null;
+  const slug = decodeURIComponent(match[1]);
+  return PROJECTS_DATA.find((p) => p.id === slug) || null;
+};
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('');
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [splashFinished, setSplashFinished] = useState<boolean>(false);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(() => getProjectFromHash());
+  const [splashFinished, setSplashFinished] = useState<boolean>(() => Boolean(getProjectFromHash()));
   const finishSplash = useCallback(() => setSplashFinished(true), []);
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
+  const lenisRef = useRef<Lenis | null>(null);
+
+  const openProjectCaseStudy = useCallback((project: Project) => {
+    const targetHash = `#/work/${project.id}`;
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
+    }
+    setSelectedProject(project);
+  }, []);
+
+  const closeProjectCaseStudy = useCallback(() => {
+    if (window.location.hash.startsWith('#/work/')) {
+      window.history.pushState(null, '', window.location.pathname + window.location.search);
+    }
+    setSelectedProject(null);
+    window.requestAnimationFrame(() => {
+      const workEl = document.getElementById('work');
+      if (workEl) {
+        workEl.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+      }
+    });
+  }, []);
+
+  // Sync browser back/forward navigation with case study route
+  useEffect(() => {
+    const syncFromHash = () => {
+      const matched = getProjectFromHash();
+      setSelectedProject(matched);
+      if (!matched) {
+        window.requestAnimationFrame(() => {
+          const workEl = document.getElementById('work');
+          if (workEl) {
+            workEl.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+          }
+        });
+      }
+    };
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
+  }, []);
+
+  // Dynamic document title synced to active section or active project case study
+  useEffect(() => {
+    if (selectedProject) {
+      document.title = `${selectedProject.title} · Antarip Nandi`;
+      return;
+    }
+    const labels: Record<string, string> = {
+      about: 'About',
+      work: 'Work',
+      now: 'Now',
+      beyond: 'Beyond',
+      contact: 'Contact',
+    };
+    const label = labels[activeSection];
+    document.title = label ? `Antarip Nandi · ${label}` : 'Antarip Nandi | Portfolio';
+  }, [activeSection, selectedProject]);
 
   // Initialize Lenis smooth inertia scrolling across desktop, mobile, tablet, laptop, etc.
   useEffect(() => {
@@ -44,21 +115,38 @@ export default function App() {
     });
 
     // Attach to window so components/navbars can trigger lenis.scrollTo()
+    lenisRef.current = lenis;
     (window as any).lenis = lenis;
+    lenis.stop();
 
+    let rafId = 0;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
 
-    const rafId = requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
       delete (window as any).lenis;
     };
   }, []);
+
+  // Keep Lenis strictly paused while the intro is playing, then reset to top & start
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (splashFinished) {
+      window.scrollTo(0, 0);
+      lenis.scrollTo(0, { immediate: true });
+      lenis.start();
+    } else {
+      lenis.stop();
+    }
+  }, [splashFinished]);
 
   useEffect(() => {
     // Disable browser automatic scroll restoration on reload
@@ -82,7 +170,7 @@ export default function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sectionIds = ['about', 'work', 'now', 'beyond'];
+      const sectionIds = ['about', 'work', 'now', 'beyond', 'contact'];
       const viewportMid = window.innerHeight * 0.35; // 35% from top of viewport
       let currentSection = '';
 
@@ -99,7 +187,7 @@ export default function App() {
 
       // Special check if user is at the bottom of the page
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
-        currentSection = 'beyond';
+        currentSection = 'contact';
       }
 
       setActiveSection(currentSection);
@@ -124,38 +212,49 @@ export default function App() {
 
   return (
     <div className="relative bg-[#1b191f] text-[#efecf4] font-sans-body min-h-screen selection:bg-[#9d8cb3] selection:text-[#1b191f]">
-      {/* Intro Splash Screen */}
-      <IntroSplashScreen onComplete={finishSplash} />
+      {/* Intro Splash Screen (skipped if user has already finished splash or opened a direct case study URL) */}
+      {!splashFinished && <IntroSplashScreen onComplete={finishSplash} />}
 
       {/* Custom Fluid Cursor */}
       <CustomCursor />
 
-      {/* Floating navigation */}
-      <Navbar
-        activeSection={activeSection}
-        isSplashFinished={splashFinished}
-      />
+      {/* Ambient Pointer Spotlight */}
+      <PointerSpotlight />
 
-      {/* Main Sections */}
-      <main className="relative z-10">
-        <HeroSection
-          isSplashFinished={splashFinished}
-        />
-        <AboutSection onOpenResume={() => setIsResumeOpen(true)} />
-        <SongRecommendations />
-        <WorkSection onSelectProject={proj => setSelectedProject(proj)} />
-        <NowSection />
-        <BeyondSection />
-      </main>
+      {selectedProject ? (
+        <main className="relative z-10">
+          <ProjectCaseStudy
+            project={selectedProject}
+            allProjects={PROJECTS_DATA}
+            onBack={closeProjectCaseStudy}
+            onSelectProject={openProjectCaseStudy}
+          />
+        </main>
+      ) : (
+        <>
+          {/* Floating navigation */}
+          <Navbar
+            activeSection={activeSection}
+            isSplashFinished={splashFinished}
+          />
+
+          {/* Main Sections */}
+          <main className="relative z-10">
+            <HeroSection
+              isSplashFinished={splashFinished}
+            />
+            <AboutSection onOpenResume={() => setIsResumeOpen(true)} />
+            <SongRecommendations />
+            <WorkSection onSelectProject={openProjectCaseStudy} />
+            <NowSection />
+            <BeyondSection />
+            <ContactSection />
+          </main>
+        </>
+      )}
 
       {/* Footer */}
       <Footer onOpenResume={() => setIsResumeOpen(true)} />
-
-      {/* Project details modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
 
       {/* Resume / CV modal */}
       <ResumeModal

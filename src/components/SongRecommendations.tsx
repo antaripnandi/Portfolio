@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, useScroll, useVelocity, useSpring, useTransform } from 'motion/react';
 import { SongTrack } from '../types';
 import { SONGS_DATA } from '../data/portfolioData';
+import { WordRiseText } from './WordRiseText';
 
 // Individual Tilted Card Component for smooth magnetic reaction & sibling shifting on hover
 const TiltedSongCard: React.FC<{
@@ -105,6 +106,11 @@ export const SongRecommendations: React.FC = () => {
   const songs: SongTrack[] = SONGS_DATA;
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, { damping: 45, stiffness: 320 });
+  const skewX = useTransform(smoothVelocity, [-1800, 1800], [-4.5, 4.5]);
+
   // Duplicate list once to create a seamless infinite loop
   const marqueeItems = [...songs, ...songs];
 
@@ -120,10 +126,13 @@ export const SongRecommendations: React.FC = () => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full py-12 md:py-16 relative overflow-hidden select-none bg-[#1b191f]"
+      className="w-full py-28 sm:py-36 md:py-44 relative overflow-hidden select-none bg-[#1b191f]"
     >
-      {/* INFINITE MARQUEE STREAM - PAUSES ON HOVER */}
-      <div className="relative w-full overflow-hidden pause-on-hover py-2">
+      {/* INFINITE MARQUEE STREAM - PAUSES ON HOVER + SCROLL VELOCITY SKEW */}
+      <motion.div
+        style={{ skewX }}
+        className="relative w-full overflow-hidden pause-on-hover py-2 will-change-transform"
+      >
         <div className="animate-marquee-left flex gap-10 sm:gap-14 md:gap-16 lg:gap-20 px-6 items-center">
           {marqueeItems.map((song, idx) => (
             <TiltedSongCard
@@ -140,13 +149,16 @@ export const SongRecommendations: React.FC = () => {
         {/* Soft edge blur overlays */}
         <div className="absolute top-0 bottom-0 left-0 w-12 md:w-28 bg-gradient-to-r from-[#1b191f] to-transparent pointer-events-none z-10" />
         <div className="absolute top-0 bottom-0 right-0 w-12 md:w-28 bg-gradient-to-l from-[#1b191f] to-transparent pointer-events-none z-10" />
-      </div>
+      </motion.div>
 
       {/* TEXT AT BOTTOM ONLY */}
-      <div className="mt-6 text-center px-6">
-        <p className="font-mono-tech text-xs sm:text-sm font-bold tracking-widest text-[#efecf4]/90 uppercase">
-          A FEW SONGS I CAN RECOMMEND IF YOU'RE LOOKING FOR SOME FRESH TUNES :)
-        </p>
+      <div className="mt-8 text-center px-6">
+        <WordRiseText
+          as="p"
+          text="A FEW SONGS I CAN RECOMMEND IF YOU'RE LOOKING FOR SOME FRESH TUNES :)"
+          stagger={0.03}
+          className="font-mono-tech text-xs sm:text-sm font-bold tracking-widest text-[#efecf4]/90 uppercase"
+        />
       </div>
     </motion.section>
   );

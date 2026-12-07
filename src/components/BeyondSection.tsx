@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BEYOND_DATA } from '../data/portfolioData';
 import { motion } from 'motion/react';
+import { WordRiseText } from './WordRiseText';
 
 export const BeyondSection: React.FC = () => {
   const [activeInterest, setActiveInterest] = useState<string | null>(null);
@@ -8,22 +9,23 @@ export const BeyondSection: React.FC = () => {
   return (
     <section
       id="beyond"
-      className="py-20 sm:py-28 md:py-36 max-w-screen-xl mx-auto px-6 md:px-12 scroll-mt-20 transition-colors duration-300"
+      className="py-32 sm:py-44 md:py-56 max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 scroll-mt-20 transition-colors duration-300"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="mb-20"
-      >
-        <span className="font-mono-tech text-xs text-[#a796bd] uppercase tracking-[0.2em] block">
-          04 — BEYOND
-        </span>
-        <h2 className="font-anton text-4xl sm:text-5xl md:text-6xl text-[#efecf4] mt-2 tracking-wide">
-          INTERESTS
-        </h2>
-      </motion.div>
+      <div className="mb-14 sm:mb-20">
+        <WordRiseText
+          as="span"
+          text="04 — BEYOND"
+          stagger={0.04}
+          className="font-mono-tech text-xs sm:text-sm text-[#a796bd] uppercase tracking-[0.22em] block"
+        />
+        <WordRiseText
+          as="h2"
+          text="INTERESTS"
+          stagger={0.07}
+          delay={0.06}
+          className="font-anton text-6xl sm:text-7xl md:text-8xl lg:text-[7.25rem] leading-[0.9] tracking-tight uppercase text-[#efecf4] mt-3"
+        />
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
         {BEYOND_DATA.map((item, index) => {

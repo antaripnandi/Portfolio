@@ -1,94 +1,151 @@
 export interface CvEducation {
   school: string;
+  location: string;
   period: string;
   detail: string;
 }
 
+export interface CvSkillGroup {
+  label: string;
+  items: string[];
+}
+
 export interface CvProject {
   title: string;
+  stack: string;
   date: string;
+  linkLabel?: string;
+  linkUrl?: string;
+  repoLabel?: string;
+  repoUrl?: string;
+  bullets: string[];
+  // Backwards-compatible summary fields
   lead: string;
   detail: string;
 }
 
 export const CV_DATA = {
   name: 'Antarip Nandi',
-  role: 'CS Undergraduate — AI & ML',
-  location: 'Siliguri / Chennai, India',
+  role: 'Software Developer · CS Undergraduate (AI & ML)',
+  location: 'Chennai / Siliguri, India',
   email: 'bantarip4@gmail.com',
+  portfolioDisplay: 'antarip.in',
+  portfolioUrl: 'https://antarip.in',
   githubDisplay: 'github.com/antaripnandi',
   githubUrl: 'https://github.com/antaripnandi',
-  summaryLead: 'Builder across web, desktop, and game tooling:',
+  modrinthDisplay: 'modrinth.com/user/antarip',
+  modrinthUrl: 'https://modrinth.com/user/antarip',
+  summaryLead: 'Full-Stack, Desktop Systems & AI Builder:',
   summaryBody:
-    'First-year B.Tech Computer Science student (AI & ML) at SRM. Shipped Sakido (React/TypeScript/Supabase) and five Java Minecraft mods past 20,000+ downloads, while building Poppy (a Windows Dynamic Notch utility in Python and PySide6) and lightweight study tools.',
+    'B.Tech CSE (AI & ML) student building web applications, Windows desktop tools, and JVM game mods—with 20,000+ Modrinth mod downloads and shipped TypeScript, Python, and Java software.',
   education: [
     {
       school: 'SRM Institute of Science and Technology',
-      period: '2026 – 2030 | Chennai, India',
-      detail: 'B.Tech in Computer Science & Engineering — specialization in Artificial Intelligence & Machine Learning',
+      location: 'Chennai, India',
+      period: '2026 – 2030 (Expected)',
+      detail: 'B.Tech in Computer Science & Engineering (AI & ML)',
     },
     {
-      school: 'Birla Divya Jyoti (CBSE) & Don Bosco School (ICSE), Siliguri',
-      period: '2012 – 2026',
-      detail: 'Kindergarten through Class XII',
+      school: 'Birla Divya Jyoti',
+      location: 'Siliguri, India',
+      period: '2026',
+      detail: 'Higher Secondary (CBSE Class XII — Computer Science)',
     },
   ] as CvEducation[],
+  skillGroups: [
+    {
+      label: 'Languages',
+      items: ['Python', 'Java', 'TypeScript', 'JavaScript', 'SQL (PostgreSQL / MySQL)', 'HTML5 / CSS3', 'C++ (Coursework)'],
+    },
+    {
+      label: 'Frameworks & Systems',
+      items: ['React 19', 'Tailwind CSS', 'PySide6 (Qt 6)', 'Vite', 'Gradio', 'Win32 API (ctypes / COM)', 'Windows winsdk'],
+    },
+    {
+      label: 'Backend, AI & Tooling',
+      items: ['Supabase', 'Google OAuth / Calendar API', 'ChromaDB', 'Gemini & Groq APIs', 'Git', 'Linux', 'pytest'],
+    },
+  ] as CvSkillGroup[],
   coreSkills: [
     'Python',
     'Java',
     'TypeScript',
     'JavaScript',
-    'React',
+    'React 19',
     'Tailwind CSS',
     'HTML5 / CSS3',
     'PySide6 (Qt 6)',
     'Supabase',
-    'SQL (MySQL)',
+    'SQL (PostgreSQL / MySQL)',
     'Vite',
     'Git / GitHub',
     'Linux (Bash)',
-    'DaVinci Resolve',
   ],
-  learningSkills: ['C++', 'PyTorch', 'Win32 API (ctypes)', 'Gradio', 'Google OAuth & REST APIs'],
+  learningSkills: ['C++', 'PyTorch', 'Win32 API (ctypes / COM)', 'ChromaDB', 'Google OAuth & REST APIs'],
   projects: [
     {
-      title: 'Sakido — Student Workspace',
+      title: 'Sakido — Student Academic Workspace',
+      stack: 'React 19 · TypeScript · Tailwind CSS · Supabase · Google Calendar API',
       date: '2026',
-      lead: 'Unified academic schedule, notes, and calendar sync.',
+      linkLabel: 'sakido.antarip.in',
+      linkUrl: 'https://sakido.antarip.in',
+      repoLabel: 'GitHub',
+      repoUrl: 'https://github.com/antaripnandi/Sakido',
+      lead: 'Full-stack student productivity app with live calendar sync.',
       detail:
-        'Built with React 19, TypeScript, Tailwind CSS, and Supabase Auth/Postgres — combining hourly timetables, task & course tracking, an in-app study player, and live 2-way Google Calendar synchronization.',
+        'Built with React 19, TypeScript, Tailwind CSS, and Supabase Auth/Postgres, unifying hourly timetables, task and course tracking, an in-app study player, and live 2-way Google Calendar v3 synchronization.',
+      bullets: [
+        'Built a student workspace for timetables, grades, notes, and study video using React 19, TypeScript, and Supabase.',
+        'Implemented live 2-way Google Calendar v3 OAuth synchronization alongside Express/esbuild server prerendering.',
+      ],
     },
     {
-      title: 'Poppy — Windows Dynamic Notch (In Progress)',
-      date: 'In Progress',
-      lead: 'Desktop utility at the top bezel of Windows 10/11.',
+      title: 'Poppy — Windows Dynamic Notch & Desktop Utility',
+      stack: 'Python · PySide6 (Qt 6) · Win32 ctypes/COM · winsdk · pytest',
+      date: '2026 · Active',
+      linkLabel: 'poppy.antarip.in',
+      linkUrl: 'https://poppy.antarip.in',
+      repoLabel: 'GitHub',
+      repoUrl: 'https://github.com/antaripnandi/poppy',
+      lead: 'Open-source Windows 10/11 productivity notch and desktop toolkit.',
       detail:
-        'Built in Python and PySide6 with ctypes Win32 window masking, featuring compact media controls, synced LRCLIB lyrics, per-app Core Audio mixing, file staging, clipboard history, screen time tracking, and voice tools. (Not yet shipped.)',
+        'Multi-state desktop notch in Python and PySide6 featuring Win32 ctypes/COM integrations, media controls, synced lyrics, file shelf staging, clipboard history, Pomodoro timer, screen time tracking, and opt-in voice helpers.',
+      bullets: [
+        'Built a 4-state Windows notch shell using Win32 ctypes/COM (per-app audio mixer, DPAPI) and winsdk synced lyrics.',
+        'Added drop Shelf, Pomodoro timer, clipboard history, screen time, drawing overlay, and voice tools (375 pytest tests).',
+      ],
     },
     {
-      title: 'Minecraft Modding Suite (Java)',
+      title: 'Minecraft Java Modding Suite',
+      stack: 'Java 17/21 · Fabric API · NeoForge · Mixins · OpenGL',
       date: '2026',
-      lead: '20,000+ downloads across five published mods on Modrinth.',
+      linkLabel: 'modrinth.com/user/antarip',
+      linkUrl: 'https://modrinth.com/user/antarip',
+      lead: '20,000+ combined downloads across five published Modrinth mods.',
       detail:
-        'Bigger Ender Chest (14.8K+), Veinminer Crouch (2.4K+, BFS ore mining across Fabric & NeoForge), F3 Advance (1.7K+, customizable debug HUD), Barrel Extender (1K+), and Bigger Shulker Boxes — engineered for low tick overhead.',
+        'Shipped Bigger Ender Chest (14.8K+), Veinminer Crouch (2.4K+), F3 Advance (1.7K+), Barrel Extender (1K+), and Bigger Shulker Boxes (520+) engineered for low tick overhead across Fabric & NeoForge.',
+      bullets: [
+        'Shipped 5 Java mods on Modrinth past 20,000+ downloads, led by Bigger Ender Chest (14.8K+) and Veinminer (2.4K+).',
+        'Built cross-loader Fabric/NeoForge support using Mixins, OpenGL HUD overlays, and block-capped BFS ore vein mining.',
+      ],
     },
     {
-      title: 'Other Small Projects — Netzwerk Trainer & RAG Textbook Assistant',
+      title: 'RAG Textbook Assistant & Netzwerk German Trainer',
+      stack: 'Python · Gradio · ChromaDB · Gemini/Groq · Vanilla JS/HTML5/CSS3',
       date: '2025 – 2026',
-      lead: 'Focused learning and AI utilities.',
+      repoLabel: 'GitHub',
+      repoUrl: 'https://github.com/antaripnandi/netzwerk-trainer',
+      lead: 'Coursework AI retrieval tool and zero-framework language study app.',
       detail:
-        'Netzwerk Trainer: zero-framework German A1.1 web trainer in vanilla HTML/CSS/JS with pronunciation audio, XP tracking, and quizzes. RAG Textbook Assistant: Python & Gradio study app with streaming Chat Q&A, chapter summaries, and auto-graded MCQ quizzes using multi-key Gemini & Groq rotation.',
-    },
-    {
-      title: 'Personal Portfolio Website',
-      date: '2026',
-      lead: 'Editorial showcase with unified CV export.',
-      detail:
-        'Built with React, TypeScript, Tailwind CSS, and Motion — presenting shipped projects, interactive previews, and synchronized HTML, PDF, and plain-text CV exports.',
+        'RAG Textbook Assistant delivers streaming textbook Q&A, summaries, and auto-graded MCQs with multi-key Gemini/Groq rotation; Netzwerk Trainer provides offline-friendly German A1.1 vocabulary audio, XP tracking, and quizzes.',
+      bullets: [
+        'Built RAG Textbook Assistant (Python, Gradio, pypdf, ChromaDB) with streaming Q&A, summaries, and Gemini/Groq MCQs.',
+        'Created Netzwerk Trainer, a zero-framework German A1.1 web app in Vanilla JS/HTML/CSS with audio, quizzes, and XP tracking.',
+      ],
     },
   ] as CvProject[],
   languagesSpoken: 'English (Fluent), Hindi (Fluent), Bengali (Native)',
-  interests: 'Video editing (DaVinci Resolve), desktop UX tooling, game engine internals, chess (1500–1600 ELO)',
+  interests: 'Desktop UX engineering, JVM/game tooling, competitive chess, video editing (DaVinci Resolve)',
 };
 
 function escapeHtml(text: string): string {
@@ -99,43 +156,58 @@ function escapeHtml(text: string): string {
     .replaceAll('"', '&quot;');
 }
 
+function renderProjectLinks(p: CvProject): string {
+  const parts: string[] = [];
+  if (p.linkUrl && p.linkLabel) {
+    parts.push(`<a href="${escapeHtml(p.linkUrl)}" target="_blank" rel="noreferrer">${escapeHtml(p.linkLabel)}</a>`);
+  }
+  if (p.repoUrl && p.repoLabel) {
+    parts.push(`<a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noreferrer">${escapeHtml(p.repoLabel)}</a>`);
+  }
+  return parts.length ? `<span class="proj-links">(${parts.join(' · ')})</span>` : '';
+}
+
 export function buildCvHtml(includePrintBanner = false): string {
   const eduHtml = CV_DATA.education
     .map(
-      (e) => `    <div>
-      <div class="edu-header">
-        <div class="edu-title">${escapeHtml(e.school)}</div>
+      (e) => `    <div class="entry">
+      <div class="row-head">
+        <div><span class="entry-title">${escapeHtml(e.school)}</span> <span class="entry-sub">— ${escapeHtml(e.location)}</span></div>
         <div class="date">${escapeHtml(e.period)}</div>
       </div>
-      <div class="desc">${escapeHtml(e.detail)}</div>
+      <div class="entry-detail">${escapeHtml(e.detail)}</div>
     </div>`
     )
     .join('\n');
 
-  const coreTags = CV_DATA.coreSkills
-    .map((s) => `        <span class="skill-tag">${escapeHtml(s)}</span>`)
-    .join('\n');
-
-  const learningTags = CV_DATA.learningSkills
-    .map((s) => `        <span class="skill-tag learning">${escapeHtml(s)}</span>`)
+  const skillsHtml = CV_DATA.skillGroups
+    .map(
+      (g) => `    <div class="skill-row"><span class="skill-cat">${escapeHtml(g.label)}:</span> ${escapeHtml(g.items.join(', '))}</div>`
+    )
     .join('\n');
 
   const projectsHtml = CV_DATA.projects
     .map(
-      (p) => `    <div>
-      <div class="project-header">
-        <div class="project-title">${escapeHtml(p.title)}</div>
+      (p) => `    <div class="entry">
+      <div class="row-head">
+        <div class="entry-heading">
+          <span class="entry-title">${escapeHtml(p.title)}</span>
+          ${renderProjectLinks(p)}
+        </div>
         <div class="date">${escapeHtml(p.date)}</div>
       </div>
-      <div class="desc"><strong style="color: var(--ink);">${escapeHtml(p.lead)}</strong> ${escapeHtml(p.detail)}</div>
+      <div class="proj-stack">${escapeHtml(p.stack)}</div>
+      <ul class="bullets">
+${p.bullets.map((b) => `        <li>${escapeHtml(b)}</li>`).join('\n')}
+      </ul>
     </div>`
     )
     .join('\n');
 
   const banner = includePrintBanner
-    ? `  <div class="no-print" style="margin-bottom: 20px; padding: 12px 16px; background: #EAF4EF; border: 1px solid #BFE0D2; border-radius: 8px; font-family: sans-serif; font-size: 13px; display: flex; justify-content: space-between; align-items: center;">
-    <span><strong>Print &amp; PDF Mode:</strong> Use <strong>Save as PDF</strong> in your browser print dialog to export a copy.</span>
-    <button onclick="window.print()" style="padding: 6px 14px; background: #1E6B54; color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Save as PDF</button>
+    ? `  <div class="no-print" style="margin-bottom: 18px; padding: 10px 14px; background: #EEF5F2; border: 1px solid #C5DDD3; border-radius: 6px; font-family: system-ui, sans-serif; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center;">
+    <span><strong>Print / PDF Export:</strong> Choose <strong>Save as PDF</strong> with margins set to Default or None.</span>
+    <button onclick="window.print()" style="padding: 6px 14px; background: #164E3F; color: #fff; border: none; border-radius: 5px; font-weight: 600; cursor: pointer;">Save as PDF</button>
   </div>\n\n`
     : '';
 
@@ -146,240 +218,290 @@ export function buildCvHtml(includePrintBanner = false): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Antarip_Nandi_CV</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+    @page {
+      size: letter;
+      margin: 0.5in 0.58in;
+    }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --ink: #14171A;
-      --body-text: #3A3F44;
-      --muted: #5F666D;
-      --paper: #FFFFFF;
-      --panel: #F5F7F5;
-      --accent: #1E6B54;
-      --accent-soft: #E7F1EC;
-      --rule: #E1E4E1;
+      --ink: #111827;
+      --body: #27303F;
+      --muted: #4B5563;
+      --accent: #145340;
+      --rule: #CBD5E1;
     }
 
     body {
-      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--body-text);
-      background: var(--paper);
-      padding: 40px 44px;
-      max-width: 820px;
+      font-family: 'Segoe UI', 'Calibri', 'Helvetica Neue', Arial, sans-serif;
+      color: var(--body);
+      background: #FFFFFF;
+      max-width: 790px;
       margin: 0 auto;
-      line-height: 1.5;
+      padding: 28px 34px;
+      font-size: 9.6pt;
+      line-height: 1.44;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
-    h1 {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .tag {
-      display: inline-block;
-      margin-top: 8px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 9px;
-      border-radius: 4px;
-    }
-
-    .contact-bar {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .contact-bar a { color: var(--ink); text-decoration: none; font-weight: 600; }
-    .contact-bar .sep { color: var(--rule); }
-
-    .bio {
-      margin-top: 16px;
-      background: var(--panel);
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      padding: 12px 16px;
-    }
-    .bio p {
-      font-size: 12.5px;
-      color: var(--body-text);
-    }
-
-    .section-title {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--accent);
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 5px;
-      margin-top: 22px;
+    header {
+      text-align: center;
       margin-bottom: 12px;
     }
 
-    .edu-header, .project-header {
+    h1 {
+      font-size: 20.5pt;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.12;
+    }
+
+    .role-line {
+      font-size: 10pt;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    .contact-bar {
+      margin-top: 5px;
+      font-size: 9pt;
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .contact-bar a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-bar a:hover {
+      text-decoration: underline;
+    }
+
+    .sep { color: #94A3B8; }
+
+    .summary {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #F8FAFC;
+      border-left: 2.5px solid var(--accent);
+      font-size: 9.2pt;
+      color: var(--body);
+      line-height: 1.44;
+    }
+
+    section {
+      margin-top: 15px;
+    }
+
+    .section-title {
+      font-size: 9.6pt;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 3.5px;
+      margin-bottom: 8px;
+    }
+
+    .entry {
+      margin-bottom: 11px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .row-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
+      gap: 10px;
     }
-    .edu-title, .project-title {
-      font-size: 13.5px;
-      font-weight: 600;
+
+    .entry-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .entry-title {
+      font-size: 9.8pt;
+      font-weight: 700;
       color: var(--ink);
     }
-    .date {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
+
+    .entry-sub {
+      font-size: 9.2pt;
+      color: var(--muted);
+    }
+
+    .proj-links {
+      font-size: 8.7pt;
+      color: var(--muted);
       font-weight: 500;
+    }
+
+    .proj-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .date {
+      font-size: 8.8pt;
+      font-weight: 600;
       color: var(--muted);
       white-space: nowrap;
     }
-    .desc {
-      font-size: 12px;
-      color: var(--body-text);
-      margin-top: 3px;
-      line-height: 1.55;
+
+    .entry-detail {
+      font-size: 9.2pt;
+      color: var(--body);
+      margin-top: 2px;
     }
 
-    .skills-wrap {
+    .proj-stack {
+      font-size: 8.7pt;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 1.5px;
+    }
+
+    .bullets {
+      margin-top: 4px;
+      padding-left: 16px;
+    }
+
+    .bullets li {
+      font-size: 9.2pt;
+      margin-bottom: 3px;
+      color: var(--body);
+      line-height: 1.42;
+    }
+
+    .bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-row {
+      font-size: 9.2pt;
+      margin-bottom: 3.5px;
+      line-height: 1.42;
+    }
+
+    .skill-cat {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .meta-grid {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-    .skill-block-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .skill-block-label .muted-note {
-      font-weight: 500;
-      color: var(--muted);
-    }
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .skill-tag {
-      font-size: 11.5px;
-      padding: 4px 10px;
-      border-radius: 4px;
-      border: 1px solid var(--rule);
-      background: var(--paper);
-      color: var(--body-text);
-    }
-    .skill-tag.learning {
-      border-style: dashed;
-      border-color: #C9CFC9;
-      background: var(--panel);
-      color: var(--muted);
+      gap: 3px;
+      font-size: 9.1pt;
     }
 
     @media print {
-      body { padding: 0; max-width: 100%; }
-      .no-print { display: none !important; }
+      body {
+        padding: 0;
+        max-width: 100%;
+      }
+      .no-print {
+        display: none !important;
+      }
     }
   </style>
 </head>
 <body>
-${banner}  <div>
+${banner}  <header>
     <h1>${escapeHtml(CV_DATA.name)}</h1>
-    <div class="tag">${escapeHtml(CV_DATA.role)}</div>
+    <div class="role-line">${escapeHtml(CV_DATA.role)}</div>
     <div class="contact-bar">
       <span>${escapeHtml(CV_DATA.location)}</span>
-      <span class="sep">·</span>
+      <span class="sep">|</span>
       <a href="mailto:${escapeHtml(CV_DATA.email)}">${escapeHtml(CV_DATA.email)}</a>
-      <span class="sep">·</span>
+      <span class="sep">|</span>
+      <a href="${escapeHtml(CV_DATA.portfolioUrl)}" target="_blank" rel="noreferrer">${escapeHtml(CV_DATA.portfolioDisplay)}</a>
+      <span class="sep">|</span>
       <a href="${escapeHtml(CV_DATA.githubUrl)}" target="_blank" rel="noreferrer">${escapeHtml(CV_DATA.githubDisplay)}</a>
+      <span class="sep">|</span>
+      <a href="${escapeHtml(CV_DATA.modrinthUrl)}" target="_blank" rel="noreferrer">${escapeHtml(CV_DATA.modrinthDisplay)}</a>
     </div>
-    <div class="bio">
-      <p><strong style="color: var(--ink);">${escapeHtml(CV_DATA.summaryLead)}</strong> ${escapeHtml(CV_DATA.summaryBody)}</p>
-    </div>
+  </header>
+
+  <div class="summary">
+    <strong>${escapeHtml(CV_DATA.summaryLead)}</strong> ${escapeHtml(CV_DATA.summaryBody)}
   </div>
 
-  <div class="section-title">Education</div>
-  <div style="display: flex; flex-direction: column; gap: 10px;">
-${eduHtml}
-  </div>
+  <section>
+    <div class="section-title">Technical Skills</div>
+${skillsHtml}
+  </section>
 
-  <div class="section-title">Technical Skills</div>
-  <div class="skills-wrap">
-    <div>
-      <div class="skill-block-label">Core — Hands-On &amp; Shipped</div>
-      <div class="skill-tags">
-${coreTags}
-      </div>
-    </div>
-    <div>
-      <div class="skill-block-label">Exploring &amp; Active Coursework</div>
-      <div class="skill-tags">
-${learningTags}
-      </div>
-    </div>
-  </div>
-
-  <div class="section-title">Projects</div>
-  <div style="display: flex; flex-direction: column; gap: 12px;">
+  <section>
+    <div class="section-title">Featured Projects</div>
 ${projectsHtml}
-  </div>
+  </section>
 
-  <div class="section-title">Languages &amp; Interests</div>
-  <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; font-size: 12px; color: var(--body-text);">
-    <div>
-      <strong style="color: var(--ink);">Languages Spoken:</strong><br>
-      ${escapeHtml(CV_DATA.languagesSpoken)}
+  <section>
+    <div class="section-title">Education</div>
+${eduHtml}
+  </section>
+
+  <section>
+    <div class="section-title">Languages &amp; Additional</div>
+    <div class="meta-grid">
+      <div><span class="skill-cat">Languages:</span> ${escapeHtml(CV_DATA.languagesSpoken)}</div>
+      <div><span class="skill-cat">Interests:</span> ${escapeHtml(CV_DATA.interests)}</div>
     </div>
-    <div>
-      <strong style="color: var(--ink);">Outside Class:</strong><br>
-      ${escapeHtml(CV_DATA.interests)}
-    </div>
-  </div>
+  </section>
 </body>
 </html>
 `;
 }
 
 export function buildCvText(): string {
-  const eduLines = CV_DATA.education.map((e) => `• ${e.school} (${e.period})\n  ${e.detail}`).join('\n\n');
+  const skillLines = CV_DATA.skillGroups.map((g) => `- ${g.label}: ${g.items.join(', ')}`).join('\n');
+  const eduLines = CV_DATA.education
+    .map((e) => `- ${e.school} — ${e.location} (${e.period})\n  ${e.detail}`)
+    .join('\n');
   const projLines = CV_DATA.projects
-    .map((p, i) => `${i + 1}. ${p.title} (${p.date})\n   ${p.lead} ${p.detail}`)
+    .map((p, i) => {
+      const links = [p.linkUrl, p.repoUrl].filter(Boolean).join(' | ');
+      const bullets = p.bullets.map((b) => `  * ${b}`).join('\n');
+      return `${i + 1}. ${p.title} (${p.date})${links ? ` [${links}]` : ''}\n   Stack: ${p.stack}\n${bullets}`;
+    })
     .join('\n\n');
 
   return `${CV_DATA.name.toUpperCase()}
 ${CV_DATA.role}
-Location: ${CV_DATA.location}
-Email: ${CV_DATA.email}
-GitHub: ${CV_DATA.githubUrl}
+${CV_DATA.location} | ${CV_DATA.email} | ${CV_DATA.portfolioUrl} | ${CV_DATA.githubUrl}
 
 SUMMARY
 ${CV_DATA.summaryLead} ${CV_DATA.summaryBody}
 
+TECHNICAL SKILLS
+${skillLines}
+
+FEATURED PROJECTS
+${projLines}
+
 EDUCATION
 ${eduLines}
 
-TECHNICAL SKILLS
-Core (Hands-On & Shipped): ${CV_DATA.coreSkills.join(', ')}
-Exploring & Coursework: ${CV_DATA.learningSkills.join(', ')}
-
-PROJECTS
-${projLines}
-
-LANGUAGES & INTERESTS
+LANGUAGES & ADDITIONAL
 Languages: ${CV_DATA.languagesSpoken}
 Interests: ${CV_DATA.interests}
 `;

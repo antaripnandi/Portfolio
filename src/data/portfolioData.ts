@@ -98,31 +98,114 @@ export const PROJECTS_DATA: Project[] = [
     title: 'SAKIDO',
     year: '2026',
     category: 'STUDENT WORKSPACE',
-    description: 'A unified workspace designed to help students organize academic life without feeling overwhelmed — bringing class timetables, assignment deadlines, watch-later study videos, course notes, and live 2-way Google Calendar sync into one distraction-free focus app.',
-    tags: ['REACT', 'TYPESCRIPT', 'SUPABASE', 'GOOGLE CALENDAR API', 'TAILWIND CSS'],
-    longDescription: 'Sakido helps students eliminate distraction and manage their academic schedules by replacing five scattered tools with one unified workspace. Built with live 2-way Google Calendar sync, hourly timetables, and an in-app study video player.',
+    description: 'A unified workspace designed to help students organize academic life without feeling overwhelmed — bringing class timetables, assignment deadlines, watch-later study videos, course notes, flashcards, and live 2-way Google Calendar sync into one distraction-free focus app.',
+    tags: ['REACT 19', 'TYPESCRIPT', 'SUPABASE', 'GOOGLE CALENDAR', 'GOOGLE DRIVE', 'GMAIL', 'TAILWIND CSS', 'VERCEL'],
+    longDescription: 'Sakido helps students eliminate distraction and manage their academic schedules by replacing five scattered tools with one unified workspace. Built with live 2-way Google Calendar sync, hourly timetables, flashcards, coursework notes, and an in-app study video player.',
     features: [
-      'Consolidates notes, tasks, courses, and schedules into one workspace',
+      'Consolidates notes, tasks, courses, flashcards, and schedules into one workspace',
       'Live 2-Way Google Calendar API synchronization for real-time schedule updates',
       'Hourly timetable view with live current-time indicator',
       'In-App video player modal for YouTube & Vimeo study videos without tab clutter',
       'Course grade average tracking, day inspector modal, and workspace themes'
     ],
-    architecture: 'React 19 · TypeScript · Supabase Auth · Google Calendar v3 API · Vite',
+    tradeOffs: [
+      'Used Supabase Auth + Row-Level Security directly from the client instead of maintaining a custom Express API layer, keeping sync latency low while isolating per-student data.',
+      'Scoped Google Calendar 2-way sync around idempotent event tokens and last-modified timestamps to resolve timetable edits cleanly without duplicate calendar entries.',
+      'Built an embedded YouTube/Vimeo study modal so students never lose timetable focus by opening extra browser tabs.'
+    ],
+    architecture: 'React 19 · TypeScript · Supabase Auth & Postgres · Google Calendar / Drive / Gmail APIs · Vite',
     githubUrl: 'https://github.com/antaripnandi/Sakido',
     liveUrl: 'https://sakido.antarip.in',
     previewImage: '/sakido-monitor.png',
     previewAlt: 'Sakido Student Workspace displayed on desktop monitor',
-    demoType: 'sakido'
+    demoType: 'sakido',
+    caseStudy: {
+      typeLabel: 'Web app',
+      heroImage: '/case-studies/sakido/dashboard.png',
+      heroAlt: 'Sakido Student Workspace dashboard overview with stats, tasks, calendar widget, and courses',
+      overviewTitle: 'Sakido: One Unified Workspace Instead of Five Separate Apps',
+      overviewParagraphs: [
+        'Sakido is a student productivity platform designed to bring scattered academic workflows—class timetables, coursework deadlines, lecture notes, flashcards, saved study links, and Google Calendar events—under one calm roof.',
+        'Built from the ground up with React 19, TypeScript, Tailwind CSS, and Supabase, it turns everyday student planning into a single connected system rather than bouncing between Notion, Google Calendar, Todoist, and YouTube tabs.',
+        'Every course, deadline, flashcard deck, and synced calendar block lives in one PostgreSQL-backed workspace protected by Supabase Auth and per-user Row-Level Security.'
+      ],
+      whatDoesItDo: [
+        'Students log in once, connect their Google account via OAuth if they want external sync, and immediately manage courses, weekly timetables, deadlines, and notes inside a single keyboard-friendly dashboard.',
+        'Edits made in Sakido push cleanly to Google Calendar while incoming schedule changes sync back automatically—and saved YouTube or Vimeo lectures play right inside an embedded modal so studying never derails into browser tab clutter.'
+      ],
+      calloutQuote: 'One workspace. Live calendar sync. Zero tab chaos.',
+      visuals: [
+        {
+          src: '/case-studies/sakido/dashboard.png',
+          alt: 'Sakido Workspace Overview displaying daily tasks, urgency counters, streak tracker, calendar, and course sidebar',
+          caption: 'Workspace Overview — Tasks, urgency counts, focus streak, calendar, and enrolled courses at a glance'
+        },
+        {
+          src: '/case-studies/sakido/calendar.png',
+          alt: 'Sakido Academic Calendar week view with Google Calendar time slots and class/exam layers',
+          caption: 'Academic Calendar — Hourly timetable grid with Google Calendar sync and filterable event layers'
+        },
+        {
+          src: '/case-studies/sakido/notes.png',
+          alt: 'Sakido Notes and Study Scratchpad with course tagging, checklists, and Google Drive backup',
+          caption: 'Notes & Scratchpad — Color-coded study notes, checklists, and course linking backed up to Google Drive'
+        },
+        {
+          src: '/case-studies/sakido/flashcards.png',
+          alt: 'Sakido Flashcards study module for active recall and exam preparation',
+          caption: 'Flashcards & Active Recall — Dedicated deck and card study module built inside the student portal'
+        }
+      ],
+      featureGroups: [
+        {
+          title: 'Timetable & Academic Schedule',
+          items: [
+            'Hourly class timetable view with a live current-time indicator bar.',
+            'Course grade average tracking and day inspector modal for upcoming exams and deadlines.',
+            'Habit tracking and focused Pomodoro blocks tied directly to active courses.'
+          ]
+        },
+        {
+          title: 'Live 2-Way Google Integrations',
+          items: [
+            'Bidirectional Google Calendar v3 synchronization with idempotent event tokens to prevent duplicates.',
+            'Serverless OAuth token refresh endpoint deployed cleanly for persistent background sync.',
+            'Connected Google Drive & Gmail workflows alongside local coursework storage.'
+          ]
+        },
+        {
+          title: 'Notes, Flashcards & Knowledge Inbox',
+          items: [
+            'Course-linked markdown notes organized by semester and subject.',
+            'Built-in Flashcard study module for spaced active recall before exams.',
+            'In-app YouTube and Vimeo study modal plus saved links inbox and Cmd+K command palette.'
+          ]
+        }
+      ],
+      engineeringSummary: [
+        'Sakido was engineered to feel instant even with live external calendar sync. State updates stay optimistic in the client while Supabase Postgres enforces strict Row-Level Security boundaries per student.',
+        'Instead of writing fragile polling loops, calendar edits reconcile deterministically via last-modified timestamps and token refresh serverless hooks.'
+      ],
+      stackServices: [
+        'Frontend & UI: React 19, TypeScript, Tailwind CSS v4, Vite',
+        'Auth & Database: Supabase (PostgreSQL, Auth, Row-Level Security)',
+        'Integrations: Google Calendar v3, Google Drive, Gmail via Supabase OAuth',
+        'Server & Deployment: Node/Express SSR dev middleware, Vercel Serverless token refresh'
+      ],
+      ideaBehind: [
+        'As a first-year CSE student balancing lectures, labs, assignments, and side builds, I noticed how quickly academic tools fragment—notes in one app, timetables in screenshots, deadlines scattered across emails and calendars.',
+        'Sakido was built to strip away visual noise and replace five disconnected apps with one dependable student workstation that stays out of your way.'
+      ]
+    }
   },
   {
     id: 'poppy',
     title: 'POPPY',
     year: '2026',
     category: 'WINDOWS DESKTOP UTILITY',
-    description: 'A top-bezel Dynamic Notch and productivity island for Windows 10/11 built with Python and PySide6 — putting compact media controls, synced lyrics, per-app audio mixing, file staging, clipboard history, screen time, and a voice assistant at the top of your screen.',
-    tags: ['PYTHON', 'PYSIDE6', 'WIN32 API', 'OPEN SOURCE'],
-    longDescription: 'Poppy is an open-source Windows desktop notch utility bringing music controls, synced lyrics, voice typing, notes, and everyday productivity tools to the top edge of your screen. Currently finalizing the Windows installer release while source and web walkthrough are live.',
+    description: 'A top-bezel Dynamic Notch and productivity island for Windows 10/11 built with Python and PySide6 — putting compact media controls, synced lyrics, per-app audio mixing, file staging, clipboard history, screen time, focus timer, and a voice assistant at the top of your screen.',
+    tags: ['PYTHON 3.11', 'PYSIDE6 (QT 6)', 'WIN32 API', 'CORE AUDIO', 'LRCLIB', 'DPAPI', 'OPEN SOURCE'],
+    longDescription: 'Poppy is an open-source Windows desktop notch utility bringing music controls, synced lyrics, per-app mixer, file Shelf staging, voice typing, notes, and everyday productivity tools to the top edge of your screen.',
     features: [
       '4-state Dynamic Notch window (Collapsed pill, Hover peek, Notification island, Expanded dashboard)',
       'Compact media player with live synced LRCLIB lyrics and per-app Windows Core Audio mixer',
@@ -130,31 +213,183 @@ export const PROJECTS_DATA: Project[] = [
       'Screen time tracking, Pomodoro focus timer, floating notes, and voice typing / live assistant',
       '9 layout themes with Dark, Light, and Follow Windows appearance modes'
     ],
-    architecture: 'Python 3.11 · PySide6 (Qt 6) · ctypes Win32 API · LRCLIB · Inno Setup',
+    tradeOffs: [
+      'Chose Python + PySide6 (Qt 6) with direct Win32 ctypes/COM bindings instead of Electron so idle memory stays lightweight while accessing Windows Core Audio and DPAPI natively.',
+      'Modeled the notch UI as an explicit 4-state machine (pill, peek, alert, expanded) so hover timers, drag-and-drop shelf drops, and notification interrupts never race.',
+      'Backed Win32 wrappers and state transitions with 375 pytest tests to keep desktop behavior reliable across Windows 10/11 DPI scaling.'
+    ],
+    architecture: 'Python 3.11 · PySide6 (Qt 6) · ctypes Win32 API · Core Audio COM · LRCLIB · Inno Setup',
     githubUrl: 'https://github.com/antaripnandi/poppy',
     liveUrl: 'https://poppy.antarip.in',
     previewImage: '/poppy-monitor.png',
     previewAlt: 'Poppy Dynamic Notch expanded dashboard displayed on desktop monitor',
-    demoType: 'poppy-preview'
+    demoType: 'poppy-preview',
+    caseStudy: {
+      typeLabel: 'Windows Desktop App',
+      heroImage: '/case-studies/poppy/app-home.webp',
+      heroAlt: 'Poppy expanded Home dashboard showing live clock, Spotify media player, system vitals, notes, and file Shelf',
+      overviewTitle: 'Poppy: A Native Top-Bezel Dynamic Notch & Productivity Island for Windows',
+      overviewParagraphs: [
+        'Poppy turns the dead center bezel at the top of any Windows 10 or Windows 11 display into a quiet, always-ready productivity island inspired by native OS hardware notches.',
+        'At rest it sits as a minimal collapsed pill showing track status or live alerts; hovering glides open compact playback and volume controls, while clicking expands a full modular desktop dashboard without breaking your workflow.',
+        'Built natively in Python 3.11 and PySide6 (Qt 6) with direct Win32 and Core Audio COM bindings, Poppy avoids heavy browser-runtime memory bloat while integrating deeply with Windows.'
+      ],
+      whatDoesItDo: [
+        'Scroll over the pill to tweak master volume, Shift+scroll for display brightness, or drag-and-drop any file onto the top edge to stage it cleanly on the Shelf until you need to drop it into Discord, Figma, or Slack.',
+        'Inside the expanded drawer, jump effortlessly between live-synced lyrics, per-app Windows audio mixing, screen time analytics, floating sticky notes, calendar Agenda, Pomodoro timers, and a hands-free voice typing assistant.'
+      ],
+      calloutQuote: 'Hover for playback. Click for your whole desktop.',
+      visuals: [
+        {
+          src: '/case-studies/poppy/app-home.webp',
+          alt: 'Poppy Home view with track bar, CPU/GPU/RAM/Battery gauges, system sliders, notes, and file shelf',
+          caption: 'Expanded Home Dashboard — Live media, CPU/GPU/RAM/Battery gauges, brightness/volume & Shelf'
+        },
+        {
+          src: '/case-studies/poppy/app-music-lyrics.webp',
+          alt: 'Poppy Music tab displaying album artwork, playback timeline, and real-time synced lyrics',
+          caption: 'Music & Synced Lyrics — Real-time word/line lyric tracking via LRCLIB alongside playback controls'
+        },
+        {
+          src: '/case-studies/poppy/app-mixer.webp',
+          alt: 'Poppy per-app Windows Core Audio mixer showing individual app volume sliders and mute controls',
+          caption: 'Per-App Core Audio Mixer — Pin priority apps and control individual Windows audio sessions (plus optional Spotify API volume)'
+        },
+        {
+          src: '/case-studies/poppy/app-shelf.webp',
+          alt: 'Poppy File Shelf view staging dropped files and watched downloads',
+          caption: 'Drag-and-Drop File Shelf — Stage screenshots, watched downloads, and documents at the top bezel'
+        },
+        {
+          src: '/case-studies/poppy/app-home-screen-time.webp',
+          alt: 'Poppy Screen Time breakdown and daily app focus view',
+          caption: 'Screen Time & Focus — Per-app activity breakdown paired with Pomodoro and floating window tools'
+        }
+      ],
+      featureGroups: [
+        {
+          title: '4-State Dynamic Notch Architecture',
+          items: [
+            'Smooth transitions between Collapsed Pill, Hover Peek, Transient Notification Island, and Expanded Dashboard.',
+            'Scroll-over-pill volume control and Shift+scroll DDC/CI display brightness adjustment.',
+            '9 layout presets with Dark, Light, and Follow Windows theme modes plus customizable notch geometry.'
+          ]
+        },
+        {
+          title: 'Music, Synced Lyrics & Core Audio Mixer',
+          items: [
+            'Windows GSMTC playback integration with seek support and live synced lyrics powered by LRCLIB.',
+            'Per-app Windows Core Audio COM session mixer with app pinning and instant mute.',
+            'Optional Spotify Web API OAuth hook so the Spotify mixer row directly controls active Spotify device volume.'
+          ]
+        },
+        {
+          title: 'Shelf, Clipboard, Notes & Screen Time',
+          items: [
+            'Drag-and-drop file Shelf plus watched download folder notifications.',
+            'Local clipboard text history, screenshot staging, floating pop-out tabs, and Keep Awake.',
+            'Screen time analytics by app, Pomodoro timer, stopwatch, and Cmd-style Commands search (Ctrl+Shift+Space).'
+          ]
+        },
+        {
+          title: 'Voice Typing & Live Desktop Assistant',
+          items: [
+            'Hold-to-talk dictation into focused fields plus spoken text revision with user-supplied provider keys.',
+            'Local-first privacy: credentials encrypted via Windows DPAPI and state stored under %LOCALAPPDATA%\\Poppy.'
+          ]
+        }
+      ],
+      engineeringSummary: [
+        'Avoided Electron intentionally: Qt 6 (PySide6) + ctypes Win32 API keeps resident memory low while handling crisp per-monitor DPI scaling, frameless top-most masks, and native COM audio endpoints.',
+        'All state transitions (pill hover delays, notification preemption, drag-and-drop shelf triggers) are modeled deterministically and verified by a 375-test pytest suite alongside automated frozen runtime builds via Inno Setup.'
+      ],
+      stackServices: [
+        'Runtime & UI: Python 3.11, PySide6 (Qt 6), Custom QML/QWidget Animations',
+        'OS & Audio: ctypes Win32 API, Windows Core Audio COM, GSMTC Media Session API, DPAPI',
+        'Media & Voice: LRCLIB Synced Lyrics, Optional Spotify Web API, Configurable Speech/LLM Providers',
+        'Testing & Packaging: 375 pytest unit/integration tests, PyInstaller frozen staging, Inno Setup 7'
+      ],
+      ideaBehind: [
+        'I wanted macOS-grade top-bezel utility on Windows without bloated background overlays or subscription paywalls. Every time I switched tracks, tweaked Discord vs. game volume, or dragged a screenshot between apps, it cost unnecessary Alt-Tabs.',
+        'Poppy puts all of those daily micro-actions literally an inch above your cursor—open source, hackable, and private by default.'
+      ]
+    }
   },
   {
     id: 'minecraft-mods',
     title: 'MINECRAFT MODS',
     year: '2026',
-    category: 'GAME DEV · 20K+ DOWNLOADS',
-    description: 'Over 20,000 combined downloads across five published Java mods on Modrinth — Bigger Ender Chest, Veinminer Crouch, F3 Advance, Barrel Extender, and Bigger Shulker Boxes.',
-    tags: ['Java', 'Fabric / NeoForge', '20K+ Downloads', 'Modding'],
-    longDescription: 'A suite of five gameplay, storage, and HUD mods written in Java for Minecraft Fabric and NeoForge. Built for clean vanilla balance, minimal tick overhead, and over 20,000 downloads on Modrinth.',
+    category: 'GAME DEV · 21.5K+ DOWNLOADS',
+    description: 'Over 21,500 combined downloads across six published Java mods on Modrinth — Bigger Ender Chest, Veinminer Crouch, F3 Advance, Barrel Extender, Bigger Shulker Boxes, and Smart Harvest.',
+    tags: ['JAVA 17/21', 'FABRIC', 'NEOFORGE', 'MIXINS', 'MODRINTH API', '21.5K+ DOWNLOADS'],
+    longDescription: 'A suite of six gameplay, storage, and HUD mods written in Java for Minecraft Fabric and NeoForge. Built for clean vanilla balance, minimal tick overhead, and over 21,500 live downloads tracked directly from the Modrinth API.',
     features: [
-      'Bigger Ender Chest (14.8K+ downloads): Expands vanilla Ender Chest storage from 27 to 54 slots',
-      'Veinminer Crouch (2.4K+ downloads): Crouch + correct-tool BFS ore vein mining with safe block cap and server config (Fabric & NeoForge)',
-      'F3 Advance (1.7K+ downloads): Color-coded, organized F3 debug HUD with per-line toggles and performance metrics',
-      'Barrel Extender (1K+ downloads): Expands vanilla barrels from 27 to 54 slots',
-      'Bigger Shulker Boxes (520+ downloads): Expands Shulker Box container storage to 54-slot double-chest capacity'
+      'Bigger Ender Chest (15.2K+ downloads): Expands vanilla Ender Chest storage from 27 to 54 slots',
+      'Veinminer Crouch (2.6K+ downloads): Crouch + correct-tool BFS ore vein mining with safe block cap and server config (Fabric & NeoForge)',
+      'F3 Advance (1.8K+ downloads): Color-coded, organized F3 debug HUD with per-line toggles and performance metrics',
+      'Barrel Extender (1.1K+ downloads): Expands vanilla barrels from 27 to 54 slots',
+      'Bigger Shulker Boxes (650+ downloads): Expands Shulker Box container storage to 54-slot double-chest capacity',
+      'Smart Harvest (69+ downloads): Lightweight crop harvesting convenience mod on Modrinth'
     ],
-    architecture: 'Java 17/21 · Fabric API · NeoForge · Mixins & OpenGL HUD Rendering',
+    tradeOffs: [
+      'Used surgical Fabric/NeoForge Mixins rather than replacing container classes wholesale, preserving vanilla inventory compatibility and minimizing per-tick overhead.',
+      'Capped Veinminer Crouch’s BFS traversal with configurable block limits and tool-durability checks so massive ore veins cannot stall multiplayer server ticks.'
+    ],
+    architecture: 'Java 17/21 · Fabric API · NeoForge · SpongePowered Mixins & OpenGL HUD Rendering',
     modrinthUrl: 'https://modrinth.com/user/antarip',
-    demoType: 'minecraft-mod'
+    demoType: 'minecraft-mod',
+    caseStudy: {
+      typeLabel: 'Java Game Mods · Live Modrinth Suite',
+      overviewTitle: 'Minecraft Mod Suite: 21.5K+ Real Downloads Across 6 Modrinth Projects',
+      overviewParagraphs: [
+        'What started as small personal quality-of-life tweaks for survival multiplayer quickly grew into six publicly maintained Java mods on Modrinth, accumulating over 21,500 organic downloads and 34 project followers.',
+        'Every mod focuses on vanilla-plus restraint: expanding container depth without breaking world saves, adding smarter ore mining with server-safe block caps, and turning Minecraft’s cramped F3 debug screen into readable, color-coded telemetry.',
+        'The bar chart in this case study pulls real-time download and follower metrics straight from Modrinth’s public v2 REST API, with verified live snapshots always ready instantaneously.'
+      ],
+      whatDoesItDo: [
+        'Bigger Ender Chest, Barrel Extender, and Bigger Shulker Boxes upgrade classic 27-slot vanilla storage blocks cleanly into 54-slot containers using minimal Mixin hooks.',
+        'Veinminer Crouch mines connected ore veins with bounded BFS traversal while respecting tool tiers, durability, and server config limits; F3 Advance reorganizes debug HUD telemetry with crisp color coding and per-line toggles.'
+      ],
+      calloutQuote: 'Surgical Java Mixins. Zero TPS spikes. 21.5K+ downloads on Modrinth.',
+      featureGroups: [
+        {
+          title: 'Storage Expansion Suite (17K+ Combined Downloads)',
+          items: [
+            'Bigger Ender Chest (15.2K+ downloads) — Doubles Ender Chest inventory capacity from 27 to 54 slots while preserving player data serialization.',
+            'Barrel Extender (1.1K+ downloads) — Upgrades oak barrels into full 54-slot single-block storage.',
+            'Bigger Shulker Boxes (654+ downloads) — Expands portable Shulker Box containers safely in both singleplayer and multiplayer.'
+          ]
+        },
+        {
+          title: 'Gameplay & Survival Mining',
+          items: [
+            'Veinminer Crouch (2.6K+ downloads) — Triggers when crouching with the proper mining tool across Fabric and NeoForge loaders.',
+            'Bounded BFS connected-block discovery prevents tick lag and stops automatically before breaking tools.',
+            'Smart Harvest — Lightweight quality-of-life farming utility.'
+          ]
+        },
+        {
+          title: 'HUD & Telemetry Overhaul',
+          items: [
+            'F3 Advance (1.8K+ downloads) — Replaces cluttered debug text with structured, color-coded coordinates, chunk data, and FPS/MSPT metrics.',
+            'Configurable per-line visibility toggles so builders and speedrunners keep only the metrics they care about.'
+          ]
+        }
+      ],
+      engineeringSummary: [
+        'Instead of overriding vanilla BlockEntities—which frequently breaks cross-mod compatibility—each storage mod injects targeted SpongePowered Mixins around slot bounds, menu screen handlers, and NBT save/load paths.',
+        'Cross-loader support (Fabric + NeoForge) separates loader-agnostic logic from platform entrypoints so releases stay fast to ship whenever Mojang updates Minecraft versions.'
+      ],
+      stackServices: [
+        'Languages & Loaders: Java 17 / Java 21, Fabric API, NeoForge',
+        'Bytecode & UI: SpongePowered Mixins, Minecraft Container Menus, OpenGL HUD Rendering',
+        'Distribution & Telemetry: Modrinth Publishing Pipeline & Live Modrinth v2 REST API'
+      ],
+      ideaBehind: [
+        'Vanilla Minecraft already feels great—until chests overflow on a long survival world or you squint at thirty lines of monochrome white text just to read your biome and Y-level.',
+        'Building these mods taught me strict JVM performance discipline, multiplayer server-client state synchronization, and what real players care about once thousands of people install your code.'
+      ]
+    }
   },
   {
     id: 'other-small-projects',
@@ -162,7 +397,7 @@ export const PROJECTS_DATA: Project[] = [
     year: '2025–2026',
     category: 'UTILITIES & LEARNING TOOLS',
     description: 'Focused side builds including Netzwerk Trainer (a beginner German A1.1 study web app with audio & quizzes) and a multi-provider RAG Textbook Assistant.',
-    tags: ['PYTHON', 'GRADIO', 'GEMINI / GROQ', 'VANILLA JS'],
+    tags: ['PYTHON', 'GRADIO', 'GEMINI / GROQ', 'HTML5 / CSS3', 'VANILLA JS'],
     longDescription: 'Smaller standalone web and AI tools built for language study and coursework — designed to stay fast, lightweight, and free of unnecessary framework bloat.',
     subProjects: [
       {
@@ -179,8 +414,64 @@ export const PROJECTS_DATA: Project[] = [
         summary: 'Interactive study assistant with streaming textbook Chat Q&A, structured Chapter Summaries, and auto-graded MCQ Quizzes backed by automatic multi-key Gemini and Groq LLM rotation.'
       }
     ],
+    tradeOffs: [
+      'Kept Netzwerk Trainer zero-framework (pure HTML5/CSS3/Vanilla JS) with pre-generated normal and slow audio files so lessons load instantaneously even offline.',
+      'Implemented automatic multi-key rotation across Gemini and Groq endpoints in RAG Textbook Assistant so long study sessions never stall on single-key rate limits.'
+    ],
     architecture: 'Vanilla JS / Static Web · Python · Gradio · Gemini & Groq Multi-Key Rotation',
-    demoType: 'small-projects'
+    demoType: 'small-projects',
+    caseStudy: {
+      typeLabel: 'Web & AI Study Tools',
+      heroImage: '/case-studies/netzwerk-trainer.png',
+      heroAlt: 'Netzwerk neu A1.1 Trainer interface with German lessons, chapter cards, and XP tracker',
+      overviewTitle: 'Focused Side Builds: Language Training & Resilient RAG Study Workflows',
+      overviewParagraphs: [
+        'Between flagship builds like Sakido and Poppy, I build small, sharply scoped tools whenever coursework hits an unnecessary friction point.',
+        'Netzwerk Trainer turns dense German A1.1 textbook chapters into bite-sized interactive lessons with dual-speed spoken audio and XP progression—zero framework runtime required.',
+        'RAG Textbook Assistant pairs textbook retrieval with streaming Q&A, chapter digests, and auto-graded MCQs powered by an automatic multi-provider LLM key rotation pool.'
+      ],
+      whatDoesItDo: [
+        'Netzwerk Trainer runs directly from static HTML/CSS/JS with over 100 pre-generated normal and slow-speed German pronunciation MP3s, interactive quizzes, and persistent XP progress.',
+        'RAG Textbook Assistant ingests course PDFs cleanly so students can ask page-grounded questions, generate revision summaries, or drill exam-style MCQs without hitting single-API rate limits.'
+      ],
+      calloutQuote: 'Zero framework bloat for static drills. Automatic provider failover for AI study.',
+      visuals: [
+        {
+          src: '/case-studies/netzwerk-trainer.png',
+          alt: 'Netzwerk neu A1.1 German Trainer home view showing Hallo Deutsch banner, Chapter 1 & 2 cards, and Quick Review',
+          caption: 'Netzwerk neu A1.1 Trainer — Zero-framework German study web app with dual-speed MP3 audio and lesson XP'
+        }
+      ],
+      featureGroups: [
+        {
+          title: 'Netzwerk neu A1.1 Trainer',
+          items: [
+            'Structured tracks covering German basics (alphabet, numbers, greetings) plus Chapters 1 & 2.',
+            'Pre-generated Python TTS MP3 tracks with normal and slow playback modes for clear listening practice.',
+            'Instant local XP bar, lesson unlocking flow, and quick 5-question cross-chapter review.'
+          ]
+        },
+        {
+          title: 'RAG Textbook Assistant',
+          items: [
+            'Streaming document-grounded Q&A built in Python + Gradio.',
+            'On-demand structured chapter summaries and auto-graded multiple-choice practice quizzes.',
+            'Resilient multi-key rotation seamlessly falling back between Google Gemini and Groq endpoints.'
+          ]
+        }
+      ],
+      engineeringSummary: [
+        'Matched architecture complexity to actual problem size: a static 3-chapter language drill performs better in plain Vanilla JS + pre-baked MP3 assets than behind a Node build pipeline.',
+        'In the RAG assistant, abstracting inference behind a key-rotating router eliminated mid-session 429 interruptions during exam prep.'
+      ],
+      stackServices: [
+        'Netzwerk Trainer: HTML5, CSS3, Vanilla JS, Python Audio Generation Script',
+        'RAG Assistant: Python, Gradio, Vector Chunk Retrieval, Gemini & Groq APIs'
+      ],
+      ideaBehind: [
+        'Not every useful piece of software needs a six-month roadmap. Sometimes learning a language faster or cramming an engineering textbook efficiently just takes building the exact tool you wish existed that afternoon.'
+      ]
+    }
   }
 ];
 
@@ -256,7 +547,8 @@ export const FOOTER_DATA = {
     { name: 'About', targetId: 'about' },
     { name: 'Work', targetId: 'work' },
     { name: 'Now', targetId: 'now' },
-    { name: 'Beyond', targetId: 'beyond' }
+    { name: 'Beyond', targetId: 'beyond' },
+    { name: 'Contact', targetId: 'contact' }
   ],
   elsewhere: [
     { name: 'GitHub', url: 'https://github.com/antaripnandi' },

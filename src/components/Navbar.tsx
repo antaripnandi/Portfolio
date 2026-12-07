@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { GooeyNav } from './GooeyNav';
+import { ScrambleText } from './ScrambleText';
 
 interface NavbarProps {
   activeSection: string;
@@ -10,10 +11,14 @@ const NAV_ITEMS = [
   { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
   { id: 'now', label: 'Now' },
-  { id: 'beyond', label: 'Beyond' }
+  { id: 'beyond', label: 'Beyond' },
+  { id: 'contact', label: 'Contact' }
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, isSplashFinished = false }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  activeSection,
+  isSplashFinished = false,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [lockedIndex, setLockedIndex] = useState<number | null>(null);
@@ -107,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, isSplashFinished 
           mounted ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
         }`}
       >
-        <span>ANTARIP NANDI</span>
+        <ScrambleText text="ANTARIP NANDI" />
       </button>
 
       {/* Mobile & Tablet Compact Navigation (< md screens) */}

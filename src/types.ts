@@ -19,6 +19,32 @@ export interface SubProject {
   githubUrl?: string;
 }
 
+export interface CaseStudyVisual {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface CaseStudyFeatureGroup {
+  title: string;
+  items: string[];
+}
+
+export interface ProjectCaseStudy {
+  typeLabel: string;
+  heroImage?: string;
+  heroAlt?: string;
+  overviewTitle: string;
+  overviewParagraphs: string[];
+  whatDoesItDo: string[];
+  calloutQuote?: string;
+  visuals?: CaseStudyVisual[];
+  featureGroups: CaseStudyFeatureGroup[];
+  engineeringSummary: string[];
+  stackServices: string[];
+  ideaBehind: string[];
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -28,6 +54,7 @@ export interface Project {
   tags: string[];
   longDescription?: string;
   features?: string[];
+  tradeOffs?: string[];
   architecture?: string;
   githubUrl?: string;
   liveUrl?: string;
@@ -36,6 +63,7 @@ export interface Project {
   previewAlt?: string;
   subProjects?: SubProject[];
   demoType?: 'sakido' | 'poppy-preview' | 'minecraft-mod' | 'small-projects';
+  caseStudy?: ProjectCaseStudy;
 }
 
 export interface Interest {

@@ -116,6 +116,25 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
           )}
 
+          {/* Engineering Notes & Trade-Offs */}
+          {project.tradeOffs && project.tradeOffs.length > 0 && (
+            <div className="space-y-3 my-6 pt-4 border-t border-[#2f2b36]">
+              <h3 className="font-mono-tech text-xs text-[#a796bd] uppercase tracking-wider">
+                Engineering Notes &amp; Trade-Offs
+              </h3>
+              <ul className="space-y-2.5">
+                {project.tradeOffs.map((note, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-sm text-[#c4bed0]">
+                    <span className="font-mono-tech text-xs text-[#b5a3cd] mt-0.5 shrink-0">
+                      0{idx + 1}
+                    </span>
+                    <span className="leading-relaxed">{note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Architecture note */}
           {project.architecture && (
             <div className="my-6 bg-[#17151b] p-4 rounded-xl space-y-1">

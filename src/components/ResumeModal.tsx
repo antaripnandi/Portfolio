@@ -209,6 +209,12 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                       </a>
                     </p>
                     <p className="flex items-center md:justify-end gap-1.5">
+                      <span className="material-symbols-outlined text-xs text-[#a796bd]">language</span>
+                      <a href={CV_DATA.portfolioUrl} target="_blank" rel="noreferrer" className="hover:text-[#b5a3cd] transition">
+                        {CV_DATA.portfolioDisplay}
+                      </a>
+                    </p>
+                    <p className="flex items-center md:justify-end gap-1.5">
                       <span className="material-symbols-outlined text-xs text-[#a796bd]">code</span>
                       <a href={CV_DATA.githubUrl} target="_blank" rel="noreferrer" className="hover:text-[#b5a3cd] transition">
                         {CV_DATA.githubDisplay}
@@ -222,10 +228,73 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 </p>
               </div>
 
+              {/* Technical Skills */}
+              <div className="space-y-3">
+                <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#a796bd] font-bold pb-1 cv-accent">
+                  01 // TECHNICAL SKILLS
+                </h2>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono-tech text-xs">
+                  {CV_DATA.skillGroups.map((group) => (
+                    <div key={group.label} className="bg-[#27232d] p-4 rounded-xl space-y-1.5">
+                      <span className="text-[#b5a3cd] uppercase font-bold block text-[11px] cv-accent">
+                        {group.label}
+                      </span>
+                      <p className="text-[#c4bed0] leading-relaxed cv-text-muted">
+                        {group.items.join(', ')}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Featured Projects */}
+              <div className="space-y-4">
+                <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#a796bd] font-bold pb-1 cv-accent">
+                  02 // FEATURED PROJECTS
+                </h2>
+
+                <div className="space-y-4">
+                  {CV_DATA.projects.map((proj) => (
+                    <div key={proj.title} className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-baseline gap-2">
+                          <h3 className="font-bold text-sm sm:text-base text-[#efecf4]">{proj.title}</h3>
+                          {(proj.linkUrl || proj.repoUrl) && (
+                            <span className="font-mono-tech text-[11px] text-[#b5a3cd]">
+                              {proj.linkUrl && (
+                                <a href={proj.linkUrl} target="_blank" rel="noreferrer" className="hover:underline">
+                                  {proj.linkLabel}
+                                </a>
+                              )}
+                              {proj.linkUrl && proj.repoUrl && ' · '}
+                              {proj.repoUrl && (
+                                <a href={proj.repoUrl} target="_blank" rel="noreferrer" className="hover:underline">
+                                  {proj.repoLabel}
+                                </a>
+                              )}
+                            </span>
+                          )}
+                        </div>
+                        <span className="font-mono-tech text-[11px] text-[#b5a3cd] whitespace-nowrap cv-accent">
+                          {proj.date}
+                        </span>
+                      </div>
+                      <p className="font-mono-tech text-[11px] text-[#c4bed0]/75 cv-text-muted">{proj.stack}</p>
+                      <ul className="list-disc pl-4 space-y-1 text-xs text-[#c4bed0]/90 leading-relaxed cv-text-muted">
+                        {proj.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               {/* Education */}
               <div className="space-y-4">
                 <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#a796bd] font-bold pb-1 cv-accent">
-                  01 // EDUCATION
+                  03 // EDUCATION
                 </h2>
 
                 <div className="space-y-2.5">
@@ -235,62 +304,14 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                       className="flex flex-col sm:flex-row sm:items-start justify-between gap-1 bg-[#27232d] rounded-xl p-4"
                     >
                       <div>
-                        <h3 className="font-bold text-sm sm:text-base text-[#efecf4]">{edu.school}</h3>
+                        <h3 className="font-bold text-sm sm:text-base text-[#efecf4]">
+                          {edu.school} <span className="font-normal text-xs text-[#c4bed0]/80">— {edu.location}</span>
+                        </h3>
                         <p className="text-xs text-[#c4bed0]/80 font-mono-tech cv-text-muted">{edu.detail}</p>
                       </div>
                       <span className="font-mono-tech text-xs text-[#b5a3cd] font-semibold whitespace-nowrap cv-accent">
                         {edu.period}
                       </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Technical Skills */}
-              <div className="space-y-3">
-                <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#a796bd] font-bold pb-1 cv-accent">
-                  02 // TECHNICAL SKILLS
-                </h2>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono-tech text-xs">
-                  <div className="bg-[#27232d] p-4 rounded-xl space-y-1.5">
-                    <span className="text-[#b5a3cd] uppercase font-bold block text-[11px] cv-accent">
-                      Core — Hands-On &amp; Shipped
-                    </span>
-                    <p className="text-[#c4bed0] leading-relaxed cv-text-muted">
-                      {CV_DATA.coreSkills.join(', ')}
-                    </p>
-                  </div>
-
-                  <div className="bg-[#27232d] p-4 rounded-xl space-y-1.5">
-                    <span className="text-[#b5a3cd] uppercase font-bold block text-[11px] cv-accent">
-                      Exploring &amp; Active Coursework
-                    </span>
-                    <p className="text-[#c4bed0] leading-relaxed cv-text-muted">
-                      {CV_DATA.learningSkills.join(', ')}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Key Projects */}
-              <div className="space-y-4">
-                <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#a796bd] font-bold pb-1 cv-accent">
-                  03 // FEATURED PROJECTS
-                </h2>
-
-                <div className="space-y-4">
-                  {CV_DATA.projects.map((proj) => (
-                    <div key={proj.title} className="space-y-1">
-                      <div className="flex items-center justify-between gap-3">
-                        <h3 className="font-bold text-sm sm:text-base text-[#efecf4]">{proj.title}</h3>
-                        <span className="font-mono-tech text-[11px] text-[#b5a3cd] whitespace-nowrap cv-accent">
-                          {proj.date}
-                        </span>
-                      </div>
-                      <p className="text-xs text-[#c4bed0]/90 leading-relaxed cv-text-muted">
-                        <strong className="text-[#efecf4] font-medium">{proj.lead}</strong> {proj.detail}
-                      </p>
                     </div>
                   ))}
                 </div>
