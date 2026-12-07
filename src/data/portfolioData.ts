@@ -10,6 +10,7 @@ export const SONGS_DATA: SongTrack[] = [
     year: '2024',
     duration: '2:45',
     coverUrl: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02271b99db98cf2b320be5d6f6',
+    audioUrl: 'https://p.scdn.co/mp3-preview/340f6a7c643c6378c750a89c89e37c2bbaad0182',
     spotifyUrl: 'https://open.spotify.com/track/5PXHWb7plr43VDkPdX4djf?si=b3c7b32a6d944723'
   },
   {
@@ -21,6 +22,7 @@ export const SONGS_DATA: SongTrack[] = [
     year: '2023',
     duration: '2:15',
     coverUrl: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026f1917a8f429cd2e25ff9673',
+    audioUrl: 'https://p.scdn.co/mp3-preview/14aae8c2262bd221478ff50c44cad7309b04c3f9',
     spotifyUrl: 'https://open.spotify.com/track/0ya5O7wsLk1gGemufeGvrA?si=779877202c5c49cf'
   },
   {
@@ -32,6 +34,7 @@ export const SONGS_DATA: SongTrack[] = [
     year: '2024',
     duration: '2:10',
     coverUrl: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022bb50e684bd3ae4ba93fa0b5',
+    audioUrl: 'https://p.scdn.co/mp3-preview/d16b02f6020ecc6e659ff33cbbe257701fabbfa4',
     spotifyUrl: 'https://open.spotify.com/track/6vVeTcmRlskF5ShcFyCmrN?si=d10463e83d7945b3'
   },
   {
@@ -43,6 +46,7 @@ export const SONGS_DATA: SongTrack[] = [
     year: '2015',
     duration: '3:43',
     coverUrl: 'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026bbea59f1d07d69f8ca5350b',
+    audioUrl: 'https://p.scdn.co/mp3-preview/5356006efe8ed0b582c6f5b585a89df4736d4027',
     spotifyUrl: 'https://open.spotify.com/track/7fqjWHXf330QwnfaAWB2Dr?si=a13afb2a0b654045'
   },
   {
@@ -54,6 +58,7 @@ export const SONGS_DATA: SongTrack[] = [
     year: '2010',
     duration: '4:02',
     coverUrl: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022acf8c820a360269715b2d6e',
+    audioUrl: 'https://p.scdn.co/mp3-preview/1fbe9f7159bf38c51d50eff1248ef27d4e4c84d5',
     spotifyUrl: 'https://open.spotify.com/track/12oxsGACfwMozi4nK9noGQ?si=1d61f65be7cd49b2'
   },
   {
@@ -65,7 +70,56 @@ export const SONGS_DATA: SongTrack[] = [
     year: '2008',
     duration: '4:02',
     coverUrl: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02379438a3e296d1d19bf8515f',
+    audioUrl: 'https://p.scdn.co/mp3-preview/4bcaf79fc5be2fbe1052843952c9010cbd76b870',
     spotifyUrl: 'https://open.spotify.com/track/4bQ7mjty0UVlKRalhizpGT?si=ab5fa873193f4665'
+  },
+  {
+    id: 'song-7',
+    title: 'Flawlëss (feat. Lil Uzi Vert)',
+    artist: 'Yeat, Lil Uzi Vert',
+    album: 'Lyfë',
+    genre: 'Hip-Hop',
+    year: '2022',
+    duration: '2:56',
+    coverUrl: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028373f87eba4f2880e92fb962',
+    audioUrl: 'https://p.scdn.co/mp3-preview/063267277b7a71dc500bc181b043be92c858343c',
+    spotifyUrl: 'https://open.spotify.com/track/1a019wP7IdYLexwbmfZPm3?si=6423cb646c4b47c9'
+  },
+  {
+    id: 'song-8',
+    title: 'Another One',
+    artist: 'Mac DeMarco',
+    album: 'Another One',
+    genre: 'Indie',
+    year: '2015',
+    duration: '2:41',
+    coverUrl: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0263bb237154c47c65da7f63c2',
+    audioUrl: 'https://p.scdn.co/mp3-preview/76283107eaa9db6421d5669d364c7e195e725a44',
+    spotifyUrl: 'https://open.spotify.com/track/7wISgI6yLo3FN2a1sxR2Zg?si=a14b6d59163d4a3e'
+  },
+  {
+    id: 'song-9',
+    title: 'Bad Apple!!',
+    artist: 'nomico',
+    album: 'Touhou',
+    genre: 'Electronic',
+    year: '2007',
+    duration: '5:20',
+    coverUrl: 'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023e92ab38ddf385e28c9ca921',
+    audioUrl: 'https://p.scdn.co/mp3-preview/b6c79513c615d7475c45516f7fd85f0854970ce1',
+    spotifyUrl: 'https://open.spotify.com/track/3aRBTh87DIz8QEOyQsPjqp?si=fd9ebe37ef394f63'
+  },
+  {
+    id: 'song-10',
+    title: 'love potions X vacation bible school',
+    artist: 'erpek, kaan.eu, Helyosv',
+    album: 'Single',
+    genre: 'Mashup',
+    year: '2024',
+    duration: '4:24',
+    coverUrl: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029425a411523b66604fd3dc30',
+    audioUrl: 'https://p.scdn.co/mp3-preview/b6ff37433f9ac574380b32f9251712495a3940f8',
+    spotifyUrl: 'https://open.spotify.com/track/7w7WjGJul25SEPNb7sRk7R?si=4c029ef18fb84ab6'
   }
 ];
 
@@ -75,7 +129,7 @@ export const HERO_DATA = {
   location: 'Chennai / Siliguri, India',
   age: '18 Years Old',
   specialization: 'AI · Full-Stack Web Systems',
-  avatarUrl: '/avatar-cutout.png',
+  avatarUrl: '/avatar-cutout.webp',
   bgHeroUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCscLaIaKHKFYYnohawIk1fvObNG74L7Ff9hzq-goJgIB1ozz3l_JFaeX1TvuL5R5Wqf2XIOf8zzfAGFo9ggymxb2MVI-EJ9SrXx5QVMm8sIq0NMq_U1wHzpS0pv-qT3o-rfXOWvtfjhnqRxlrtIcwMNXr0cM3TIridX11Np9Ha7CUO1D6pn0_5THVOcsh37YjUIwxVwQ2BiPiZbAzoTk3g-EyiDFq4TkSkejeAqnBgIcwAz__Dx5-id8mia8c1ajfEKDuefpCg1nig'
 };
 
@@ -116,12 +170,12 @@ export const PROJECTS_DATA: Project[] = [
     architecture: 'React 19 · TypeScript · Supabase Auth & Postgres · Google Calendar / Drive / Gmail APIs · Vite',
     githubUrl: 'https://github.com/antaripnandi/Sakido',
     liveUrl: 'https://sakido.antarip.in',
-    previewImage: '/sakido-monitor.png',
+    previewImage: '/sakido-monitor.webp',
     previewAlt: 'Sakido Student Workspace displayed on desktop monitor',
     demoType: 'sakido',
     caseStudy: {
       typeLabel: 'Web app',
-      heroImage: '/case-studies/sakido/dashboard.png',
+      heroImage: '/case-studies/sakido/dashboard.webp',
       heroAlt: 'Sakido Student Workspace dashboard overview with stats, tasks, calendar widget, and courses',
       overviewTitle: 'Sakido: One Unified Workspace Instead of Five Separate Apps',
       overviewParagraphs: [
@@ -136,22 +190,22 @@ export const PROJECTS_DATA: Project[] = [
       calloutQuote: 'One workspace. Live calendar sync. Zero tab chaos.',
       visuals: [
         {
-          src: '/case-studies/sakido/dashboard.png',
+          src: '/case-studies/sakido/dashboard.webp',
           alt: 'Sakido Workspace Overview displaying daily tasks, urgency counters, streak tracker, calendar, and course sidebar',
           caption: 'Workspace Overview — Tasks, urgency counts, focus streak, calendar, and enrolled courses at a glance'
         },
         {
-          src: '/case-studies/sakido/calendar.png',
+          src: '/case-studies/sakido/calendar.webp',
           alt: 'Sakido Academic Calendar week view with Google Calendar time slots and class/exam layers',
           caption: 'Academic Calendar — Hourly timetable grid with Google Calendar sync and filterable event layers'
         },
         {
-          src: '/case-studies/sakido/notes.png',
+          src: '/case-studies/sakido/notes.webp',
           alt: 'Sakido Notes and Study Scratchpad with course tagging, checklists, and Google Drive backup',
           caption: 'Notes & Scratchpad — Color-coded study notes, checklists, and course linking backed up to Google Drive'
         },
         {
-          src: '/case-studies/sakido/flashcards.png',
+          src: '/case-studies/sakido/flashcards.webp',
           alt: 'Sakido Flashcards study module for active recall and exam preparation',
           caption: 'Flashcards & Active Recall — Dedicated deck and card study module built inside the student portal'
         }
@@ -221,7 +275,7 @@ export const PROJECTS_DATA: Project[] = [
     architecture: 'Python 3.11 · PySide6 (Qt 6) · ctypes Win32 API · Core Audio COM · LRCLIB · Inno Setup',
     githubUrl: 'https://github.com/antaripnandi/poppy',
     liveUrl: 'https://poppy.antarip.in',
-    previewImage: '/poppy-monitor.png',
+    previewImage: '/poppy-monitor.webp',
     previewAlt: 'Poppy Dynamic Notch expanded dashboard displayed on desktop monitor',
     demoType: 'poppy-preview',
     caseStudy: {
@@ -422,7 +476,7 @@ export const PROJECTS_DATA: Project[] = [
     demoType: 'small-projects',
     caseStudy: {
       typeLabel: 'Web & AI Study Tools',
-      heroImage: '/case-studies/netzwerk-trainer.png',
+      heroImage: '/case-studies/netzwerk-trainer.webp',
       heroAlt: 'Netzwerk neu A1.1 Trainer interface with German lessons, chapter cards, and XP tracker',
       overviewTitle: 'Focused Side Builds: Language Training & Resilient RAG Study Workflows',
       overviewParagraphs: [
@@ -437,7 +491,7 @@ export const PROJECTS_DATA: Project[] = [
       calloutQuote: 'Zero framework bloat for static drills. Automatic provider failover for AI study.',
       visuals: [
         {
-          src: '/case-studies/netzwerk-trainer.png',
+          src: '/case-studies/netzwerk-trainer.webp',
           alt: 'Netzwerk neu A1.1 German Trainer home view showing Hallo Deutsch banner, Chapter 1 & 2 cards, and Quick Review',
           caption: 'Netzwerk neu A1.1 Trainer — Zero-framework German study web app with dual-speed MP3 audio and lesson XP'
         }

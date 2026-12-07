@@ -1,6 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 import { HERO_DATA } from '../data/portfolioData';
-import { ConnectModal } from './ConnectModal';
+
+const ConnectModal = lazy(() =>
+  import('./ConnectModal').then((m) => ({ default: m.ConnectModal }))
+);
 
 interface HeroSectionProps {
   isSplashFinished?: boolean;
@@ -130,12 +134,39 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
       >
         {/* Left/Main Giant Stacked Display Type */}
         <h1
-          className={`font-anton text-[clamp(4.8rem,17.5vw,16.5rem)] leading-[0.90] text-[#b8a3d4] tracking-tight select-none uppercase transition-all duration-1000 ease-out ${
-            nameLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
+          aria-label={`${HERO_DATA.nameFirst} ${HERO_DATA.nameLast}`}
+          className="font-anton text-[clamp(4.8rem,17.5vw,16.5rem)] leading-[0.90] text-[#b8a3d4] tracking-tight select-none uppercase"
         >
-          <span className="block">{HERO_DATA.nameFirst}</span>
-          <span className="block">{HERO_DATA.nameLast}</span>
+          {[
+            { word: HERO_DATA.nameFirst, startIndex: 0 },
+            { word: HERO_DATA.nameLast, startIndex: HERO_DATA.nameFirst.length },
+          ].map(({ word, startIndex }) => (
+            <span key={word} aria-hidden="true" className="block">
+              {word.split('').map((char, idx) => (
+                <span
+                  key={`${word}-${idx}`}
+                  className="inline-block overflow-hidden align-bottom pb-[0.04em] -mb-[0.04em]"
+                >
+                  <motion.span
+                    className="inline-block will-change-transform"
+                    initial={{ y: '112%', opacity: 0.001 }}
+                    animate={
+                      nameLoaded
+                        ? { y: '0%', opacity: 1 }
+                        : { y: '112%', opacity: 0.001 }
+                    }
+                    transition={{
+                      duration: 0.52,
+                      delay: (startIndex + idx) * 0.055,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                  >
+                    {char}
+                  </motion.span>
+                </span>
+              ))}
+            </span>
+          ))}
         </h1>
 
         {/* Right: Transparent Avatar Cutout with Drop Shadow & Same Magnetic/Staggered Animation */}
@@ -160,6 +191,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
             <img
               src={HERO_DATA.avatarUrl}
               alt="Antarip Nandi Avatar"
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-auto object-contain pointer-events-none drop-shadow-[0_26px_42px_rgba(0,0,0,0.72)]"
             />
 
@@ -225,7 +258,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
       )}
 
       {/* Connect Modal */}
-      <ConnectModal isOpen={isConnectOpen} onClose={() => setIsConnectOpen(false)} />
+      {isConnectOpen && (
+        <Suspense fallback={null}>
+          <ConnectModal isOpen={isConnectOpen} onClose={() => setIsConnectOpen(false)} />
+        </Suspense>
+      )}
     </section>
   );
 };

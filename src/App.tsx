@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useCallback, useRef } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
@@ -13,11 +13,16 @@ import { NowSection } from './components/NowSection';
 import { BeyondSection } from './components/BeyondSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { ProjectCaseStudy } from './components/ProjectCaseStudy';
-import { ResumeModal } from './components/ResumeModal';
 import { CustomCursor } from './components/CustomCursor';
 import { PointerSpotlight } from './components/PointerSpotlight';
 import { IntroSplashScreen } from './components/IntroSplashScreen';
+
+const ProjectCaseStudy = lazy(() =>
+  import('./components/ProjectCaseStudy').then((m) => ({ default: m.ProjectCaseStudy }))
+);
+const ResumeModal = lazy(() =>
+  import('./components/ResumeModal').then((m) => ({ default: m.ResumeModal }))
+);
 
 const getProjectFromHash = (): Project | null => {
   const match = window.location.hash.match(/^#\/work\/([^/]+)\/?$/);
@@ -222,13 +227,15 @@ export default function App() {
       <PointerSpotlight />
 
       {selectedProject ? (
-        <main className="relative z-10">
-          <ProjectCaseStudy
-            project={selectedProject}
-            allProjects={PROJECTS_DATA}
-            onBack={closeProjectCaseStudy}
-            onSelectProject={openProjectCaseStudy}
-          />
+        <main className="relative z-10 min-h-screen">
+          <Suspense fallback={null}>
+            <ProjectCaseStudy
+              project={selectedProject}
+              allProjects={PROJECTS_DATA}
+              onBack={closeProjectCaseStudy}
+              onSelectProject={openProjectCaseStudy}
+            />
+          </Suspense>
         </main>
       ) : (
         <>
@@ -257,10 +264,12 @@ export default function App() {
       <Footer onOpenResume={() => setIsResumeOpen(true)} />
 
       {/* Resume / CV modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
+      <Suspense fallback={null}>
+        <ResumeModal
+          isOpen={isResumeOpen}
+          onClose={() => setIsResumeOpen(false)}
+        />
+      </Suspense>
 
       {/* Vercel Analytics */}
       <Analytics />

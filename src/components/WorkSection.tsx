@@ -180,6 +180,8 @@ const AnimatedProjectCard: React.FC<AnimatedProjectCardProps> = ({ project, onSe
                 <img
                   src={project.previewImage}
                   alt={project.previewAlt || `${project.title} displayed on desktop monitor`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full max-h-[46vh] lg:max-h-[54vh] object-contain drop-shadow-[0_22px_38px_rgba(0,0,0,0.65)]"
                 />
               </div>

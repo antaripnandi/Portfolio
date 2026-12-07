@@ -16,13 +16,13 @@ const SKILL_PREVIEWS: Record<string, { image?: string; badge: string; headline: 
     sub: 'Python · Multi-Agent LLMs · RAG',
   },
   Sakido: {
-    image: '/sakido-monitor.png',
+    image: '/sakido-monitor.webp',
     badge: 'REACT / TS',
     headline: 'SAKIDO WORKSPACE',
     sub: 'Student Workspace · Live 2-Way Sync',
   },
   Poppy: {
-    image: '/poppy-monitor.png',
+    image: '/poppy-monitor.webp',
     badge: 'PYSIDE6',
     headline: 'POPPY NOTCH',
     sub: 'Windows Dynamic Notch · Win32 API',
