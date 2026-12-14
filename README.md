@@ -6,7 +6,7 @@ Personal developer portfolio showcasing work in AI systems, full-stack web engin
 
 <br />
 
-<img src="public/preview.png" alt="Antarip Nandi Portfolio front page" width="90%" />
+<img src="public/preview.png?v=2" alt="Antarip Nandi Portfolio front page" width="90%" />
 
 </div>
 
