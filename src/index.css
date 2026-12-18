@@ -237,7 +237,7 @@
   aspect-ratio: 864 / 408;
 }
 
-.garden-intro__vines, .garden-intro__letter {
+.garden-intro__vines {
   position: absolute;
   inset: 0;
   display: block;

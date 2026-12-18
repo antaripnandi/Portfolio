@@ -37,7 +37,7 @@ export const CV_DATA = {
   modrinthUrl: 'https://modrinth.com/user/antarip',
   summaryLead: 'Full-Stack, Desktop Systems & AI Builder:',
   summaryBody:
-    'B.Tech CSE (AI & ML) student building web applications, Windows desktop tools, and JVM game mods—with 20,000+ Modrinth mod downloads and shipped TypeScript, Python, and Java software.',
+    'B.Tech CSE (AI & ML) student building web apps, Windows utilities and Java game mods. Projects include Sakido, Poppy, the Arcis radial launcher and Minecraft mods with over 25,000 downloads across Modrinth and CurseForge.',
   education: [
     {
       school: 'SRM Institute of Science and Technology',
@@ -55,11 +55,11 @@ export const CV_DATA = {
   skillGroups: [
     {
       label: 'Languages',
-      items: ['Python', 'Java', 'TypeScript', 'JavaScript', 'SQL (PostgreSQL / MySQL)', 'HTML5 / CSS3', 'C++ (Coursework)'],
+      items: ['Python', 'Rust', 'C#', 'Java', 'TypeScript', 'JavaScript', 'SQL (PostgreSQL / MySQL)', 'HTML5 / CSS3', 'C++ (Coursework)'],
     },
     {
       label: 'Frameworks & Systems',
-      items: ['React 19', 'Tailwind CSS', 'PySide6 (Qt 6)', 'Vite', 'Gradio', 'Win32 API (ctypes / COM)', 'Windows winsdk'],
+      items: ['React 19', 'Tailwind CSS', 'PySide6 (Qt 6)', 'Vite', 'Gradio', 'Win32 API', 'GDI+', 'WPF', 'Windows winsdk'],
     },
     {
       label: 'Backend, AI & Tooling',
@@ -68,6 +68,9 @@ export const CV_DATA = {
   ] as CvSkillGroup[],
   coreSkills: [
     'Python',
+    'Rust',
+    'C#',
+    'WPF',
     'Java',
     'TypeScript',
     'JavaScript',
@@ -116,16 +119,31 @@ export const CV_DATA = {
       ],
     },
     {
+      title: 'Arcis — Windows 11 Radial Launcher',
+      stack: 'Rust · Win32 · GDI+ · C# · WPF',
+      date: '2026',
+      repoLabel: 'GitHub',
+      repoUrl: 'https://github.com/antaripnandi/Arcis',
+      lead: 'Native Windows launcher with customizable mouse gestures.',
+      detail: 'Launch apps, switch windows and open settings with a flick. Arcis Studio handles customization separately.',
+      bullets: [
+        'Built a Rust launcher with 4–12 configurable segments, expandable shortcut groups and keyboard search.',
+        'Separated the WPF editor from the launcher, which used about 8.1 MB of private memory at idle on Windows 11.',
+      ],
+    },
+    {
       title: 'Minecraft Java Modding Suite',
       stack: 'Java 17/21 · Fabric API · NeoForge · Mixins · OpenGL',
       date: '2026',
       linkLabel: 'modrinth.com/user/antarip',
       linkUrl: 'https://modrinth.com/user/antarip',
-      lead: '20,000+ combined downloads across five published Modrinth mods.',
+      repoLabel: 'CurseForge',
+      repoUrl: 'https://www.curseforge.com/members/user_c7whd4p17izwgli5/projects',
+      lead: 'Seven Java mods with 25,000+ downloads across Modrinth and CurseForge.',
       detail:
-        'Shipped Bigger Ender Chest (14.8K+), Veinminer Crouch (2.4K+), F3 Advance (1.7K+), Barrel Extender (1K+), and Bigger Shulker Boxes (520+) engineered for low tick overhead across Fabric & NeoForge.',
+        'Shipped Bigger Ender Chest (15.9K+), Veinminer Crouch (2.9K+), F3 Advance (2K+), Barrel Extender (1.2K+), and Bigger Shulker Boxes (940+) engineered for low tick overhead across Fabric & NeoForge.',
       bullets: [
-        'Shipped 5 Java mods on Modrinth past 20,000+ downloads, led by Bigger Ender Chest (14.8K+) and Veinminer (2.4K+).',
+        'Reached 25,000+ downloads across seven Java mods on Modrinth and CurseForge, including Bigger Ender Chest and Quick Leaf Decay.',
         'Built cross-loader Fabric/NeoForge support using Mixins, OpenGL HUD overlays, and block-capped BFS ore vein mining.',
       ],
     },
@@ -414,6 +432,7 @@ ${p.bullets.map((b) => `        <li>${escapeHtml(b)}</li>`).join('\n')}
     }
 
     @media print {
+      .entry { break-inside: avoid; }
       body {
         padding: 0;
         max-width: 100%;

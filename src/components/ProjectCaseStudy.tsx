@@ -148,7 +148,7 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
                   <img
                     src={study.heroImage}
                     alt={study.heroAlt || `${project.title} preview`}
-                    className="w-full max-h-[68vh] object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
+                    className="w-full max-h-[68vh] object-contain transition-transform duration-500 group-hover:scale-[1.01]"
                   />
                   <span className="absolute bottom-4 right-4 font-mono-tech text-[11px] uppercase tracking-wider bg-[#1b191f]/85 backdrop-blur-md text-[#efecf4] px-3 py-1.5 rounded-full border border-white/10 inline-flex items-center gap-1.5">
                     <span className="material-symbols-outlined text-xs">zoom_in</span>
@@ -290,7 +290,7 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
                           src={vis.src}
                           alt={vis.alt}
                           loading="lazy"
-                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                          className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </div>
                       <div className="p-4 flex items-start justify-between gap-3">

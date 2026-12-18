@@ -135,13 +135,14 @@ export const HERO_DATA = {
 
 export const ABOUT_DATA = {
   sectionLabel: '01 — ABOUT',
-  bioPrimary: `I am Antarip Nandi, a developer focused on AI Systems & Agents, desktop utilities like Poppy, Sakido Student Workspace, and Minecraft modding. Currently a first-year CSE student studying in Chennai, originally from Siliguri, West Bengal, and specializing in AI/ML.`,
+  bioPrimary: `I’m Antarip Nandi, a first-year CSE student specializing in AI/ML in Chennai, originally from Siliguri, West Bengal. I build AI agents, Minecraft mods, the Sakido student workspace and Windows utilities like Poppy and Arcis.`,
   bioSecondary: `I build software that balances high technical performance with clean, responsive design — from Windows desktop tools and multi-agent AI workflows to custom gameplay mods and student workspaces.`,
   skills: [
     { title: 'AI Systems & Agents', subtitle: 'Python / LLMs', tag: 'AI/ML' },
     { title: 'Sakido', subtitle: 'Student Workspace & Live Sync', tag: 'React / TS' },
     { title: 'Poppy', subtitle: 'Windows Dynamic Notch (In Dev)', tag: 'PySide6' },
-    { title: 'Minecraft Modding', subtitle: '20K+ Downloads · 5 Mods', tag: 'Java' },
+    { title: 'Arcis', subtitle: 'Windows 11 Radial Launcher', tag: 'Rust / Win32' },
+    { title: 'Minecraft Modding', subtitle: '7 Mods · Modrinth & CurseForge', tag: 'Java' },
     { title: 'Video Editing', subtitle: 'DaVinci Resolve', tag: 'Creative' }
   ] as SkillCategory[]
 };
@@ -370,20 +371,82 @@ export const PROJECTS_DATA: Project[] = [
     }
   },
   {
+    id: 'arcis',
+    title: 'ARCIS',
+    year: '2026',
+    category: 'WINDOWS DESKTOP UTILITY',
+    description: 'A radial launcher for Windows 11. Hold a shortcut, flick toward an app, window or setting, and release to open it. Your favorite shortcuts stay in the same directions so you can reach them by feel.',
+    tags: ['RUST', 'WIN32', 'GDI+', 'C#', 'WPF'],
+    githubUrl: 'https://github.com/antaripnandi/Arcis',
+    previewImage: '/case-studies/arcis/open-windows.png',
+    previewAlt: 'Arcis wheel with the open windows branch expanded',
+    caseStudy: {
+      typeLabel: 'Windows 11 launcher',
+      heroImage: '/case-studies/arcis/studio.png',
+      heroAlt: 'Arcis Studio layout and appearance controls',
+      overviewTitle: 'A shortcut you can remember by direction',
+      overviewParagraphs: [
+        'When several windows are open, finding the right taskbar icon can take longer than the switch itself. Arcis puts a wheel of shortcuts at the pointer. If the browser sits at twelve o’clock, the same upward flick opens it every time.',
+        'Dotted segments expand into smaller fans for things that change throughout the day, like running apps and recent items.'
+      ],
+      whatDoesItDo: [
+        'Press Ctrl + Shift + Space to bring up the wheel. Hold the trigger, move toward a shortcut and release to select it. Move back to the center to cancel.',
+        'Hover over Open Windows to restore a minimized window, or expand Settings to jump straight to Bluetooth or Sound. For an app you rarely use, start typing its name and press Enter.'
+      ],
+      calloutQuote: 'The windows change. The direction you reach for them stays the same.',
+      visuals: [
+        {
+          src: '/case-studies/arcis/open-windows.png',
+          alt: 'Running applications arranged in a fan outside the main wheel',
+          caption: 'Open Windows — Switch between running apps without moving your pinned shortcuts.'
+        },
+        {
+          src: '/case-studies/arcis/settings-fan.png',
+          alt: 'Arcis Quick Settings branch expanded around the wheel',
+          caption: 'Quick Settings — Open a Windows settings page directly from the wheel.'
+        }
+      ],
+      featureGroups: [
+        { title: 'Navigation', items: [
+          'Set up 4 to 12 segments per wheel and page through branches of up to six items.',
+          'Use click mode near screen edges or navigate with arrow keys and Enter.',
+          'Search installed apps and Start Menu shortcuts from the keyboard.'
+        ] },
+        { title: 'Arcis Studio', items: [
+          'Press F4 to edit slots, build custom groups and change the hotkey.',
+          'Tune the accent color, opacity, icon size and animation speed.'
+        ] }
+      ],
+      engineeringSummary: [
+        'The Rust launcher waits for Windows messages while idle. Timers run during animations, and hiding the wheel frees icon handles for closed windows.',
+        'On a Windows 11 x64 test machine, the idle launcher used about 8.1 MB of private memory and a 27.6 MB working set. Display scaling and cached icons affect those figures.'
+      ],
+      stackServices: ['Rust and Win32 for hotkeys and window switching', 'GDI+ for drawing the wheel and native icons', 'C# and WPF for the standalone editor'],
+      ideaBehind: [
+        'I wanted switching to a familiar app to feel like a single gesture. A list sorted by recent use would keep moving the target, so I gave everyday shortcuts fixed positions and put changing lists one level out.',
+        'That same distinction shaped the app itself. The wheel needs to be ready all day. The editor only needs to run when I change something.'
+      ]
+    },
+    tradeOffs: [
+      'Fixed slots make gestures predictable but limit how many apps fit on the first ring. Branches add a hover step while keeping the main wheel readable.',
+      'A separate editor means shipping two executables. In return, the WPF interface exits completely when customization is finished.'
+    ]
+  },
+  {
     id: 'minecraft-mods',
     title: 'MINECRAFT MODS',
     year: '2026',
-    category: 'GAME DEV · 21.5K+ DOWNLOADS',
-    description: 'Over 21,500 combined downloads across six published Java mods on Modrinth — Bigger Ender Chest, Veinminer Crouch, F3 Advance, Barrel Extender, Bigger Shulker Boxes, and Smart Harvest.',
-    tags: ['JAVA 17/21', 'FABRIC', 'NEOFORGE', 'MIXINS', 'MODRINTH API', '21.5K+ DOWNLOADS'],
-    longDescription: 'A suite of six gameplay, storage, and HUD mods written in Java for Minecraft Fabric and NeoForge. Built for clean vanilla balance, minimal tick overhead, and over 21,500 live downloads tracked directly from the Modrinth API.',
+    category: 'GAME DEV · 25K+ DOWNLOADS',
+    description: 'Seven Java mods for storage, mining and survival. Together they have over 25,000 downloads across Modrinth and CurseForge.',
+    tags: ['JAVA 17/21', 'FABRIC', 'NEOFORGE', 'MIXINS', 'MODRINTH', 'CURSEFORGE', '25K+ DOWNLOADS'],
+    longDescription: 'Seven gameplay, storage and HUD mods written in Java for Fabric and NeoForge, published across Modrinth and CurseForge.',
     features: [
-      'Bigger Ender Chest (15.2K+ downloads): Expands vanilla Ender Chest storage from 27 to 54 slots',
-      'Veinminer Crouch (2.6K+ downloads): Crouch + correct-tool BFS ore vein mining with safe block cap and server config (Fabric & NeoForge)',
-      'F3 Advance (1.8K+ downloads): Color-coded, organized F3 debug HUD with per-line toggles and performance metrics',
-      'Barrel Extender (1.1K+ downloads): Expands vanilla barrels from 27 to 54 slots',
-      'Bigger Shulker Boxes (650+ downloads): Expands Shulker Box container storage to 54-slot double-chest capacity',
-      'Smart Harvest (69+ downloads): Lightweight crop harvesting convenience mod on Modrinth'
+      'Bigger Ender Chest (15.9K+ downloads): Expands vanilla Ender Chest storage from 27 to 54 slots',
+      'Veinminer Crouch (2.9K+ downloads): Crouch + correct-tool BFS ore vein mining with safe block cap and server config (Fabric & NeoForge)',
+      'F3 Advance (2K+ downloads): Color-coded, organized F3 debug HUD with per-line toggles and performance metrics',
+      'Barrel Extender (1.2K+ downloads): Expands vanilla barrels from 27 to 54 slots',
+      'Bigger Shulker Boxes (940+ downloads): Expands Shulker Box container storage to 54-slot double-chest capacity',
+      'Smart Harvest (210+ downloads): Lightweight crop harvesting convenience mod on Modrinth'
     ],
     tradeOffs: [
       'Used surgical Fabric/NeoForge Mixins rather than replacing container classes wholesale, preserving vanilla inventory compatibility and minimizing per-tick overhead.',
@@ -393,31 +456,38 @@ export const PROJECTS_DATA: Project[] = [
     modrinthUrl: 'https://modrinth.com/user/antarip',
     demoType: 'minecraft-mod',
     caseStudy: {
-      typeLabel: 'Java Game Mods · Live Modrinth Suite',
-      overviewTitle: 'Minecraft Mod Suite: 21.5K+ Real Downloads Across 6 Modrinth Projects',
+      typeLabel: 'Java Mods · Modrinth & CurseForge',
+      overviewTitle: 'Seven Minecraft mods across Modrinth and CurseForge',
       overviewParagraphs: [
-        'What started as small personal quality-of-life tweaks for survival multiplayer quickly grew into six publicly maintained Java mods on Modrinth, accumulating over 21,500 organic downloads and 34 project followers.',
+        'My survival multiplayer tweaks grew into seven Java mods with over 25,000 downloads across Modrinth and CurseForge.',
         'Every mod focuses on vanilla-plus restraint: expanding container depth without breaking world saves, adding smarter ore mining with server-safe block caps, and turning Minecraft’s cramped F3 debug screen into readable, color-coded telemetry.',
-        'The bar chart in this case study pulls real-time download and follower metrics straight from Modrinth’s public v2 REST API, with verified live snapshots always ready instantaneously.'
+        'Bigger Ender Chest is available on both platforms. Quick Leaf Decay brings the collection to seven distinct mods. The chart uses the Modrinth API, while the CurseForge counts come from the linked project pages.'
       ],
       whatDoesItDo: [
         'Bigger Ender Chest, Barrel Extender, and Bigger Shulker Boxes upgrade classic 27-slot vanilla storage blocks cleanly into 54-slot containers using minimal Mixin hooks.',
         'Veinminer Crouch mines connected ore veins with bounded BFS traversal while respecting tool tiers, durability, and server config limits; F3 Advance reorganizes debug HUD telemetry with crisp color coding and per-line toggles.'
       ],
-      calloutQuote: 'Surgical Java Mixins. Zero TPS spikes. 21.5K+ downloads on Modrinth.',
+      calloutQuote: 'Seven mods. Two platforms. 25K+ downloads.',
       featureGroups: [
         {
-          title: 'Storage Expansion Suite (17K+ Combined Downloads)',
+          title: 'CurseForge releases',
           items: [
-            'Bigger Ender Chest (15.2K+ downloads) — Doubles Ender Chest inventory capacity from 27 to 54 slots while preserving player data serialization.',
-            'Barrel Extender (1.1K+ downloads) — Upgrades oak barrels into full 54-slot single-block storage.',
-            'Bigger Shulker Boxes (654+ downloads) — Expands portable Shulker Box containers safely in both singleplayer and multiplayer.'
+            'Quick Leaf Decay (Fabric) clears unsupported leaves within one to two seconds after logs are removed, in singleplayer and on servers.',
+            'Bigger Ender Chest doubles private storage from 27 to 54 slots while preserving the contents of the original slots.'
+          ]
+        },
+        {
+          title: 'Storage Expansion Suite (18K+ Combined Downloads)',
+          items: [
+            'Bigger Ender Chest (15.9K+ downloads) — Doubles Ender Chest inventory capacity from 27 to 54 slots while preserving player data serialization.',
+            'Barrel Extender (1.2K+ downloads) — Upgrades oak barrels into full 54-slot single-block storage.',
+            'Bigger Shulker Boxes (940+ downloads) — Expands portable Shulker Box containers safely in both singleplayer and multiplayer.'
           ]
         },
         {
           title: 'Gameplay & Survival Mining',
           items: [
-            'Veinminer Crouch (2.6K+ downloads) — Triggers when crouching with the proper mining tool across Fabric and NeoForge loaders.',
+            'Veinminer Crouch (2.9K+ downloads) — Triggers when crouching with the proper mining tool across Fabric and NeoForge loaders.',
             'Bounded BFS connected-block discovery prevents tick lag and stops automatically before breaking tools.',
             'Smart Harvest — Lightweight quality-of-life farming utility.'
           ]
@@ -425,7 +495,7 @@ export const PROJECTS_DATA: Project[] = [
         {
           title: 'HUD & Telemetry Overhaul',
           items: [
-            'F3 Advance (1.8K+ downloads) — Replaces cluttered debug text with structured, color-coded coordinates, chunk data, and FPS/MSPT metrics.',
+            'F3 Advance (2K+ downloads) — Replaces cluttered debug text with structured, color-coded coordinates, chunk data, and FPS/MSPT metrics.',
             'Configurable per-line visibility toggles so builders and speedrunners keep only the metrics they care about.'
           ]
         }
@@ -437,7 +507,7 @@ export const PROJECTS_DATA: Project[] = [
       stackServices: [
         'Languages & Loaders: Java 17 / Java 21, Fabric API, NeoForge',
         'Bytecode & UI: SpongePowered Mixins, Minecraft Container Menus, OpenGL HUD Rendering',
-        'Distribution & Telemetry: Modrinth Publishing Pipeline & Live Modrinth v2 REST API'
+        'Distribution through Modrinth and CurseForge, with download statistics from the Modrinth v2 API and CurseForge project pages'
       ],
       ideaBehind: [
         'Vanilla Minecraft already feels great—until chests overflow on a long survival world or you squint at thirty lines of monochrome white text just to read your biome and Y-level.',
@@ -480,7 +550,7 @@ export const PROJECTS_DATA: Project[] = [
       heroAlt: 'Netzwerk neu A1.1 Trainer interface with German lessons, chapter cards, and XP tracker',
       overviewTitle: 'Focused Side Builds: Language Training & Resilient RAG Study Workflows',
       overviewParagraphs: [
-        'Between flagship builds like Sakido and Poppy, I build small, sharply scoped tools whenever coursework hits an unnecessary friction point.',
+        'Alongside Sakido, Poppy and Arcis, I build smaller tools to solve problems I run into during coursework.',
         'Netzwerk Trainer turns dense German A1.1 textbook chapters into bite-sized interactive lessons with dual-speed spoken audio and XP progression—zero framework runtime required.',
         'RAG Textbook Assistant pairs textbook retrieval with streaming Q&A, chapter digests, and auto-graded MCQs powered by an automatic multi-provider LLM key rotation pool.'
       ],
@@ -543,8 +613,8 @@ export const NOW_DATA = {
     title: 'Building',
     items: [
       { icon: 'widgets', text: 'Poppy', detail: 'Polishing the Windows Dynamic Notch layouts, audio mixer, and installer before release.' },
-      { icon: 'school', text: 'Sakido', detail: 'Consolidating timetables, tasks, course notes, and live 2-way Google Calendar sync for students.' },
-      { icon: 'layers', text: 'Minecraft Mods', detail: 'Maintaining five published Fabric & NeoForge mods past 20K+ downloads.' }
+      { icon: 'apps', text: 'Arcis', detail: 'Building a Windows 11 launcher with flick gestures in Rust and a separate WPF editor for customizing shortcuts.' },
+      { icon: 'layers', text: 'Minecraft Mods', detail: 'Maintaining seven Java mods across Modrinth and CurseForge.' }
     ]
   }
 };
@@ -607,6 +677,7 @@ export const FOOTER_DATA = {
   elsewhere: [
     { name: 'GitHub', url: 'https://github.com/antaripnandi' },
     { name: 'Modrinth', url: 'https://modrinth.com/user/antarip' },
+    { name: 'CurseForge', url: 'https://www.curseforge.com/members/user_c7whd4p17izwgli5/projects' },
     { name: 'YouTube', url: 'https://youtube.com/@TITANANTARIP' },
     { name: 'Instagram', url: 'https://www.instagram.com/antaripbozoo/' },
     { name: 'Discord: e5g._', isDiscord: true, discordHandle: 'e5g._' }

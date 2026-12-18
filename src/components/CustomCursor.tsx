@@ -165,7 +165,11 @@ export const CustomCursor: React.FC = () => {
 
     const lerp = (start: number, end: number, factor: number) => start + (end - start) * factor;
 
-    const animateBlob = () => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let lastFrame = performance.now();
+    const animateBlob = (now: number) => {
+      const frames = Math.max(0, now - lastFrame) * 0.06;
+      lastFrame = now;
       if (initializedRef.current && blobElRef.current) {
         const mouseX = mouseRef.current.x;
         const mouseY = mouseRef.current.y;
@@ -224,9 +228,8 @@ export const CustomCursor: React.FC = () => {
 
         const targetOpacity = shouldHide ? 0 : 1;
 
-        // Smooth convergence physics lerp - 0.2 factor for smooth fluid feeling
         const curr = currentBlobRef.current;
-        const factor = morphEl ? 0.28 : 0.22;
+        const factor = reducedMotion.matches ? 1 : 1 - (morphEl ? 0.72 : 0.78) ** frames;
 
         curr.x = lerp(curr.x, targetX, factor);
         curr.y = lerp(curr.y, targetY, factor);
@@ -235,7 +238,18 @@ export const CustomCursor: React.FC = () => {
         curr.radius = lerp(curr.radius, targetRadius, factor);
         curr.opacity = lerp(curr.opacity, targetOpacity, 0.25);
 
-        blobElRef.current.style.transform = `translate3d(${curr.x.toFixed(2)}px, ${curr.y.toFixed(2)}px, 0)`;
+        let transform = `translate3d(${curr.x.toFixed(2)}px, ${curr.y.toFixed(2)}px, 0)`;
+        // Stretch along the direction of travel only once the blob is round.
+        if (!morphEl && !reducedMotion.matches && Math.abs(curr.w - curr.h) < 1 && curr.w < 65) {
+          const dx = targetX - curr.x;
+          const dy = targetY - curr.y;
+          const stretch = 1 + Math.min(0.12, Math.hypot(dx, dy) / 600);
+          if (stretch > 1.001) {
+            const angle = Math.atan2(dy, dx);
+            transform += ` rotate(${angle}rad) scale(${stretch}, ${1 / stretch}) rotate(${-angle}rad)`;
+          }
+        }
+        blobElRef.current.style.transform = transform;
         blobElRef.current.style.width = `${curr.w.toFixed(2)}px`;
         blobElRef.current.style.height = `${curr.h.toFixed(2)}px`;
         blobElRef.current.style.borderRadius = `${curr.radius.toFixed(2)}px`;

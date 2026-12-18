@@ -27,10 +27,16 @@ const SKILL_PREVIEWS: Record<string, { image?: string; badge: string; headline: 
     headline: 'POPPY NOTCH',
     sub: 'Windows Dynamic Notch · Win32 API',
   },
+  Arcis: {
+    image: '/case-studies/arcis/open-windows.png',
+    badge: 'RUST / WIN32',
+    headline: 'ARCIS LAUNCHER',
+    sub: 'Radial shortcuts · Windows 11',
+  },
   'Minecraft Modding': {
-    badge: 'MODRINTH',
-    headline: '20,000+ DOWNLOADS',
-    sub: '5 Published Mods · Fabric & NeoForge',
+    badge: 'MODRINTH / CURSEFORGE',
+    headline: '25K+ DOWNLOADS',
+    sub: '7 Published Mods · Fabric & NeoForge',
   },
   'Video Editing': {
     badge: 'CREATIVE',

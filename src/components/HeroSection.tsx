@@ -12,6 +12,78 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = false }) => {
   const avatarRef = useRef<HTMLDivElement>(null);
+  const nameRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    const name = nameRef.current!;
+    const letters = Array.from(name.querySelectorAll<HTMLElement>('.hero-glyph'));
+    const motionAllowed = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+    const symbols = '#%&?!@$+*=/';
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let timer = 0;
+    let pendingRestores: Array<() => void> = [];
+
+    function glitch() {
+      if (!motionAllowed.matches) return;
+      const available = letters.map((_, index) => index);
+      const count = 2 + Math.floor(Math.random() * 3);
+      const selected = Array.from({ length: count }, () =>
+        available.splice(Math.floor(Math.random() * available.length), 1)[0]
+      );
+      const active = selected.map(index => {
+        const letter = letters[index];
+        const slot = letter.parentElement!;
+        const original = letter.textContent!;
+        const width = parseFloat(getComputedStyle(slot).width);
+        slot.style.width = width + 'px';
+        pendingRestores.push(() => {
+          letter.textContent = original;
+          letter.style.transform = '';
+          slot.style.width = '';
+        });
+        return { letter, original, width };
+      });
+
+      function restoreNext() {
+        pendingRestores.shift()?.();
+        timer = pendingRestores.length
+          ? window.setTimeout(restoreNext, 65)
+          : window.setTimeout(glitch, 45 + Math.random() * 100);
+      }
+
+      const sequence = [symbols, characters, symbols];
+      function cycle() {
+        const pool = sequence.shift();
+        if (!pool) {
+          restoreNext();
+          return;
+        }
+        for (const { letter, original, width } of active) {
+          const choices = pool.replace(original, '');
+          letter.textContent = choices[Math.floor(Math.random() * choices.length)];
+          letter.style.transform = `scaleX(${width / Math.max(1, letter.offsetWidth)})`;
+        }
+        timer = window.setTimeout(cycle, 55);
+      }
+      cycle();
+    }
+
+    function stop() {
+      window.clearTimeout(timer);
+      pendingRestores.forEach(restore => restore());
+      pendingRestores = [];
+    }
+
+    name.addEventListener('mouseenter', glitch);
+    name.addEventListener('mouseleave', stop);
+    motionAllowed.addEventListener('change', stop);
+    return () => {
+      stop();
+      name.removeEventListener('mouseenter', glitch);
+      name.removeEventListener('mouseleave', stop);
+      motionAllowed.removeEventListener('change', stop);
+    };
+  }, []);
   const [magneticPos, setMagneticPos] = useState({ x: 0, y: 0, scale: 1 });
   const [previewAvatar, setPreviewAvatar] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -134,6 +206,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
       >
         {/* Left/Main Giant Stacked Display Type */}
         <h1
+          ref={nameRef}
           aria-label={`${HERO_DATA.nameFirst} ${HERO_DATA.nameLast}`}
           className="font-anton text-[clamp(4.8rem,17.5vw,16.5rem)] leading-[0.90] text-[#b8a3d4] tracking-tight select-none uppercase"
         >
@@ -161,7 +234,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
                       ease: [0.16, 1, 0.3, 1],
                     }}
                   >
-                    {char}
+                    <span className="hero-glyph inline-block origin-left">{char}</span>
                   </motion.span>
                 </span>
               ))}

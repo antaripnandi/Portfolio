@@ -12,13 +12,19 @@ interface ModrinthStatsChartProps {
   compact?: boolean;
 }
 
+const curseForgeMods = [
+  { title: 'Quick Leaf Decay (Fabric)', slug: 'quick-leaf-decay-fabric', downloads: 1356 },
+  { title: 'Bigger Ender Chest', slug: 'bigger-ender-chest', downloads: 388 },
+];
+const curseForgeDownloads = curseForgeMods.reduce((sum, mod) => sum + mod.downloads, 0);
+
 const FALLBACK_MODS: ModrinthModStat[] = [
-  { title: 'Bigger Ender Chest', slug: 'bigger-ender-chest', downloads: 15234, followers: 20 },
-  { title: 'Veinminer crouch', slug: 'veinminer-crouch', downloads: 2606, followers: 0 },
-  { title: 'F3 ADVANCE', slug: 'f3-advance', downloads: 1849, followers: 8 },
-  { title: 'Barrel Extender', slug: 'barrel-extender', downloads: 1147, followers: 4 },
-  { title: 'Bigger Shulker Boxes', slug: 'bigger-shulker-boxes', downloads: 654, followers: 2 },
-  { title: 'Smart Harvest', slug: 'smart-harvest', downloads: 69, followers: 0 },
+  { title: 'Bigger Ender Chest', slug: 'bigger-ender-chest', downloads: 15954, followers: 20 },
+  { title: 'Veinminer crouch', slug: 'veinminer-crouch', downloads: 2937, followers: 0 },
+  { title: 'F3 ADVANCE', slug: 'f3-advance', downloads: 2071, followers: 8 },
+  { title: 'Barrel Extender', slug: 'barrel-extender', downloads: 1230, followers: 4 },
+  { title: 'Bigger Shulker Boxes', slug: 'bigger-shulker-boxes', downloads: 942, followers: 2 },
+  { title: 'Smart Harvest', slug: 'smart-harvest', downloads: 213, followers: 1 },
 ];
 
 const parseProjectsPayload = (raw: unknown): ModrinthModStat[] => {
@@ -82,7 +88,9 @@ export const ModrinthStatsChart: React.FC<ModrinthStatsChartProps> = ({ compact 
     };
   }, []);
 
-  const totalDownloads = mods.reduce((sum, m) => sum + m.downloads, 0);
+  const modrinthDownloads = mods.reduce((sum, m) => sum + m.downloads, 0);
+  const totalDownloads = modrinthDownloads + curseForgeDownloads;
+  const uniqueMods = new Set([...mods, ...curseForgeMods].map(mod => mod.slug));
   const totalFollowers = mods.reduce((sum, m) => sum + m.followers, 0);
   const visibleMods = compact ? mods.slice(0, 5) : mods;
   const maxDownloads = Math.max(1, ...visibleMods.map((m) => m.downloads));
@@ -93,7 +101,7 @@ export const ModrinthStatsChart: React.FC<ModrinthStatsChartProps> = ({ compact 
         compact ? 'p-7 sm:p-8 space-y-7 w-full' : 'p-8 sm:p-10 md:p-12 space-y-10'
       }`}
     >
-      {/* Top KPI Summary */}
+      <h3 className="font-mono-tech text-xs uppercase tracking-widest text-[#c4bed0]">Modrinth + CurseForge</h3>
       <div
         className={`grid grid-cols-3 border-b border-white/5 pb-6 ${
           compact ? 'gap-8 sm:gap-12' : 'gap-10 sm:gap-14'
@@ -121,13 +129,13 @@ export const ModrinthStatsChart: React.FC<ModrinthStatsChartProps> = ({ compact 
               compact ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-5xl'
             }`}
           >
-            {mods.length}
+            {uniqueMods.size}
           </span>
         </div>
 
         <div>
           <span className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#a796bd]">
-            Followers
+            Modrinth Followers
           </span>
           <span
             className={`font-anton tracking-wide text-[#efecf4] block mt-1 ${
@@ -141,9 +149,11 @@ export const ModrinthStatsChart: React.FC<ModrinthStatsChartProps> = ({ compact 
 
       {/* Horizontal Bar Graph */}
       <div className={compact ? 'space-y-4' : 'space-y-5'}>
+        <h3 className="font-mono-tech text-xs uppercase tracking-widest text-[#c4bed0]">
+          Modrinth · {modrinthDownloads.toLocaleString()} downloads
+        </h3>
         {visibleMods.map((mod, idx) => {
           const barPercent = Math.max(4, (mod.downloads / maxDownloads) * 100);
-          const sharePercent = totalDownloads > 0 ? Math.round((mod.downloads / totalDownloads) * 100) : 0;
 
           return (
             <div key={mod.slug} className="space-y-2">
@@ -153,17 +163,13 @@ export const ModrinthStatsChart: React.FC<ModrinthStatsChartProps> = ({ compact 
                   target="_blank"
                   rel="noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="font-mono-tech text-xs sm:text-sm text-[#efecf4]/90 hover:text-[#b5a3cd] transition-colors inline-flex items-center gap-1.5 truncate"
+                  className="font-mono-tech text-xs sm:text-sm text-[#efecf4]/90 hover:text-[#b5a3cd] transition-colors truncate"
                 >
-                  <span>{mod.title}</span>
-                  <span className="material-symbols-outlined text-xs text-[#a796bd]/80">north_east</span>
+                  {mod.title}
                 </a>
-                <div className="flex items-center gap-3 shrink-0 font-mono-tech text-xs">
-                  <span className="text-[#c4bed0]/45 text-[11px]">{sharePercent}%</span>
-                  <span className="text-[#b5a3cd] font-medium">
-                    {mod.downloads.toLocaleString()}
-                  </span>
-                </div>
+                <span className="shrink-0 font-mono-tech text-xs text-[#b5a3cd] font-medium">
+                  {mod.downloads.toLocaleString()}
+                </span>
               </div>
 
               <div className={`${compact ? 'h-2' : 'h-2.5'} w-full rounded-full bg-[#27232d] overflow-hidden`}>
@@ -180,11 +186,23 @@ export const ModrinthStatsChart: React.FC<ModrinthStatsChartProps> = ({ compact 
         })}
       </div>
 
-      {compact && mods.length > visibleMods.length && (
-        <p className="font-mono-tech text-[11px] text-[#c4bed0]/55 pt-1">
-          +{mods.length - visibleMods.length} more mod inside case study · Click card for full breakdown
-        </p>
-      )}
+      {!compact && <section className="border-t border-white/10 pt-4 space-y-2 text-sm text-[#efecf4]">
+        <h3 className="font-mono-tech text-xs uppercase tracking-widest text-[#c4bed0]">
+          <a href="https://www.curseforge.com/members/user_c7whd4p17izwgli5/projects"
+            onClick={(event) => event.stopPropagation()} target="_blank" rel="noreferrer" className="hover:underline">
+            CurseForge ↗
+          </a> · {curseForgeDownloads.toLocaleString()} downloads
+        </h3>
+        {curseForgeMods.map(({ title, slug, downloads }) => (
+          <a key={slug} href={`https://www.curseforge.com/minecraft/mc-mods/${slug}`}
+            onClick={(event) => event.stopPropagation()} target="_blank" rel="noreferrer"
+            className="flex justify-between gap-3 hover:underline">
+            <span>{title}</span>
+            <span className="tabular-nums">{downloads.toLocaleString()}</span>
+          </a>
+        ))}
+        <p className="text-xs text-[#c4bed0]">Download snapshot · December 2026</p>
+      </section>}
     </div>
   );
 };
