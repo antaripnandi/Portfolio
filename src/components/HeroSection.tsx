@@ -16,71 +16,57 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
 
   useEffect(() => {
     const name = nameRef.current!;
-    const letters = Array.from(name.querySelectorAll<HTMLElement>('.hero-glyph'));
+    const slots = name.querySelectorAll<HTMLElement>('[data-hero-letter]');
     const motionAllowed = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
     const symbols = '#%&?!@$+*=/';
     const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
     let timer = 0;
-    let pendingRestores: Array<() => void> = [];
+    let restore: (() => void) | undefined;
 
-    function glitch() {
-      if (!motionAllowed.matches) return;
-      const available = letters.map((_, index) => index);
-      const count = 2 + Math.floor(Math.random() * 3);
-      const selected = Array.from({ length: count }, () =>
-        available.splice(Math.floor(Math.random() * available.length), 1)[0]
-      );
-      const active = selected.map(index => {
-        const letter = letters[index];
-        const slot = letter.parentElement!;
-        const original = letter.textContent!;
-        const width = parseFloat(getComputedStyle(slot).width);
-        slot.style.width = width + 'px';
-        pendingRestores.push(() => {
-          letter.textContent = original;
-          letter.style.transform = '';
-          slot.style.width = '';
-        });
-        return { letter, original, width };
-      });
+    function stop() {
+      window.clearTimeout(timer);
+      restore?.();
+      restore = undefined;
+    }
 
-      function restoreNext() {
-        pendingRestores.shift()?.();
-        timer = pendingRestores.length
-          ? window.setTimeout(restoreNext, 65)
-          : window.setTimeout(glitch, 45 + Math.random() * 100);
-      }
+    function glitch(event: PointerEvent) {
+      if (event.pointerType === 'touch' || !motionAllowed.matches) return;
+      stop();
+      const target = event.currentTarget as HTMLElement;
+      const letter = target.querySelector<HTMLElement>('.hero-glyph')!;
+      const slot = letter.parentElement!;
+      const original = letter.textContent!;
+      const width = parseFloat(getComputedStyle(slot).width);
+      slot.style.width = width + 'px';
+      restore = () => {
+        letter.textContent = original;
+        letter.style.transform = '';
+        slot.style.width = '';
+      };
 
-      const sequence = [symbols, characters, symbols];
+      const sequence = [symbols, characters.replace(original, ''), symbols];
+      let frame = 0;
       function cycle() {
-        const pool = sequence.shift();
-        if (!pool) {
-          restoreNext();
-          return;
-        }
-        for (const { letter, original, width } of active) {
-          const choices = pool.replace(original, '');
-          letter.textContent = choices[Math.floor(Math.random() * choices.length)];
-          letter.style.transform = `scaleX(${width / Math.max(1, letter.offsetWidth)})`;
-        }
+        const choices = sequence[frame];
+        frame = (frame + 1) % sequence.length;
+        letter.textContent = choices[Math.floor(Math.random() * choices.length)];
+        letter.style.transform = `scaleX(${width / Math.max(1, letter.offsetWidth)})`;
         timer = window.setTimeout(cycle, 55);
       }
       cycle();
     }
 
-    function stop() {
-      window.clearTimeout(timer);
-      pendingRestores.forEach(restore => restore());
-      pendingRestores = [];
-    }
-
-    name.addEventListener('mouseenter', glitch);
-    name.addEventListener('mouseleave', stop);
+    slots.forEach(slot => {
+      slot.addEventListener('pointerenter', glitch);
+      slot.addEventListener('pointerleave', stop);
+    });
     motionAllowed.addEventListener('change', stop);
     return () => {
       stop();
-      name.removeEventListener('mouseenter', glitch);
-      name.removeEventListener('mouseleave', stop);
+      slots.forEach(slot => {
+        slot.removeEventListener('pointerenter', glitch);
+        slot.removeEventListener('pointerleave', stop);
+      });
       motionAllowed.removeEventListener('change', stop);
     };
   }, []);
@@ -218,6 +204,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isSplashFinished = fal
               {word.split('').map((char, idx) => (
                 <span
                   key={`${word}-${idx}`}
+                  data-hero-letter
                   className="inline-block overflow-hidden align-bottom pb-[0.04em] -mb-[0.04em]"
                 >
                   <motion.span
